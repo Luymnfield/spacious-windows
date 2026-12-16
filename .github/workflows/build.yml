@@ -22,6 +22,8 @@ jobs:
         run: dotnet test tests/Tidy.Core.Tests -c Release --no-build --logger "console;verbosity=normal"
 
       - name: Translation check
+        env:
+          PYTHONIOENCODING: utf-8
         run: python Localization/extract.py --check
 
       - name: Smoke test (every page, every language, clean + undo in a fake user folder)
@@ -29,12 +31,29 @@ jobs:
         timeout-minutes: 10
         run: |
           $out = Join-Path $env:RUNNER_TEMP "smoke.txt"
-          $exe = "src/Tidy.App/bin/Release/net10.0-windows/ToolulaTrim.exe"
+          $exe = "src/Tidy.App/bin/Release/net10.0-windows/Spacious.exe"
           $p = Start-Process -FilePath $exe -ArgumentList "--smoke-test", "`"$out`"" -PassThru
           if (-not $p.WaitForExit(480000)) { $p.Kill(); Write-Error "smoke test timed out"; exit 1 }
           if (Test-Path $out) { Get-Content $out } else { Write-Error "no smoke output"; exit 1 }
           if ($p.ExitCode -ne 0) { Write-Error "smoke test exit code $($p.ExitCode)"; exit 1 }
           if (-not (Select-String -Path $out -Pattern "SMOKE OK" -Quiet)) { exit 1 }
+
+      # README 截图 (示例数据, 假个人文件夹): 下载 Screenshots 附件后放进 docs/screenshots
+      - name: Screenshots
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "shots"
+          $exe = "src/Tidy.App/bin/Release/net10.0-windows/Spacious.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList "--screenshots", "`"$dir`"", "en" -PassThru
+          if (-not $p.WaitForExit(480000)) { $p.Kill(); Write-Error "screenshots timed out"; exit 1 }
+          Get-ChildItem $dir
+          if (Test-Path "$dir/error.txt") { Get-Content "$dir/error.txt"; exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Screenshots
+          path: ${{ runner.temp }}/shots/*.png
 
       # 只发一个 x64 程序: 普通电脑直接运行, Windows 11 的 ARM 电脑 (骁龙等) 用系统自带的 x64 模拟运行.
       # 用户不用知道自己的电脑是什么架构.

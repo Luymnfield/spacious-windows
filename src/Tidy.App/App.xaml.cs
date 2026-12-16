@@ -69,6 +69,14 @@ public partial class App : Application
             return;
         }
 
+        // README 截图: Spacious.exe --screenshots <文件夹> [语言]  (示例数据, 在假个人文件夹里)
+        int shots = Array.IndexOf(args, "--screenshots");
+        if (shots >= 0 && shots + 1 < args.Length)
+        {
+            Screenshots.Run(this, args[shots + 1], shots + 2 < args.Length ? args[shots + 2] : "en");
+            return;
+        }
+
         // 手动测试: --fake-home <文件夹>  把这个文件夹当成个人文件夹 (只接受系统临时文件夹里的)
         int fake = Array.IndexOf(args, "--fake-home");
         if (fake >= 0 && fake + 1 < args.Length)
