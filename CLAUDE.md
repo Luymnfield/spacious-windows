@@ -1,6 +1,6 @@
 # Spacious for Windows — 交接说明（给在 Windows 电脑上接手的 Claude）
 
-> **改名（2026-12-16）**：跟着 Mac 版改名为 **Spacious 1.5**（Mac 仓库 `Luymnfield/spacious`），exe 是 `Spacious.exe`，解决方案 `Spacious.slnx`。
+> **改名（2026-12-16）**：跟着 Mac 版改名为 **Spacious 1.5**（Mac 仓库 `Luymnfield/spacious`），exe 是 `Spacious.exe`，解决方案 `Spacious.slnx`，仓库改名为 `Luymnfield/spacious-windows`（旧地址 `toolula-trim-windows` 会自动跳转）。
 > 新设计（Ink & Champagne 配色、218px 左侧栏 + 磁盘环、概览页三档）和新功能已移植。Mac 专属功能的 Windows 对应：
 > 菜单栏图标 → 通知区域（托盘）图标 + 小面板 + 气泡通知（`Tray.cs`）；Time Machine 快照 / 模拟器 → 不适用；
 > 应用瘦身 → 不适用；APFS 透明压缩 → NTFS 压缩（`compact.exe /c /s /exe:lzx`，`Shrink.cs`）；

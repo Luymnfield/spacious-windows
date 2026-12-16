@@ -14,7 +14,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-REPO="Luymnfield/toolula-trim-windows"
+REPO="Luymnfield/spacious-windows"
 SITE_REPO="${TOOLULA_SITE_REPO:-Luymnfield/toolula-import-hub-0675dfeb}"
 DOTNET="$(command -v dotnet || echo "$HOME/.dotnet/dotnet")"
 

@@ -206,7 +206,7 @@ public partial class MainWindow : Window
         menu.Items.Add(lang);
         menu.Items.Add(new Separator());
         var site = new MenuItem { Header = L("访问网站") };
-        site.Click += (_, _) => ShellUtil.Open("https://github.com/Luymnfield/toolula-trim-windows");
+        site.Click += (_, _) => ShellUtil.Open("https://github.com/Luymnfield/spacious-windows");
         menu.Items.Add(site);
         var about = new MenuItem { Header = L("关于 Spacious") };
         about.Click += (_, _) => vm.Show($"Spacious {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · {Environment.OSVersion.VersionString}");
