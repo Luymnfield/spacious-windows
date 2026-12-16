@@ -184,7 +184,7 @@ public sealed class CpuRow(CpuGroup g)
     public string Name => Group.Name;
     public string? ExePath => Group.ExePath;
     public string Value => Group.CpuText;
-    public string Sub => L("%@ 个进程", Group.Pids.Count) + " · " + Bytes.Format(Group.Bytes);
+    public string Sub => (Group.Pids.Count == 1 ? L("1 个进程") : L("%@ 个进程", Group.Pids.Count)) + " · " + Bytes.Format(Group.Bytes);
 }
 
 public sealed class AgentRow(AgentSummary a, DateTime now)

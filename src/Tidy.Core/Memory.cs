@@ -93,6 +93,7 @@ public sealed class ProcessGroup
     /// <summary>有窗口 (可以正常退出)</summary>
     public bool HasWindow { get; set; }
     public int Count => Pids.Count;
+    public string CountText => Count == 1 ? L("1 个进程") : L("%@ 个进程", Count);
     public string SizeText => Toolula.Tidy.Bytes.Format(Bytes);
 }
 

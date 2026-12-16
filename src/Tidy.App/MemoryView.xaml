@@ -76,7 +76,8 @@
                                              AutomationProperties.AutomationId="monitor-by-cpu"/>
                             </StackPanel>
                         </Border>
-                        <TextBlock x:Name="ListTitle" Text="{local:T 占用内存最多的程序}" Style="{StaticResource Tidy.H2}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ListTitle" Text="{local:T 占用内存最多的程序}" Style="{StaticResource Tidy.H2}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                     </DockPanel>
                     <Grid>
                     <ScrollViewer x:Name="CpuList" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
@@ -118,9 +119,7 @@
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0"/>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Style="{StaticResource Tidy.Caption}">
-                                                    <Run Text="{Binding Count, Mode=OneWay}"/> <Run Text="{local:T 个进程}"/>
-                                                </TextBlock>
+                                                <TextBlock Text="{Binding CountText}" Style="{StaticResource Tidy.Caption}"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </Border>

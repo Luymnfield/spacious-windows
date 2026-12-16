@@ -90,18 +90,18 @@
                                   Visibility="{Binding IsLargeFiles, Converter={StaticResource Vis}}"/>
                         <ComboBox x:Name="DaysCombo" DockPanel.Dock="Right" Width="110" Margin="10,0,0,0" SelectionChanged="Days_Changed"
                                   Visibility="{Binding IsDownloads, Converter={StaticResource Vis}}"/>
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource Tidy.Glyph}" Text="{Binding NoticeGlyph}" Margin="0,2,8,0" VerticalAlignment="Top"
+                        <DockPanel VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource Tidy.Glyph}" Text="{Binding NoticeGlyph}" Margin="0,2,8,0" VerticalAlignment="Top"
                                        Foreground="{DynamicResource Tidy.Text2}"/>
                             <StackPanel>
-                                <TextBlock Text="{Binding Notice}" Style="{StaticResource Tidy.Secondary}" MaxWidth="560"/>
-                                <TextBlock Text="{Binding ModeHint}" Style="{StaticResource Tidy.Caption}" MaxWidth="560" TextWrapping="Wrap" Margin="0,3,0,0"
+                                <TextBlock Text="{Binding Notice}" Style="{StaticResource Tidy.Secondary}" MaxWidth="560" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding ModeHint}" Style="{StaticResource Tidy.Caption}" MaxWidth="560" TextWrapping="Wrap" Margin="0,3,0,0" HorizontalAlignment="Left"
                                            Visibility="{Binding ModeHint, Converter={StaticResource TextVis}}"/>
                                 <TextBlock Margin="0,3,0,0" Visibility="{Binding HasHidden, Converter={StaticResource Vis}}">
                                     <Hyperlink Click="Unhide_Click" Foreground="{DynamicResource Tidy.Accent}"><Run Text="{Binding HiddenText, Mode=OneWay}"/></Hyperlink>
                                 </TextBlock>
                             </StackPanel>
-                        </StackPanel>
+                        </DockPanel>
                     </DockPanel>
                 </StackPanel>
             </Border>
@@ -148,8 +148,9 @@
                                                 Visibility="{Binding IsCommand, Converter={StaticResource Vis}}" ToolTip="{Binding Command.Text}">
                                             <TextBlock Text="{local:T 命令}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Accent}"/>
                                         </Border>
-                                        <Border DockPanel.Dock="Right" Style="{StaticResource Tidy.Badge}" Visibility="{Binding Note, Converter={StaticResource TextVis}}">
-                                            <TextBlock Text="{Binding Note}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Warn}"/>
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Tidy.Badge}" Visibility="{Binding Note, Converter={StaticResource TextVis}}"
+                                                MaxWidth="200" ToolTip="{Binding Note}">
+                                            <TextBlock Text="{Binding Note}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Warn}" TextTrimming="CharacterEllipsis"/>
                                         </Border>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
@@ -187,8 +188,9 @@
                             <TextBlock Text="{Binding CleanText}"/>
                         </StackPanel>
                     </Button>
-                    <TextBlock DockPanel.Dock="Right" x:Name="ModeText" Style="{StaticResource Tidy.Caption}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    <TextBlock Text="{Binding SelectedText}" Style="{StaticResource Tidy.Secondary}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <TextBlock DockPanel.Dock="Right" x:Name="ModeText" Style="{StaticResource Tidy.Caption}" VerticalAlignment="Center" Margin="0,0,12,0" TextWrapping="NoWrap"/>
+                    <TextBlock Text="{Binding SelectedText}" Style="{StaticResource Tidy.Secondary}" VerticalAlignment="Center" Margin="12,0,0,0"
+                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
             </Border>
         </Grid>

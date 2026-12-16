@@ -296,6 +296,17 @@
   "pt": "Saída de compilação do .NET",
   "ru": "Результаты сборки .NET"
  },
+ "1 个进程": {
+  "en": "1 process",
+  "zh-Hant": "1 個處理程序",
+  "ja": "1個のプロセス",
+  "ko": "프로세스 1개",
+  "de": "1 Prozess",
+  "fr": "1 processus",
+  "es": "1 proceso",
+  "pt": "1 processo",
+  "ru": "1 процесс"
+ },
  "1 小时": {
   "en": "1 hour",
   "zh-Hant": "1 小時",
@@ -1252,17 +1263,6 @@
   "es": "activos",
   "pt": "ativos",
   "ru": "включено"
- },
- "个进程": {
-  "en": "processes",
-  "zh-Hant": "個處理程序",
-  "ja": "個のプロセス",
-  "ko": "개 프로세스",
-  "de": "Prozesse",
-  "fr": "processus",
-  "es": "procesos",
-  "pt": "processos",
-  "ru": "проц."
  },
  "临时文件（24 小时前的）": {
   "en": "Temporary Files (older than 24 hours)",
