@@ -8,13 +8,23 @@ It matches the Mac version of Spacious: it scans first and shows you everything;
 
 ## Screenshots
 
-| Home | Clean |
+| Overview | Clean |
 |---|---|
-| ![Home: what can be cleaned, memory and every drive at a glance](docs/screenshots/home.png) | ![Clean: app caches with sizes, everything goes to the Recycle Bin](docs/screenshots/clean.png) |
+| ![Overview: what you can free up, split into safe, review first and your own files](docs/screenshots/home.png) | ![Clean: System Data item by item, with what you lose by removing each one](docs/screenshots/clean.png) |
 
-| Uninstall | Memory |
+| Uninstall | Monitor |
 |---|---|
-| ![Uninstall: the program plus the settings and data it leaves behind](docs/screenshots/uninstall.png) | ![Memory: usage, last 2 minutes and the apps using the most](docs/screenshots/memory.png) |
+| ![Uninstall: the program plus the settings and data it leaves behind](docs/screenshots/uninstall.png) | ![Monitor: CPU, disk, network, GPU, AI coding assistant usage and the apps using the most](docs/screenshots/monitor.png) |
+
+| Space map | Maintenance |
+|---|---|
+| ![Space map: your home folder as blocks sized by what they take](docs/screenshots/space.png) | ![Maintenance: Windows' own commands, each shown before it runs](docs/screenshots/maintenance.png) |
+
+| Tools | Dark mode |
+|---|---|
+| ![Tools: Keep Awake, Presentation, Clean Screen and Screen off](docs/screenshots/utilities.png) | ![Overview in dark mode](docs/screenshots/home-dark.png) |
+
+Screenshots are taken on Windows by CI with sample files: `Spacious.exe --screenshots <folder> [language]`.
 
 ## Features
 
