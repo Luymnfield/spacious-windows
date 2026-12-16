@@ -30,7 +30,7 @@ done
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "用法: ./scripts/release.sh <版本号, 例如 1.1.8> [--notes …] [--no-site]"; exit 1; }
 [[ -x "$DOTNET" ]] || { echo "没找到 .NET SDK (dotnet)"; exit 1; }
 gh release view "v$VERSION" -R "$REPO" >/dev/null 2>&1 && { echo "v$VERSION 已经发布过了"; exit 1; }
-[[ -z "$(git status --porcelain -- src tests Localization)" ]] || { echo "代码有未提交的改动, 先提交"; exit 1; }
+[[ -z "$(git status --porcelain -- src tests Localization tools scripts)" ]] || { echo "代码有未提交的改动, 先提交"; exit 1; }
 
 # 更新官网 /apps/spacious 的下载数据: 只稀疏克隆官网的 scripts/ 和 src/content/ (几百 KB)。
 site_refresh() {
@@ -76,7 +76,23 @@ git push -q origin "v$VERSION"
 [[ -n "$NOTES" ]] || NOTES="Spacious $VERSION for Windows 10 and 11 (x64; runs on Windows 11 ARM laptops through Windows' x64 emulation).
 
 Download Spacious.exe and double-click it; there is nothing to install. The file is not yet code-signed: if SmartScreen warns, click “More info”, then “Run anyway”."
-gh release create "v$VERSION" "$EXE" -R "$REPO" --title "Spacious $VERSION for Windows" --notes "$NOTES"
+# 自动更新 (1.7 起): update.json 写着版本、下载地址、大小和 SHA-256, 用钥匙串里的私钥签名 (update.json.sig).
+# 程序用内置的公钥验证签名, 再核对下载的 exe, 都对上了才替换. 私钥永远不进仓库.
+UPDATE_KEY=$(security find-generic-password -s "Spacious Windows update signing key" -a ecdsa-p256 -w 2>/dev/null) \
+  || { echo "钥匙串里没有更新签名私钥 (Spacious Windows update signing key)"; exit 1; }
+SIZE=$(stat -f%z "$EXE")
+SHA=$(shasum -a 256 "$EXE" | cut -d' ' -f1)
+VERSION="$VERSION" SIZE="$SIZE" SHA="$SHA" NOTES="$NOTES" REPO="$REPO" python3 -c '
+import json, os
+e = os.environ
+url = "https://github.com/" + e["REPO"] + "/releases/download/v" + e["VERSION"] + "/Spacious.exe"
+print(json.dumps({"version": e["VERSION"], "url": url, "size": int(e["SIZE"]), "sha256": e["SHA"], "notes": e["NOTES"]}, ensure_ascii=False, indent=1))
+' > artifacts/update.json
+"$DOTNET" build tools/UpdateKey -c Release -v q -o artifacts/updatekey >/dev/null
+SPACIOUS_WIN_UPDATE_KEY="$UPDATE_KEY" "$DOTNET" artifacts/updatekey/UpdateKey.dll sign artifacts/update.json
+unset UPDATE_KEY
+
+gh release create "v$VERSION" "$EXE" artifacts/update.json artifacts/update.json.sig -R "$REPO" --title "Spacious $VERSION for Windows" --notes "$NOTES"
 echo "✓ 已发布: https://github.com/$REPO/releases/tag/v$VERSION"
 
 if [[ $SITE == 1 ]]; then

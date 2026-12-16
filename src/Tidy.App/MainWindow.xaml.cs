@@ -20,26 +20,30 @@ public partial class MainWindow : Window
         DataContext = vm;
         BuildRail();
         vm.PageChanged += ShowPage;
-        Closed += (_, _) => vm.PageChanged -= ShowPage;
+        Closed += (_, _) => { vm.PageChanged -= ShowPage; vm.WindowActive = null; };
         Closing += OnClosing;
+        SourceInitialized += (_, _) => Frame.Apply(this);
         ShowPage();
         PreviewKeyDown += OnKey;
         vm.WindowActive = () => IsActive;
     }
 
-    /// <summary>真的关掉 (换语言重建、退出). 否则悬浮窗或托盘图标开着时, 关主窗口只是藏起来, 它们继续工作</summary>
+    /// <summary>
+    /// 真的关掉 (换语言重建、进入后台、退出). 否则点关闭时: 开着「后台运行」就进入后台
+    /// (托盘图标和悬浮窗继续工作, 窗口释放掉, 只占很少的内存), 关着就退出
+    /// </summary>
     public bool ForceClose { get; set; }
 
     void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        if (ForceClose) return;
         var app = (App)Application.Current;
-        if (ForceClose || !(app.FloatShown || app.TrayShown)) return;
         e.Cancel = true;
-        Hide();
+        Dispatcher.BeginInvoke(app.CanRunInBackground ? app.GoBackground : app.Quit);
     }
 
     static readonly Section[] Order =
-        [Section.Home, Section.Clean, Section.Uninstall, Section.Startup, Section.Duplicates, Section.Space, Section.Maintenance, Section.Memory, Section.Utilities];
+        [Section.Home, Section.Clean, Section.Uninstall, Section.Startup, Section.Duplicates, Section.Space, Section.Maintenance, Section.Memory, Section.Utilities, Section.Recovery];
 
     void OnKey(object sender, KeyEventArgs e)
     {
@@ -67,6 +71,7 @@ public partial class MainWindow : Window
         AddRail(Section.Maintenance, "", L("维护"), "", "rail-maintenance");
         AddRail(Section.Memory, "", L("监控"), "Memory.MonitorRailText", "rail-memory");
         AddRail(Section.Utilities, "", L("工具"), "Utilities.RailText", "rail-utilities");
+        AddRail(Section.Recovery, "\uE81C", L("找回"), "", "rail-recovery");
     }
 
     void AddRail(Section section, string glyph, string title, string subPath, string automationId)
@@ -77,17 +82,17 @@ public partial class MainWindow : Window
         var name = new TextBlock { Text = title, FontSize = 13, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         var sub = new TextBlock { FontSize = 11, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 76, Margin = new Thickness(6, 0, 0, 0) };
         if (subPath.Length > 0) sub.SetBinding(TextBlock.TextProperty, new Binding(subPath));
-        sub.SetResourceReference(TextBlock.ForegroundProperty, "Tidy.Text3");
+        sub.SetResourceReference(TextBlock.ForegroundProperty, "Tidy.RailMuted");
         var row = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(indicator, Dock.Left); DockPanel.SetDock(icon, Dock.Left); DockPanel.SetDock(sub, Dock.Right);
         row.Children.Add(indicator); row.Children.Add(icon); row.Children.Add(sub); row.Children.Add(name);
         var border = new Border { Height = 36, CornerRadius = new CornerRadius(9), Child = row, Background = Brushes.Transparent, Padding = new Thickness(0, 0, 10, 0) };
         int n = Array.IndexOf(Order, section) + 1;
-        var b = new Button { Content = border, Margin = new Thickness(0, 1, 0, 1), HorizontalContentAlignment = HorizontalAlignment.Stretch, ToolTip = $"{title}  (Ctrl+{n})" };
+        var b = new Button { Content = border, Margin = new Thickness(0, 1, 0, 1), HorizontalContentAlignment = HorizontalAlignment.Stretch, ToolTip = n <= 9 ? $"{title}  (Ctrl+{n})" : title };
         b.SetResourceReference(StyleProperty, "Tidy.Plain");
         AutomationPropertiesHelper.Set(b, automationId, title);
         b.Click += (_, _) => vm.Page = section;
-        b.MouseEnter += (_, _) => { if (vm.Page != section) border.SetResourceReference(Border.BackgroundProperty, "Tidy.Subtle"); };
+        b.MouseEnter += (_, _) => { if (vm.Page != section) border.SetResourceReference(Border.BackgroundProperty, "Tidy.RailHover"); };
         b.MouseLeave += (_, _) => { if (vm.Page != section) border.Background = Brushes.Transparent; };
         RailButtons.Children.Add(b);
         rail[section] = b;
@@ -100,13 +105,13 @@ public partial class MainWindow : Window
             var border = (Border)b.Content;
             var row = (DockPanel)border.Child;
             bool on = vm.Page == section;
-            if (on) border.SetResourceReference(Border.BackgroundProperty, "Tidy.Card");
+            if (on) border.SetResourceReference(Border.BackgroundProperty, "Tidy.RailSelected");
             else border.Background = Brushes.Transparent;
             var indicator = (Border)row.Children[0];
-            if (on) indicator.SetResourceReference(Border.BackgroundProperty, "Tidy.Gold"); else indicator.Background = Brushes.Transparent;
-            ((TextBlock)row.Children[1]).SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.Accent" : "Tidy.Text2");
+            if (on) indicator.SetResourceReference(Border.BackgroundProperty, "Tidy.RailAccent"); else indicator.Background = Brushes.Transparent;
+            ((TextBlock)row.Children[1]).SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.RailAccent" : "Tidy.RailMuted");
             var name = (TextBlock)row.Children[3];
-            name.SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.Text" : "Tidy.Text2");
+            name.SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.RailTextOn" : "Tidy.RailText");
             name.FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal;
         }
     }
@@ -127,6 +132,7 @@ public partial class MainWindow : Window
                 Section.Maintenance => new MaintenanceView(vm),
                 Section.Memory => new MemoryView(vm),
                 Section.Utilities => new UtilitiesView(vm),
+                Section.Recovery => new RecoveryView(vm),
                 _ => new HomeView(vm),
             };
             pages[vm.Page] = page;
@@ -186,7 +192,17 @@ public partial class MainWindow : Window
             theme.Items.Add(item);
         }
         menu.Items.Add(theme);
+        menu.Items.Add(Toggle(L("关掉窗口后在后台运行"), s.RunInBackground, on => { s.RunInBackground = on; vm.SaveSettings(); },
+                              L("托盘图标和面板随时可以打开，只占很少的内存。要完全退出，在托盘面板或菜单里点「退出」")));
+        menu.Items.Add(Toggle(L("登录 Windows 时打开"), LoginItem.Enabled, on =>
+        {
+            try { LoginItem.Set(on); }
+            catch (Exception ex) { vm.Report(L("没能更改登录时打开：%@", Safety.Reason(ex))); }
+        }, L("只在后台打开托盘图标，不显示窗口")));
         menu.Items.Add(Toggle(L("在任务栏通知区域显示图标"), app.TrayShown, on => app.SetTray(on)));
+        var opacity = new MenuItem { Header = L("托盘面板透明度…") };
+        opacity.Click += (_, _) => TrayOpacityWindow.Open(vm);
+        menu.Items.Add(opacity);
         menu.Items.Add(Toggle(L("显示 AI 编程助手用量"), s.ShowAgentUsage, on => { s.ShowAgentUsage = on; vm.SaveSettings(); if (on) _ = vm.Memory.RefreshAgents(); },
                               L("读取 Claude Code、Codex、Gemini 在这台电脑上的会话记录，只在本机统计")));
         menu.Items.Add(Toggle(L("显示悬浮窗"), app.FloatShown, on => app.SetFloat(on)));
@@ -205,6 +221,11 @@ public partial class MainWindow : Window
         }
         menu.Items.Add(lang);
         menu.Items.Add(new Separator());
+        menu.Items.Add(Toggle(L("自动检查更新"), s.AutoUpdate, on => { s.AutoUpdate = on; vm.SaveSettings(); },
+                              L("每天从 GitHub 检查一次。下载的新版本要验证签名才会安装")));
+        var update = new MenuItem { Header = L("检查更新…") };
+        update.Click += (_, _) => _ = app.CheckForUpdates(manual: true);
+        menu.Items.Add(update);
         var site = new MenuItem { Header = L("访问网站") };
         site.Click += (_, _) => ShellUtil.Open("https://github.com/Luymnfield/spacious-windows");
         menu.Items.Add(site);

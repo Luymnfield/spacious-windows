@@ -93,16 +93,162 @@ public partial class App : Application
             global::Toolula.Tidy.Startup.IncludeMachine = false;
         }
 
-        Loc.SetLanguage(Settings.Load().Language);   // 先定语言, 电脑信息等文字一开始就用对的语言
+        // 只运行一个: 已经有一个在运行 (例如在后台) 时, 叫它显示窗口
+        bool updated = args.Contains("--updated");
+        if (!Env.IsFake)
+        {
+            if (!SingleInstance.Claim(wait: updated))
+            {
+                SingleInstance.SignalOther();
+                Shutdown(0);
+                return;
+            }
+            SingleInstance.Listen(() => OpenMain(null));
+            if (Environment.ProcessPath is { } exe) Updater.CleanupOld(exe);
+            LoginItem.Refresh();
+        }
+
+        var settings = Settings.Load();
+        Loc.SetLanguage(settings.Language);   // 先定语言, 电脑信息等文字一开始就用对的语言
         vm = new MainVm();
         ThemeManager.Apply(vm.Settings.Theme);
-        var w = new MainWindow(vm);
-        MainWindow = w;
-        w.Show();
         if (vm.Settings.ShowFloat) SetFloat(true, save: false);
         if (vm.Settings.ShowTray) SetTray(true, save: false);
         vm.Notify += (title, body) => tray?.Balloon(title, body);
-        _ = vm.Scan(Categories.Quick);
+        // --background: 登录 Windows 时只在后台打开 (有托盘图标或悬浮窗才行, 否则没法打开窗口)
+        bool background = args.Contains("--background") && (tray != null || floatWin != null);
+        if (background)
+        {
+            MainWindow = null;
+            Dispatcher.BeginInvoke(MemoryTrim.Now, DispatcherPriority.ApplicationIdle);
+        }
+        else
+        {
+            var w = new MainWindow(vm);
+            MainWindow = w;
+            w.Show();
+            _ = vm.Scan(Categories.Quick);
+        }
+        if (updated) vm.Show(L("已更新到 %@", AppVersion.ToString(3)));
+        StartUpdateTimer();
+    }
+
+    static string L(string key, params object?[] args) => Loc.T(key, args);
+
+    public static Version AppVersion => typeof(App).Assembly.GetName().Version ?? new Version(0, 0, 0);
+
+    // MARK: 后台运行
+
+    /// <summary>主窗口 (后台运行时没有)</summary>
+    MainWindow? Window => MainWindow as MainWindow;
+
+    /// <summary>点关闭时可以进入后台: 设置里开着, 而且有托盘图标或悬浮窗可以再打开窗口</summary>
+    public bool CanRunInBackground => vm?.Settings.RunInBackground == true && (tray != null || floatWin != null);
+
+    /// <summary>
+    /// 进入后台: 关掉并释放主窗口 (页面、图标、图表都不留), 只剩托盘图标 / 悬浮窗和每 2 秒一次的内存读数.
+    /// 再打开时重新建窗口, 扫描结果还在
+    /// </summary>
+    public void GoBackground()
+    {
+        if (Window is { } w)
+        {
+            w.ForceClose = true;
+            w.Close();
+        }
+        MainWindow = null;
+        if (tray == null && floatWin == null) { Quit(); return; }
+        Dispatcher.BeginInvoke(MemoryTrim.Now, DispatcherPriority.ApplicationIdle);
+    }
+
+    // MARK: 自动更新
+
+    DispatcherTimer? updateTimer;
+    Updater.Manifest? pendingUpdate;
+    bool checkingUpdate, installing;
+
+    /// <summary>每小时看一次是不是该检查了 (每天检查一次; 打开 1 分钟后第一次)</summary>
+    void StartUpdateTimer()
+    {
+        updateTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+        updateTimer.Tick += (_, _) =>
+        {
+            updateTimer.Interval = TimeSpan.FromHours(1);
+            if (vm is { Settings.AutoUpdate: true } && (vm.Settings.LastUpdateCheck is not { } last || DateTime.Now - last > TimeSpan.FromHours(20)))
+                _ = CheckForUpdates(manual: false);
+        };
+        updateTimer.Start();
+    }
+
+    /// <summary>只有发布的 Spacious.exe 才能自动更新 (开发时运行的、假个人文件夹模式不更新)</summary>
+    static bool CanSelfUpdate => !Env.IsFake && Environment.ProcessPath is { } p
+        && Path.GetFileName(p).Equals("Spacious.exe", StringComparison.OrdinalIgnoreCase)
+        && !File.Exists(Path.Combine(Path.GetDirectoryName(p)!, "Toolula.Tidy.Core.dll"));
+
+    public async Task CheckForUpdates(bool manual)
+    {
+        if (vm == null || checkingUpdate || installing) return;
+        if (pendingUpdate != null) { if (manual) PromptUpdate(); return; }
+        checkingUpdate = true;
+        try
+        {
+            var m = await Updater.Check(AppVersion);
+            vm.Settings.LastUpdateCheck = DateTime.Now;
+            vm.SaveSettings();
+            if (m == null)
+            {
+                if (manual) vm.Show(L("已经是最新版本（%@）", AppVersion.ToString(3)));
+                return;
+            }
+            pendingUpdate = m;
+            if (manual || Window is { IsVisible: true }) PromptUpdate();
+            else tray?.Balloon(L("Spacious %@ 可以更新了", m.Version), L("点这里更新"));
+        }
+        catch (Exception e)
+        {
+            if (manual) vm.Report(L("没能检查更新：%@", Safety.Reason(e)));
+        }
+        finally { checkingUpdate = false; }
+    }
+
+    void PromptUpdate()
+    {
+        if (vm == null || pendingUpdate is not { } m) return;
+        if (Window is not { IsVisible: true }) OpenMain(null);
+        var notes = string.IsNullOrWhiteSpace(m.Notes) ? "" : "\n\n" + (m.Notes.Length > 600 ? m.Notes[..600] + "…" : m.Notes);
+        if (!CanSelfUpdate)
+        {
+            if (Dialogs.Confirm(L("Spacious %@ 可以更新了", m.Version), L("现在用的是 %@。", AppVersion.ToString(3)) + notes, L("打开下载页面"), destructive: false))
+                ShellUtil.Open(Updater.ReleasesPage);
+            return;
+        }
+        if (Dialogs.Confirm(L("Spacious %@ 可以更新了", m.Version), L("现在用的是 %@。下载后会验证签名，然后重新打开 Spacious。", AppVersion.ToString(3)) + notes,
+                            L("更新并重新打开"), destructive: false))
+            _ = InstallUpdate(m);
+    }
+
+    async Task InstallUpdate(Updater.Manifest m)
+    {
+        if (vm == null || Environment.ProcessPath is not { } exe || installing) return;
+        installing = true;
+        var temp = Path.Combine(Path.GetDirectoryName(exe)!, "Spacious.download");
+        try
+        {
+            vm.Show(L("正在下载 Spacious %@…", m.Version));
+            await Updater.Download(m, temp);
+            Updater.Install(exe, temp);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, Window is { IsVisible: true } ? "--updated" : "--updated --background") { UseShellExecute = false });
+            Quit();
+        }
+        catch (Exception e)
+        {
+            installing = false;
+            try { if (File.Exists(temp)) File.Delete(temp); } catch (Exception) { }
+            Log(e);
+            // 文件夹没有写入权限 (例如放在 Program Files 里): 请用户自己下载
+            if (Dialogs.Confirm(L("没能自动更新"), Safety.Reason(e) + "\n\n" + L("可以从下载页面下载新版本，替换现在的 Spacious.exe。"), L("打开下载页面"), destructive: false))
+                ShellUtil.Open(Updater.ReleasesPage);
+        }
     }
 
     // MARK: 托盘图标
@@ -122,7 +268,7 @@ public partial class App : Application
                 tray = new TrayIcon();
                 tray.LeftClick += ToggleTrayPanel;
                 tray.RightClick += ShowTrayMenu;
-                tray.BalloonClick += () => OpenMain(null);
+                tray.BalloonClick += () => { if (pendingUpdate != null) PromptUpdate(); else OpenMain(null); };
             }
             catch (Exception e) { Log(e); tray = null; }
         }
@@ -132,7 +278,7 @@ public partial class App : Application
             tray = null;
             trayPanel?.Close();
             trayPanel = null;
-            if (MainWindow is { IsVisible: false } && floatWin == null) Quit();
+            if (Window == null && floatWin == null) Quit();
         }
     }
 
@@ -143,6 +289,22 @@ public partial class App : Application
         if (trayPanel.IsVisible) trayPanel.Hide();
         else if ((DateTime.Now - trayPanel.HiddenAt).TotalMilliseconds > 400) trayPanel.ShowNearTray();
     }
+
+    /// <summary>调透明度时: 托盘面板一直开着, 跟着滑动条变化. 关掉时 restore 不为空就改回原来的值</summary>
+    public void ShowTrayPreview(bool on, double? restore = null)
+    {
+        if (vm == null) return;
+        trayPanel ??= new TrayPanel(vm);
+        trayPanel.Pinned = on;
+        if (on) trayPanel.ShowNearTray();
+        else
+        {
+            trayPanel.ApplyOpacity(restore);
+            trayPanel.Hide();
+        }
+    }
+
+    public void PreviewTrayOpacity(double t) => trayPanel?.ApplyOpacity(t);
 
     void ShowTrayMenu()
     {
@@ -181,8 +343,8 @@ public partial class App : Application
         else if (!on && floatWin != null)
         {
             floatWin.Close();
-            // 主窗口已经关了 (只剩悬浮窗在运行): 一起退出
-            if (MainWindow is { IsVisible: false }) Quit();
+            // 主窗口已经关了, 也没有托盘图标 (只剩悬浮窗在运行): 一起退出
+            if (Window == null && tray == null) Quit();
         }
     }
 
@@ -191,8 +353,16 @@ public partial class App : Application
     /// <summary>从悬浮窗打开主窗口 (关掉后藏起来的也能再显示出来)</summary>
     public void OpenMain(Section? page)
     {
-        if (vm == null || MainWindow is not MainWindow w) return;
+        if (vm == null) return;
         if (page is Section s) vm.Page = s;
+        if (Window is not { } w)
+        {
+            // 从后台回来: 重新建窗口
+            w = new MainWindow(vm);
+            MainWindow = w;
+            w.Show();
+            if (vm.CatList.All(c => !c.Scanned && !c.Scanning)) _ = vm.Scan(Categories.Quick);
+        }
         if (!w.IsVisible) w.Show();
         if (w.WindowState == WindowState.Minimized) w.WindowState = WindowState.Normal;
         w.Activate();
@@ -200,11 +370,12 @@ public partial class App : Application
 
     public void Quit()
     {
-        if (MainWindow is MainWindow w) w.ForceClose = true;
+        if (Window is { } w) w.ForceClose = true;
         floatWin?.Close();
         vm?.Utilities.Restore();
         tray?.Dispose();
         tray = null;
+        SingleInstance.Release();
         Shutdown();
     }
 
@@ -221,16 +392,22 @@ public partial class App : Application
 
     public void RebuildWindow()
     {
-        if (vm == null || MainWindow is not MainWindow old) return;
-        var w = new MainWindow(vm)
+        if (vm == null) return;
+        if (Window is { } old)
         {
-            WindowStartupLocation = WindowStartupLocation.Manual,
-            Left = old.Left, Top = old.Top, Width = old.Width, Height = old.Height, WindowState = old.WindowState,
-        };
-        MainWindow = w;
-        if (old.IsVisible) w.Show();
-        old.ForceClose = true;
-        old.Close();
+            var w = new MainWindow(vm)
+            {
+                WindowStartupLocation = WindowStartupLocation.Manual,
+                Left = old.Left, Top = old.Top, Width = old.Width, Height = old.Height, WindowState = old.WindowState,
+            };
+            MainWindow = w;
+            if (old.IsVisible) w.Show();
+            old.ForceClose = true;
+            old.Close();
+        }
+        // 托盘面板也用新语言重建
+        trayPanel?.Close();
+        trayPanel = null;
         // 悬浮窗也用新语言重建 (位置不变)
         if (floatWin != null)
         {
@@ -242,7 +419,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        try { vm?.Utilities.Restore(); tray?.Dispose(); tray = null; } catch (Exception) { }
+        try { vm?.Utilities.Restore(); tray?.Dispose(); tray = null; SingleInstance.Release(); } catch (Exception) { }
         base.OnExit(e);
     }
 

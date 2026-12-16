@@ -67,6 +67,9 @@ public static class IconCache
     [return: MarshalAs(UnmanagedType.Bool)]
     static extern bool DestroyIcon(IntPtr icon);
 
+    /// <summary>后台运行时释放图标 (窗口再打开时重新读取)</summary>
+    public static void Clear() => Cache.Clear();
+
     public static ImageSource? Get(string? path)
     {
         var key = string.IsNullOrEmpty(path) ? "<folder>" : path;
@@ -127,25 +130,32 @@ public static class ShellUtil
 /// <summary>白天 / 夜间模式: 换一整组颜色 (所有颜色都用 DynamicResource, 马上生效)</summary>
 public static class ThemeManager
 {
-    // 墨蓝香槟配色 (和 Mac 版 Spacious 一样). 夜间: 底色不用纯黑, 文字不用纯白, 强调色降低饱和度
+    // 墨蓝香槟配色 (和 Mac 版 Spacious 1.6 一样). 左侧栏白天和夜间都是深墨蓝.
+    // 夜间: 底色是偏暖的深灰 (不用纯黑), 文字是暖米白 (不用纯白), 主色换成柔和的香槟色 (按钮上用深色字), 看久了不累眼
     static readonly Dictionary<string, string> Light = new()
     {
-        ["Tidy.Bg"] = "#F7F4EE", ["Tidy.Rail"] = "#EEE9E0", ["Tidy.Column"] = "#F2EEE7", ["Tidy.Card"] = "#FFFFFF",
-        ["Tidy.CardHover"] = "#FDFBF7", ["Tidy.Well"] = "#EFEAE1", ["Tidy.Subtle"] = "#0B000000", ["Tidy.Stroke"] = "#E5DFD4",
-        ["Tidy.StrokeSubtle"] = "#ECE7DE", ["Tidy.Text"] = "#1F2229", ["Tidy.Text2"] = "#7C7568", ["Tidy.Text3"] = "#A9A296",
-        ["Tidy.Accent"] = "#1C2436", ["Tidy.AccentSoft"] = "#E1E2E8", ["Tidy.TintBorder"] = "#C7CCD9", ["Tidy.OnAccent"] = "#FAF8F4",
-        ["Tidy.Gold"] = "#B48C59", ["Tidy.Display"] = "#1C2436", ["Tidy.Mist"] = "#C9C1B3", ["Tidy.Warn"] = "#9C6A2E",
-        ["Tidy.WarnSoft"] = "#1F9C6A2E", ["Tidy.Danger"] = "#A4503A", ["Tidy.Good"] = "#4E8A5B", ["Tidy.Track"] = "#52C9C1B3",
+        ["Tidy.Bg"] = "#F8F6F1", ["Tidy.Rail"] = "#171C28", ["Tidy.Column"] = "#F2EFE8", ["Tidy.Card"] = "#FFFFFF",
+        ["Tidy.CardHover"] = "#FDFBF8", ["Tidy.Well"] = "#F2EEE7", ["Tidy.Subtle"] = "#0B000000", ["Tidy.Stroke"] = "#E8E2D7",
+        ["Tidy.StrokeSubtle"] = "#EFEAE2", ["Tidy.Text"] = "#1A1F2B", ["Tidy.Text2"] = "#7F786B", ["Tidy.Text3"] = "#A9A296",
+        ["Tidy.Accent"] = "#1C2436", ["Tidy.AccentSoft"] = "#F0ECE4", ["Tidy.TintBorder"] = "#DDD6C9", ["Tidy.OnAccent"] = "#FAF8F4",
+        ["Tidy.Gold"] = "#BC9663", ["Tidy.Display"] = "#1C2436", ["Tidy.Mist"] = "#DCD5C8", ["Tidy.Warn"] = "#94672F",
+        ["Tidy.WarnSoft"] = "#1F94672F", ["Tidy.Danger"] = "#A4503A", ["Tidy.Good"] = "#4E8A5B", ["Tidy.Track"] = "#52C9C1B3",
+        ["Tidy.RailText"] = "#B8B5AD", ["Tidy.RailTextOn"] = "#EEEAE2", ["Tidy.RailMuted"] = "#808289", ["Tidy.RailAccent"] = "#D9C29C",
+        ["Tidy.RailSelected"] = "#13FFFFFF", ["Tidy.RailHover"] = "#0BFFFFFF", ["Tidy.RailCard"] = "#0DFFFFFF", ["Tidy.RailStroke"] = "#14FFFFFF",
+        ["Tidy.RailTrack"] = "#24FFFFFF",
     };
 
     static readonly Dictionary<string, string> Dark = new()
     {
-        ["Tidy.Bg"] = "#1E2126", ["Tidy.Rail"] = "#23262C", ["Tidy.Column"] = "#202328", ["Tidy.Card"] = "#272B32",
-        ["Tidy.CardHover"] = "#2C3038", ["Tidy.Well"] = "#191C21", ["Tidy.Subtle"] = "#0FFFFFFF", ["Tidy.Stroke"] = "#32363E",
-        ["Tidy.StrokeSubtle"] = "#2F333B", ["Tidy.Text"] = "#E3DFD7", ["Tidy.Text2"] = "#A29E96", ["Tidy.Text3"] = "#6E6B66",
-        ["Tidy.Accent"] = "#7487AE", ["Tidy.AccentSoft"] = "#343C4D", ["Tidy.TintBorder"] = "#4A556B", ["Tidy.OnAccent"] = "#F7F8FA",
-        ["Tidy.Gold"] = "#C8B08A", ["Tidy.Display"] = "#CDB794", ["Tidy.Mist"] = "#41464F", ["Tidy.Warn"] = "#C9A26F",
-        ["Tidy.WarnSoft"] = "#26C9A26F", ["Tidy.Danger"] = "#CF8C77", ["Tidy.Good"] = "#7FB08A", ["Tidy.Track"] = "#5241464F",
+        ["Tidy.Bg"] = "#1B1D21", ["Tidy.Rail"] = "#121418", ["Tidy.Column"] = "#1E2024", ["Tidy.Card"] = "#222429",
+        ["Tidy.CardHover"] = "#26292F", ["Tidy.Well"] = "#18191D", ["Tidy.Subtle"] = "#0FFFFFFF", ["Tidy.Stroke"] = "#2F3238",
+        ["Tidy.StrokeSubtle"] = "#2A2D33", ["Tidy.Text"] = "#D9D4CA", ["Tidy.Text2"] = "#99948A", ["Tidy.Text3"] = "#6E6B66",
+        ["Tidy.Accent"] = "#CDB892", ["Tidy.AccentSoft"] = "#2C2F36", ["Tidy.TintBorder"] = "#3D414A", ["Tidy.OnAccent"] = "#1B1D21",
+        ["Tidy.Gold"] = "#BDA27B", ["Tidy.Display"] = "#D6C29E", ["Tidy.Mist"] = "#3A3E46", ["Tidy.Warn"] = "#C9A774",
+        ["Tidy.WarnSoft"] = "#26C9A774", ["Tidy.Danger"] = "#C98F7E", ["Tidy.Good"] = "#7FB08A", ["Tidy.Track"] = "#523A3E46",
+        ["Tidy.RailText"] = "#B8B5AD", ["Tidy.RailTextOn"] = "#EEEAE2", ["Tidy.RailMuted"] = "#7D7F86", ["Tidy.RailAccent"] = "#D9C29C",
+        ["Tidy.RailSelected"] = "#13FFFFFF", ["Tidy.RailHover"] = "#0BFFFFFF", ["Tidy.RailCard"] = "#0BFFFFFF", ["Tidy.RailStroke"] = "#12FFFFFF",
+        ["Tidy.RailTrack"] = "#20FFFFFF",
     };
 
     public static bool IsDark { get; private set; }
@@ -163,6 +173,7 @@ public static class ThemeManager
             res[k] = brush;
         }
         ApplyFluent(IsDark);
+        foreach (Window w in Application.Current.Windows) Frame.Apply(w);
     }
 
     /// <summary>
@@ -268,4 +279,52 @@ public sealed class BytesText : IValueConverter
     };
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
+/// <summary>
+/// 窗口标题栏跟着配色走 (Windows 11): 夜间用深色标题栏, 标题栏底色和页面底色一样;
+/// 圆角用系统的圆角. Windows 10 不支持这些设置, 调用会被忽略.
+/// </summary>
+public static class Frame
+{
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
+    static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+
+    const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20, DWMWA_WINDOW_CORNER_PREFERENCE = 33,
+              DWMWA_BORDER_COLOR = 34, DWMWA_CAPTION_COLOR = 35, DWMWA_TEXT_COLOR = 36;
+    public const int CornerRound = 2, CornerRoundSmall = 3;
+    const int DWMWA_SYSTEMBACKDROP_TYPE = 38, BackdropTransient = 3;
+
+    /// <summary>Windows 11 22H2 (版本 22621) 起: 系统亚克力背景、圆角和边框都可以用</summary>
+    public static bool SupportsBackdrop => OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22621) && !ForceClassic;
+
+    /// <summary>截图、冒烟测试用经典画法 (截图拍不到系统画的背景)</summary>
+    public static bool ForceClassic { get; set; }
+
+    static int ColorRef(string key) =>
+        ThemeManager.Brush(key) is System.Windows.Media.SolidColorBrush b ? b.Color.R | (b.Color.G << 8) | (b.Color.B << 16) : 0;
+
+    static void Set(IntPtr h, int attr, int value) { try { DwmSetWindowAttribute(h, attr, ref value, sizeof(int)); } catch (Exception) { } }
+
+    /// <summary>有标题栏的普通窗口: 深色模式 + 标题栏颜色</summary>
+    public static void Apply(Window w)
+    {
+        var h = new System.Windows.Interop.WindowInteropHelper(w).Handle;
+        if (h == IntPtr.Zero || w.WindowStyle == WindowStyle.None) return;
+        Set(h, DWMWA_USE_IMMERSIVE_DARK_MODE, ThemeManager.IsDark ? 1 : 0);
+        Set(h, DWMWA_CAPTION_COLOR, ColorRef("Tidy.Bg"));
+        Set(h, DWMWA_TEXT_COLOR, ColorRef("Tidy.Text"));
+    }
+
+    /// <summary>无边框的小面板 (托盘面板): 系统圆角 + 系统细边框 + 系统阴影, 和 Windows 11 的弹出菜单一样</summary>
+    public static void ApplyPopup(Window w, string borderKey)
+    {
+        var h = new System.Windows.Interop.WindowInteropHelper(w).Handle;
+        if (h == IntPtr.Zero) return;
+        Set(h, DWMWA_USE_IMMERSIVE_DARK_MODE, ThemeManager.IsDark ? 1 : 0);
+        Set(h, DWMWA_WINDOW_CORNER_PREFERENCE, CornerRound);
+        Set(h, DWMWA_BORDER_COLOR, ColorRef(borderKey));
+        Set(h, DWMWA_SYSTEMBACKDROP_TYPE, BackdropTransient);
+        if (System.Windows.Interop.HwndSource.FromHwnd(h) is { CompositionTarget: { } target }) target.BackgroundColor = Colors.Transparent;
+    }
 }

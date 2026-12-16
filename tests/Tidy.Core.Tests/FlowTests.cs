@@ -256,3 +256,144 @@ public class SystemTests
         Assert.True(NetSpeed.Split(999 * 1024).Value.Length <= 4, "要放得进细细的悬浮窗");
     }
 }
+
+/// <summary>找回: 列出回收站里的东西、放回 (不覆盖), 防误删保管区</summary>
+public class RecoveryTests : FakeHome
+{
+    public RecoveryTests() { RecycleBin.UseFallback = true; Vault.Enabled = true; }
+
+    [Fact]
+    public void ListsRecycledItemsWithOriginalPath()
+    {
+        var f = File("Documents/report.pdf", 4_000);
+        RecycleBin.Recycle(f);
+        var e = Assert.Single(RecycleBin.List());
+        Assert.True(Fs.SamePath(f, e.Original));
+        Assert.Equal(4_000, e.Size);
+        Assert.True((DateTime.UtcNow - e.DeletedUtc).TotalMinutes < 5);
+    }
+
+    [Fact]
+    public void RestoreNeverOverwrites()
+    {
+        var f = File("Documents/a.txt", 100);
+        RecycleBin.Recycle(f);
+        var e = RecycleBin.List().Single();
+        File("Documents/a.txt", 50);   // 原来的位置又有了同名文件
+        Assert.NotNull(RecycleBin.RestoreEntry(e));
+        Assert.Equal(50, new FileInfo(f).Length);
+        // 放到别的文件夹可以
+        var other = Dir("Restored");
+        Assert.Null(RecycleBin.RestoreEntry(e, other));
+        Assert.Equal(100, new FileInfo(Path.Combine(other, "a.txt")).Length);
+        Assert.Empty(RecycleBin.List());
+    }
+
+    [Fact]
+    public void EmptyKeepsItemsInVaultForSevenDays()
+    {
+        var f = File("Documents/keep.bin", 2_000);
+        RecycleBin.Recycle(f);
+        RecycleBin.Empty();
+        Assert.Empty(RecycleBin.List());
+        var kept = Assert.Single(Vault.Items());
+        Assert.True(Fs.SamePath(f, kept.Original));
+        Assert.Equal(0, Vault.PurgeExpired(DateTime.UtcNow.AddDays(6)));
+        Assert.Null(Vault.Restore(kept));
+        Assert.True(System.IO.File.Exists(f));
+        Assert.Empty(Vault.Items());
+    }
+
+    [Fact]
+    public void ExpiredVaultItemsArePurged()
+    {
+        var f = File("Documents/old.bin", 2_000);
+        RecycleBin.Recycle(f);
+        Vault.Keep(RecycleBin.List(), DateTime.UtcNow.AddDays(-8));
+        Assert.Single(Vault.Items());
+        Assert.Equal(1, Vault.PurgeExpired());
+        Assert.Empty(Vault.Items());
+    }
+
+    [Fact]
+    public void VaultOffEmptiesForReal()
+    {
+        Vault.Enabled = false;
+        RecycleBin.Recycle(File("Documents/x.bin", 500));
+        RecycleBin.Empty();
+        Assert.Empty(RecycleBin.List());
+        Assert.Empty(Vault.Items());
+        Vault.Enabled = true;
+    }
+}
+
+/// <summary>自动更新: 签名、版本比较、核对下载、替换 exe</summary>
+public class UpdaterTests : FakeHome
+{
+    static (string Priv, string Pub) Keys()
+    {
+        using var k = System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+        return (Convert.ToBase64String(k.ExportPkcs8PrivateKey()), Convert.ToBase64String(k.ExportSubjectPublicKeyInfo()));
+    }
+
+    static byte[] Sign(byte[] data, string priv)
+    {
+        using var k = System.Security.Cryptography.ECDsa.Create();
+        k.ImportPkcs8PrivateKey(Convert.FromBase64String(priv), out _);
+        return k.SignData(data, System.Security.Cryptography.HashAlgorithmName.SHA256, System.Security.Cryptography.DSASignatureFormat.Rfc3279DerSequence);
+    }
+
+    static byte[] ManifestJson(string url = "https://github.com/Luymnfield/spacious-windows/releases/download/v9.0.0/Spacious.exe") =>
+        System.Text.Encoding.UTF8.GetBytes($$"""{"version":"9.0.0","url":"{{url}}","size":10,"sha256":"{{new string('a', 64)}}","notes":"x"}""");
+
+    [Fact]
+    public void AcceptsOnlyCorrectSignature()
+    {
+        var (priv, pub) = Keys();
+        var data = ManifestJson();
+        var m = Updater.Parse(data, Sign(data, priv), pub);
+        Assert.NotNull(m);
+        Assert.Equal("9.0.0", m!.Version);
+        // 改动过的内容 / 别的密钥签的: 拒绝
+        var tampered = (byte[])data.Clone();
+        tampered[5] ^= 1;
+        Assert.Null(Updater.Parse(tampered, Sign(data, priv), pub));
+        var (other, _) = Keys();
+        Assert.Null(Updater.Parse(data, Sign(data, other), pub));
+        // 签名对, 但下载地址不是本项目的 Release: 拒绝
+        var evil = ManifestJson("https://example.com/Spacious.exe");
+        Assert.Null(Updater.Parse(evil, Sign(evil, priv), pub));
+    }
+
+    [Fact]
+    public void ComparesVersions()
+    {
+        Assert.True(Updater.IsNewer("1.7.0", new Version(1, 5, 1, 0)));
+        Assert.False(Updater.IsNewer("1.5.1", new Version(1, 5, 1, 0)));
+        Assert.False(Updater.IsNewer("1.4.9", new Version(1, 5, 1)));
+        Assert.False(Updater.IsNewer("garbage", new Version(1, 0, 0)));
+    }
+
+    [Fact]
+    public void ChecksDownloadAndSwapsExe()
+    {
+        var exe = File("app/Spacious.exe", 100);
+        var dl = File("app/new.exe", 200);
+        var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(dl)));
+        Assert.True(Updater.Matches(dl, new Updater.Manifest("2.0.0", "u", 200, hash, null)));
+        Assert.False(Updater.Matches(dl, new Updater.Manifest("2.0.0", "u", 201, hash, null)));
+        Updater.Install(exe, dl);
+        Assert.Equal(200, new FileInfo(exe).Length);
+        Assert.Equal(100, new FileInfo(Updater.OldPath(exe)).Length);
+        Updater.CleanupOld(exe);
+        Assert.False(System.IO.File.Exists(Updater.OldPath(exe)));
+    }
+
+    [Fact]
+    public void ShippedPublicKeyIsP256()
+    {
+        using var k = System.Security.Cryptography.ECDsa.Create();
+        k.ImportSubjectPublicKeyInfo(Convert.FromBase64String(Updater.PublicKey), out _);
+        Assert.Equal(256, k.KeySize);
+    }
+}

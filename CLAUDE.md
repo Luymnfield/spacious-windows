@@ -42,6 +42,13 @@ Mac 版 Toolula Trim（SwiftUI，仓库 `Luymnfield/toolula-trim`）的 Windows 
   `MainVm` / `ToolVms`（界面状态）、`FloatWindow`（桌面悬浮窗：内存环点一下整理内存 = `MemoryInfo.Trim`，
   只让后台程序交还暂时不用的内存、不结束程序；网速；可清理大小；不抢焦点、全屏时自动隐藏，设置里「显示悬浮窗」）、`Theme.xaml` + `ThemeManager`（颜色都用 DynamicResource，白天/夜间整组替换；
   系统控件用 .NET 的 Fluent 主题，加载失败就用经典样式）、`Dialogs`（确认框和失败详情）、`SmokeTest`。
+- 1.7（跟上 Mac 1.6 / 1.7）：`RecoveryView`（找回：回收站 `RecycleBin.List` 读 `$I` 记录 + 保管区，放回不覆盖）、
+  `Vault`（防误删保管区：Spacious 清空回收站时把系统盘上的项目搬到 `%LOCALAPPDATA%\ToolulaTidy\Vault\` 留 7 天）、
+  `Background.cs`（只运行一个实例：Mutex + 事件；登录时打开：HKCU Run 键 `--background`；后台时 `MemoryTrim`）、
+  关窗口时开着「后台运行」就释放主窗口只留托盘（`App.GoBackground`，`ShutdownMode=OnExplicitShutdown`），
+  `Updater`（自动更新：Release 里的 `update.json` + ECDSA P-256 签名 `update.json.sig`，核对 SHA-256 后把正在运行的 exe 改名成 `.old` 再替换；
+  私钥在发布者 Mac 的钥匙串「Spacious Windows update signing key」，`tools/UpdateKey` 签名，永远不要提交私钥）、
+  托盘面板在 Windows 11 22H2+ 用系统弹出面板外观（`Frame.ApplyPopup`：DWM 圆角、边框、亚克力），透明度 0–90%（`TrayOpacityWindow`）。
 - `tests/Tidy.Core.Tests`：xUnit，每个测试在临时的「假个人文件夹」里（`Env.UseFakeHome`），永远不碰真实文件。
 
 ## 必须遵守的原则（和 Mac 版一样）

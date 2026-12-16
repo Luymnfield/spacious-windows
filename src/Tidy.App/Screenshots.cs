@@ -66,8 +66,18 @@ public static class Screenshots
             Shot(Section.Maintenance, "maintenance");
             Shot(Section.Memory, "monitor", () => { for (int i = 0; i < 3; i++) { vm.Memory.Tick(true); Settle(w, 700); } }, 1500);
             Shot(Section.Utilities, "utilities");
+            SeedRecycleBin(home);
+            Shot(Section.Recovery, "recovery", ms: 1500);
+            // 托盘面板 (截图拍不到系统画的亚克力背景, 用经典画法)
+            Frame.ForceClassic = true;
+            var tray = new TrayPanel(vm);
+            tray.ShowNearTray();
+            Settle(tray, 1200);
+            Save(tray, Path.Combine(outDir, "tray.png"));
+            tray.Close();
             ThemeManager.Apply("dark");
             Shot(Section.Home, "home-dark");
+            Shot(Section.Recovery, "recovery-dark", ms: 1200);
         }
         catch (Exception e)
         {
@@ -103,6 +113,28 @@ public static class Screenshots
     }
 
     // MARK: 示例数据
+
+    /// <summary>「找回」页面的示例: 几个删掉的文件在 (代替) 回收站里, 一个在防误删保管区里</summary>
+    static void SeedRecycleBin(string home)
+    {
+        RecycleBin.UseFallback = true;
+        var docs = Path.Combine(home, "Documents");
+        Directory.CreateDirectory(docs);
+        var names = new[] { ("Quarterly report.xlsx", 2_400_000), ("Trip photos", 0), ("Invoice 2026-11.pdf", 380_000), ("Draft notes.docx", 96_000) };
+        foreach (var (name, size) in names)
+        {
+            var path = Path.Combine(docs, name);
+            if (size == 0)
+            {
+                Directory.CreateDirectory(path);
+                for (int i = 1; i <= 3; i++) File.WriteAllBytes(Path.Combine(path, $"IMG_{2040 + i}.jpg"), new byte[900_000]);
+            }
+            else File.WriteAllBytes(path, new byte[size]);
+            RecycleBin.Recycle(path);
+        }
+        var oldest = RecycleBin.List().FirstOrDefault(e => e.Original.EndsWith("Draft notes.docx", StringComparison.Ordinal));
+        if (oldest != null) Vault.Keep([oldest], DateTime.UtcNow.AddDays(-2));
+    }
 
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern bool DeviceIoControl(SafeFileHandle h, uint code, IntPtr inBuf, uint inSize, IntPtr outBuf, uint outSize, out uint returned, IntPtr overlapped);

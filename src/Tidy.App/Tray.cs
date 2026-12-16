@@ -124,7 +124,18 @@ public sealed class TrayPanel : Window
         DataContext = vm;
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
-        AllowsTransparency = true;
+        // Windows 11 (22H2 起): 用系统自己的弹出面板外观 — 系统圆角、细边框、阴影和亚克力磨砂背景.
+        // 更早的系统: 自己画圆角卡片 (分层窗口)
+        if (Frame.SupportsBackdrop)
+        {
+            System.Windows.Shell.WindowChrome.SetWindowChrome(this, new System.Windows.Shell.WindowChrome
+            {
+                GlassFrameThickness = new Thickness(-1), CaptionHeight = 0, ResizeBorderThickness = new Thickness(0),
+                CornerRadius = new CornerRadius(0), UseAeroCaptionButtons = false,
+            });
+            SourceInitialized += (_, _) => Frame.ApplyPopup(this, "Tidy.Stroke");
+        }
+        else AllowsTransparency = true;
         Background = Brushes.Transparent;
         ShowInTaskbar = false;
         Topmost = true;
@@ -162,19 +173,63 @@ public sealed class TrayPanel : Window
         buttons.Children.Add(awake);
         stack.Children.Add(buttons);
 
-        var border = new Border
-        {
-            Child = stack, Padding = new Thickness(16, 14, 16, 14), CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(1),
-            Margin = new Thickness(10),
-            Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 16, ShadowDepth = 2, Opacity = 0.2 },
-        };
-        border.SetResourceReference(Border.BackgroundProperty, "Tidy.Bg");
-        border.SetResourceReference(Border.BorderBrushProperty, "Tidy.Stroke");
-        SetResourceReference(ForegroundProperty, "Tidy.Text");
-        Content = border;
+        // 底部: 透明度、退出 (真的退出, 不在后台运行)
+        var line = new Border { Height = 1, Margin = new Thickness(0, 8, 0, 8) };
+        line.SetResourceReference(Border.BackgroundProperty, "Tidy.StrokeSubtle");
+        stack.Children.Add(line);
+        var foot = new DockPanel();
+        var quit = FootBtn(L("退出 Spacious"), () => ((App)Application.Current).Quit());
+        DockPanel.SetDock(quit, Dock.Right);
+        foot.Children.Add(quit);
+        foot.Children.Add(FootBtn(L("透明度…"), () => { Hide(); TrayOpacityWindow.Open(vm); }));
+        stack.Children.Add(foot);
 
-        Deactivated += (_, _) => { HiddenAt = DateTime.Now; Hide(); };
+        card = Frame.SupportsBackdrop
+            ? new Border { Child = stack, Padding = new Thickness(16, 14, 16, 12) }
+            : new Border
+            {
+                // 和 Windows 11 弹出面板一样: 8 像素圆角、1 像素细边框、柔和的阴影
+                Child = stack, Padding = new Thickness(16, 14, 16, 12), CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1),
+                Margin = new Thickness(12),
+                Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 24, ShadowDepth = 6, Direction = 270, Opacity = 0.16 },
+            };
+        if (!Frame.SupportsBackdrop) card.SetResourceReference(Border.BorderBrushProperty, "Tidy.Stroke");
+        SetResourceReference(ForegroundProperty, "Tidy.Text");
+        Content = card;
+        ApplyOpacity();
+
+        Deactivated += (_, _) => { if (Pinned) return; HiddenAt = DateTime.Now; Hide(); };
         IsVisibleChanged += (_, _) => vm.TrayOpen = IsVisible;
+    }
+
+    readonly Border card;
+
+    /// <summary>调透明度时面板一直开着 (不因失去焦点藏起来)</summary>
+    public bool Pinned { get; set; }
+
+    /// <summary>
+    /// 按设置的透明度画背景: 0 = 不透明, 最高 90%. Windows 11 上透出的是系统的亚克力磨砂,
+    /// 旧系统上直接透出桌面. 文字和按钮始终不透明
+    /// </summary>
+    public void ApplyOpacity(double? preview = null)
+    {
+        double t = Math.Clamp(preview ?? vm.Settings.TrayTransparency, 0, MaxTransparency);
+        var c = ThemeManager.Brush("Tidy.Bg") is SolidColorBrush b ? b.Color : Colors.White;
+        // 旧系统上没有磨砂, 留一点底色, 文字还能看清
+        double alpha = Frame.SupportsBackdrop ? 1 - t : 1 - t * 0.85;
+        card.Background = new SolidColorBrush(Color.FromArgb((byte)Math.Round(alpha * 255), c.R, c.G, c.B));
+        if (IsLoaded && Frame.SupportsBackdrop) Frame.ApplyPopup(this, "Tidy.Stroke");
+    }
+
+    public const double MaxTransparency = 0.9;
+
+    static Button FootBtn(string text, Action click)
+    {
+        var b = new Button { Content = text, Padding = new Thickness(6, 3, 6, 3), FontSize = 12 };
+        b.SetResourceReference(StyleProperty, "Tidy.Plain");
+        b.SetResourceReference(ForegroundProperty, "Tidy.Text2");
+        b.Click += (_, _) => click();
+        return b;
     }
 
     /// <summary>点托盘图标时面板先失去焦点自己藏起来了: 紧接着的这次点击不要再把它打开</summary>
@@ -227,6 +282,7 @@ public sealed class TrayPanel : Window
     /// <summary>放在任务栏通知区域旁边 (工作区的右下角; 任务栏在别的边时贴着那一边)</summary>
     public void ShowNearTray()
     {
+        ApplyOpacity();
         Show();
         UpdateLayout();
         var area = SystemParameters.WorkArea;
@@ -235,5 +291,95 @@ public sealed class TrayPanel : Window
         if (area.Top > 0) Top = area.Top + 4;     // 任务栏在上面
         if (area.Left > 0) Left = area.Left + 4;  // 任务栏在左边
         Activate();
+    }
+}
+
+/// <summary>设置 › 托盘面板透明度: 滑动条 (0–90%, 每格 5%), 拖动时托盘面板跟着变</summary>
+public sealed class TrayOpacityWindow : Window
+{
+    static TrayOpacityWindow? current;
+
+    public static void Open(MainVm vm)
+    {
+        if (current != null) { current.Activate(); return; }
+        current = new TrayOpacityWindow(vm);
+        current.Closed += (_, _) => current = null;
+        current.Show();
+        current.Activate();
+    }
+
+    TrayOpacityWindow(MainVm vm)
+    {
+        var app = (App)Application.Current;
+        Title = L("托盘面板透明度");
+        Width = 380;
+        SizeToContent = SizeToContent.Height;
+        ResizeMode = ResizeMode.NoResize;
+        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        Topmost = true;
+        ShowInTaskbar = false;
+        SetResourceReference(BackgroundProperty, "Tidy.Bg");
+        SetResourceReference(ForegroundProperty, "Tidy.Text");
+        SetResourceReference(FontFamilyProperty, "Tidy.Font");
+        FontSize = 13;
+        SourceInitialized += (_, _) => Frame.Apply(this);
+
+        double original = vm.Settings.TrayTransparency;
+        var stack = new StackPanel { Margin = new Thickness(20, 18, 20, 16) };
+        stack.Children.Add(Build.Text(L("托盘面板透明度"), 15, null, FontWeights.SemiBold));
+        var hint = Build.Text(L("拖动时托盘面板会跟着变化。文字和按钮始终清楚可见"), 12, "Tidy.Text2", wrap: true);
+        hint.Margin = new Thickness(0, 4, 0, 14);
+        stack.Children.Add(hint);
+
+        var value = Build.Text("", 13, "Tidy.Text", FontWeights.SemiBold);
+        value.Width = 44;
+        value.TextAlignment = TextAlignment.Right;
+        var slider = new Slider
+        {
+            Minimum = 0, Maximum = TrayPanel.MaxTransparency, TickFrequency = 0.05, IsSnapToTickEnabled = true,
+            Value = original, VerticalAlignment = VerticalAlignment.Center,
+        };
+        System.Windows.Automation.AutomationProperties.SetAutomationId(slider, "tray-opacity");
+        System.Windows.Automation.AutomationProperties.SetName(slider, L("托盘面板透明度"));
+        void Update()
+        {
+            value.Text = $"{Math.Round(slider.Value * 100)}%";
+            app.PreviewTrayOpacity(slider.Value);
+        }
+        slider.ValueChanged += (_, _) => Update();
+        var row = new DockPanel();
+        DockPanel.SetDock(value, Dock.Right);
+        row.Children.Add(value);
+        row.Children.Add(slider);
+        stack.Children.Add(row);
+        var scale = new DockPanel { Margin = new Thickness(0, 2, 52, 0) };
+        var right = Build.Text("90%", 11, "Tidy.Text3");
+        DockPanel.SetDock(right, Dock.Right);
+        scale.Children.Add(right);
+        scale.Children.Add(Build.Text(L("不透明"), 11, "Tidy.Text3"));
+        stack.Children.Add(scale);
+
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 18, 0, 0) };
+        var reset = new Button { Content = L("恢复不透明"), Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 8, 0) };
+        reset.SetResourceReference(StyleProperty, "Tidy.Button");
+        reset.Click += (_, _) => slider.Value = 0;
+        var done = new Button { Content = L("完成"), Padding = new Thickness(16, 5, 16, 5), IsDefault = true };
+        done.SetResourceReference(StyleProperty, "Tidy.Primary");
+        bool saved = false;
+        done.Click += (_, _) =>
+        {
+            saved = true;
+            vm.Settings.TrayTransparency = Math.Round(slider.Value, 2);
+            vm.SaveSettings();
+            Close();
+        };
+        buttons.Children.Add(reset);
+        buttons.Children.Add(done);
+        stack.Children.Add(buttons);
+        Content = stack;
+
+        Loaded += (_, _) => { app.ShowTrayPreview(true); Update(); };
+        // 关掉窗口但没点「完成」: 改回原来的透明度
+        Closed += (_, _) => app.ShowTrayPreview(false, saved ? null : original);
     }
 }

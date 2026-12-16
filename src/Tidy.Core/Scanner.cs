@@ -303,8 +303,9 @@ public static class Scanner
         // 假个人文件夹模式 / 不是 Windows: 只看代替用的文件夹, 一项一项列出
         if (!OperatingSystem.IsWindows() || Env.IsFake)
         {
+            var names = RecycleBin.List().ToDictionary(e => Fs.Norm(Path.GetDirectoryName(e.ContentPath)!), e => Path.GetFileName(e.Original), StringComparer.OrdinalIgnoreCase);
             var cands = Fs.Children(RecycleBin.FallbackDir)
-                .Select(p => new Candidate([p], Path.GetFileName(p), true, p, Mode: CleanMode.Permanent)).ToList();
+                .Select(p => new Candidate([p], names.GetValueOrDefault(Fs.Norm(p)) ?? Path.GetFileName(p), true, p, Mode: CleanMode.Permanent)).ToList();
             return new ScanOutput(Items(cands));
         }
         var (size, count) = RecycleBin.Query();

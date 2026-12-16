@@ -26,6 +26,14 @@ public static class Cleaner
             throw new TidyException(L("不在允许清理的位置：%@", path));
         if (permanent)
         {
+            // 代替回收站的文件夹 (测试、假个人文件夹) 里的一项: 和真的回收站一样先进防误删保管区
+            if (kind == CategoryKind.RecycleBin && Vault.Enabled
+                && RecycleBin.List().FirstOrDefault(e => Fs.SamePath(Path.GetDirectoryName(e.ContentPath)!, path)) is { } entry
+                && Vault.Keep([entry]).Count > 0)
+            {
+                Fs.DeleteTree(path);
+                return null;
+            }
             Fs.DeleteTree(path);
             return null;
         }

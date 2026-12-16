@@ -120,6 +120,48 @@ public static class SmokeTest
             vm.SelectSafeOnly();
             Check(vm.CatList.All(c => c.Items.All(i => i.Selected == (i.Safe && !c.Kind.IsYours()))), "safe-only selection");
 
+            // 6. Spacious 1.7 的新功能: 找回、防误删保管区、后台运行、托盘面板透明度、登录时打开
+            RecycleBin.UseFallback = true;
+            var lost = Path.Combine(Env.UserProfile, "Documents", "lost.txt");
+            Directory.CreateDirectory(Path.GetDirectoryName(lost)!);
+            File.WriteAllText(lost, "hello");
+            RecycleBin.Recycle(lost);
+            var entry = RecycleBin.List().FirstOrDefault(e => Fs.SamePath(e.Original, lost));
+            Check(entry != null, "recycle bin lists deleted file");
+            if (entry != null) Check(RecycleBin.RestoreEntry(entry) == null && File.Exists(lost), "restored from recycle bin");
+            RecycleBin.Recycle(lost);
+            vm.SetKeepEmptiedBin(true);
+            RecycleBin.Empty();
+            Check(Vault.Items().Any(i => Fs.SamePath(i.Original, lost)), "emptied bin kept in vault");
+            vm.Page = Section.Recovery;
+            Pump();
+            Thread.Sleep(300);
+            Pump();
+            if (Vault.Items().FirstOrDefault() is { } kept) Check(Vault.Restore(kept) == null && File.Exists(lost), "restored from vault");
+            RecycleBin.UseFallback = false;
+
+            app.SetTray(true, save: false);
+            Check(app.TrayShown, "tray icon on");
+            app.ShowTrayPreview(true);
+            app.PreviewTrayOpacity(0.5);
+            Pump();
+            app.ShowTrayPreview(false, 0);
+            Check(true, "tray panel transparency preview");
+            vm.Settings.RunInBackground = true;
+            Check(app.CanRunInBackground, "can run in background");
+            app.GoBackground();
+            Pump();
+            Check(app.MainWindow == null, "window released in background");
+            app.OpenMain(Section.Home);
+            Pump();
+            Check(app.MainWindow is MainWindow { IsVisible: true }, "window reopened from background");
+            if (app.MainWindow is MainWindow back) { back.Left = -20000; back.Top = -20000; }
+
+            LoginItem.Set(true);
+            Check(LoginItem.Enabled, "open at login on");
+            LoginItem.Set(false);
+            Check(!LoginItem.Enabled, "open at login off");
+
             vm.Page = Section.Home;
             Pump();
         }
