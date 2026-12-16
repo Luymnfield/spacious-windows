@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- 在 Mac / Linux 上也能编译 Windows 程序 (只编译, 不运行) -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <Version>1.5.1</Version>
+    <Version>1.7.0</Version>
     <Company>Toolula</Company>
     <Product>Spacious</Product>
   </PropertyGroup>
