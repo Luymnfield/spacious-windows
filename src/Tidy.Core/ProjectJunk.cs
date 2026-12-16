@@ -47,9 +47,15 @@ public static class ProjectJunk
     /// <summary>各个硬盘根目录下常见的代码文件夹 (例如 D:\dev), 也一起找</summary>
     static readonly string[] DevRootNames = ["dev", "src", "code", "projects", "repos", "source", "work", "git", "github"];
 
+    /// <summary>设置「也在其他硬盘上找开发项目」: 其他本机硬盘上你自己的文件夹也找</summary>
+    public static bool IncludeOtherDrives { get; set; }
+
     public static List<string> Roots()
     {
         var roots = Scanner.PersonalRoots();
+        if (IncludeOtherDrives)
+            foreach (var root in Safety.OtherDriveRoots())
+                roots.AddRange(Fs.ChildDirs(root).Where(d => !Fs.IsHidden(d) && Safety.IsOtherDriveFile(d) && !roots.Any(r => Fs.SamePath(r, d))));
         if (OperatingSystem.IsWindows() && !Env.IsFake)
         {
             foreach (var d in DriveInfo.GetDrives())
@@ -118,7 +124,7 @@ public static class ProjectJunk
             int days = (int)Math.Max(0, (now - LastChange(project)).TotalDays);
             bool stale = days >= StaleDays;
             cands.Add(new Scanner.Candidate([path], $"{Path.GetFileName(project)} · {rule.Label}", stale, null,
-                Detail: L("%@ 天没改过 · %@", days, Env.Short(path)), Note: stale ? null : L("最近在用")));
+                Detail: L("%@ 天没改过 · %@", days, Env.Short(path)), Note: stale ? null : L("最近在用"), IdleDays: days));
         }
         return new ScanOutput(Scanner.Items(cands));
     }

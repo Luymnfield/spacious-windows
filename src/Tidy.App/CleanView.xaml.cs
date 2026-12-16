@@ -65,6 +65,44 @@ public partial class CleanView : UserControl, IPage
         if ((sender as FrameworkElement)?.DataContext is CleanItem item) ShellUtil.Reveal(item.RevealPath);
     }
 
+    /// <summary>右键: 在资源管理器中显示、以后不再显示、压缩 (NTFS 压缩, 文件不变, 占用变小)</summary>
+    void Row_Menu(object sender, MouseButtonEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not CleanItem item) return;
+        var kind = vm.Current.Kind;
+        var menu = new ContextMenu();
+        var reveal = new MenuItem { Header = L("在资源管理器中显示"), IsEnabled = item.RevealPath != null };
+        reveal.Click += (_, _) => ShellUtil.Reveal(item.RevealPath);
+        menu.Items.Add(reveal);
+        if (vm.CanShrink(kind, item))
+        {
+            var shrink = new MenuItem { Header = L("压缩（不删除，占用变小）…") };
+            shrink.Click += (_, _) => _ = vm.ShrinkItem(kind, item);
+            menu.Items.Add(shrink);
+        }
+        menu.Items.Add(new Separator());
+        var hide = new MenuItem { Header = L("以后不再显示") };
+        hide.Click += (_, _) => vm.Hide(kind, item);
+        menu.Items.Add(hide);
+        menu.IsOpen = true;
+        e.Handled = true;
+    }
+
+    void Unhide_Click(object sender, RoutedEventArgs e) => vm.UnhideAll(vm.Current.Kind);
+
+    void Idle_Click(object sender, RoutedEventArgs e)
+    {
+        var kind = vm.Current.Kind;
+        var menu = new ContextMenu { PlacementTarget = IdleButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Top };
+        foreach (var days in new[] { 30, 90, 180, 365 })
+        {
+            var item = new MenuItem { Header = L("超过 %@ 天没用过的", days) };
+            item.Click += (_, _) => vm.SelectIdle(kind, days);
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
+    }
+
     void Large_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (!filling && LargeCombo.SelectedIndex >= 0) vm.SetLargeThreshold(LargeOptions[LargeCombo.SelectedIndex]);

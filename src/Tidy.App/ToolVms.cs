@@ -61,7 +61,7 @@ public sealed class UninstallVm(MainVm main) : ObservableObject
         Loading = false;
         Loaded = true;
         Filter();
-        Raise(nameof(CountText)); Raise(nameof(RailText)); Raise(nameof(IsEmpty));
+        Raise(nameof(CountText)); Raise(nameof(RailText)); Raise(nameof(IsEmpty)); Raise(nameof(Twice)); Raise(nameof(TwiceText));
         // 在后台算实际大小 (有安装文件夹的)
         var list = all.ToList();
         await Task.Run(() =>
@@ -167,7 +167,96 @@ public sealed class UninstallVm(MainVm main) : ObservableObject
 
     public void CancelWait() => cancelWait = true;
 
-    public void OnUndo() { if (Loaded) _ = LoadLeftovers(); }
+    public void OnUndo() { if (Loaded) _ = LoadLeftovers(); if (OrphansScanned) _ = ScanOrphans(); }
+
+    // ---- 残留: 已经卸载的程序留下的文件夹、失效的快捷方式 ----
+
+    public ObservableCollection<CleanItem> Orphans { get; } = [];
+    bool orphansScanning, orphansScanned;
+    public bool OrphansScanning { get => orphansScanning; private set { Set(ref orphansScanning, value); Raise(nameof(OrphanText)); } }
+    public bool OrphansScanned { get => orphansScanned; private set { Set(ref orphansScanned, value); Raise(nameof(OrphanText)); } }
+    public long OrphanSelectedSize => Orphans.Where(o => o.Selected).Sum(o => o.Size);
+    public int OrphanSelectedCount => Orphans.Count(o => o.Selected);
+    public string OrphanSelectedText => L("已选 %@ 项 · %@", OrphanSelectedCount, Bytes.Format(OrphanSelectedSize));
+    public string OrphanText => OrphansScanning ? L("正在查找残留…")
+        : !OrphansScanned ? "" : Orphans.Count == 0 ? L("没有找到残留")
+        : L("找到 %@ 项（%@）。文件夹默认不勾选，请确认不再需要", Orphans.Count, Bytes.Format(Orphans.Sum(o => o.Size)));
+
+    public async Task ScanOrphans()
+    {
+        if (OrphansScanning) return;
+        if (!Loaded) await Load();
+        OrphansScanning = true;
+        var apps = all.ToList();
+        var running = MemoryInfo.RunningProcessNames();
+        var found = await Task.Run(() => global::Toolula.Tidy.Orphans.Scan(apps, running));
+        foreach (var o in Orphans) o.PropertyChanged -= OnOrphanChanged;
+        Orphans.Clear();
+        foreach (var o in found) { o.PropertyChanged += OnOrphanChanged; Orphans.Add(o); }
+        OrphansScanning = false;
+        OrphansScanned = true;
+        RaiseOrphans();
+    }
+
+    void OnOrphanChanged(object? s, PropertyChangedEventArgs e) => RaiseOrphans();
+
+    void RaiseOrphans()
+    {
+        Raise(nameof(OrphanSelectedSize)); Raise(nameof(OrphanSelectedCount)); Raise(nameof(OrphanSelectedText)); Raise(nameof(OrphanText));
+    }
+
+    public async Task RemoveOrphans()
+    {
+        var items = Orphans.Where(o => o.Selected).ToList();
+        if (items.Count == 0) return;
+        var ok = Dialogs.Confirm(L("移除 %@ 项残留？", items.Count),
+            L("会移到回收站（%@），需要时可以放回去。", Bytes.Format(items.Sum(i => i.Size))), L("移到回收站"), destructive: true);
+        if (!ok) return;
+        var r = await Task.Run(() => global::Toolula.Tidy.Orphans.Remove(items));
+        var id = main.AddRecord(r.Freed, r.Done, [L("残留")], r.Moves, []);
+        var msg = L("已把 %@ 项残留移到回收站", r.Done);
+        if (r.Failures.Count > 0) msg += L("；%@ 项没能处理", r.Failures.Count);
+        main.Report(msg, r.Moves.Count > 0 ? id : null, r.Failures);
+        foreach (var i in items.Where(i => !i.Paths.Any(Fs.Exists))) { i.PropertyChanged -= OnOrphanChanged; Orphans.Remove(i); }
+        RaiseOrphans();
+    }
+
+    // ---- 装了两份: 同一个程序在列表里出现好几次 ----
+
+    public List<global::Toolula.Tidy.Orphans.TwiceGroup> Twice => global::Toolula.Tidy.Orphans.InstalledTwice(all);
+    public string TwiceText => !Loaded ? "" : Twice.Count == 0 ? L("没有装了两份的程序") : L("%@ 个程序装了不止一份。通常留下版本最新的那一份", Twice.Count);
+
+    /// <summary>卸载某一份 (运行它自带的卸载程序, 不清理残留: 另一份还在用)</summary>
+    public async Task UninstallCopy(InstalledApp app)
+    {
+        if (Busy) return;
+        var ok = Dialogs.Confirm(L("卸载「%@」？", $"{app.Name} {app.Version}".Trim()),
+            L("会运行它自带的卸载程序。另一份还装着，所以不会清理它的设置和数据。"), L("卸载"), destructive: true);
+        if (!ok) return;
+        Busy = true;
+        BusyText = L("正在运行「%@」的卸载程序，请在它的窗口里完成卸载…", app.Name);
+        try
+        {
+            var p = Uninstaller.RunUninstaller(app);
+            if (p != null) await p.WaitForExitAsync();
+            var until = DateTime.Now.AddMinutes(10);
+            while (Uninstaller.StillInstalled(app) && DateTime.Now < until && !cancelWait) await Task.Delay(1500);
+            if (!Uninstaller.StillInstalled(app))
+            {
+                all.Remove(app);
+                Filter();
+                main.Show(L("已卸载「%@」", app.Name));
+            }
+            else main.Report(L("「%@」还没有卸载（可能被取消了）", app.Name));
+        }
+        catch (System.ComponentModel.Win32Exception e) when (e.NativeErrorCode == 1223) { main.Show(L("已取消")); }
+        catch (Exception e) { main.Report(L("没能卸载「%@」", app.Name), null, [new Failure(app.Name, Safety.Reason(e))]); }
+        finally
+        {
+            Busy = false;
+            Raise(nameof(Twice)); Raise(nameof(TwiceText)); Raise(nameof(CountText)); Raise(nameof(RailText));
+        }
+    }
 }
 
 // MARK: 启动项
@@ -545,14 +634,117 @@ public sealed class MemoryVm(MainVm main) : ObservableObject
     public string CommitText => L("已提交 %@ / %@（含虚拟内存）", Bytes.Format(Snap.CommitUsed), Bytes.Format(Snap.CommitLimit));
     public double UsedFraction => Snap.UsedFraction;
     public string RailText => L("压力%@", PressureTitle);
+    public string MonitorRailText => $"CPU {CpuText}";
 
-    /// <summary>每 2 秒一次. 在内存页面时每 4 秒刷新一次进程列表</summary>
-    public void Tick(bool visible)
+    // ---- 系统监控 (CPU、磁盘、网络、GPU、电池、处理器速度、麦克风 / 摄像头、高负载进程、AI 编程助手用量) ----
+
+    readonly SystemMonitor monitor = new();
+    public NetSpeed Net { get; } = new();
+    readonly AgentUsage agents = new();
+    public List<double> CpuHistory { get; } = [];
+    public List<double> NetHistory { get; } = [];
+    public List<double> DiskHistory { get; } = [];
+    public double Cpu => monitor.Cpu;
+    public string CpuText => $"{Math.Round(monitor.Cpu * 100)}%";
+    public string CpuSub => L("%@ 个逻辑处理器", Environment.ProcessorCount);
+    public string DiskReadText => L("读 %@", NetSpeed.Short(monitor.DiskReadPerSecond));
+    public string DiskWriteText => L("写 %@", NetSpeed.Short(monitor.DiskWritePerSecond));
+    public string NetDownText => L("下载 %@", NetSpeed.Short(Net.DownPerSecond));
+    public string NetUpText => L("上传 %@", NetSpeed.Short(Net.UpPerSecond));
+    public bool HasGpu => monitor.Gpu != null;
+    public double GpuValue => monitor.Gpu ?? 0;
+    public string GpuText => monitor.Gpu is double g ? $"{Math.Round(g * 100)}%" : "—";
+    public string GpuSub => monitor.GpuMemory is long m && m > 0 ? L("显存 %@", Bytes.Format(m)) : L("显卡占用");
+    BatteryInfo? battery;
+    CpuSpeed? speed;
+    PrivacyStatus privacy = PrivacyStatus.None;
+    public bool HasBattery => battery != null;
+    public string BatteryTitle => battery?.Title ?? L("没有电池（台式机）");
+    public string BatterySub => battery?.Sub ?? "";
+    public double BatteryValue => (battery?.Percent ?? 0) / 100.0;
+    public string SpeedTitle => speed?.Title ?? L("处理器状态");
+    public string SpeedDetail => speed?.Detail ?? L("读不到处理器速度");
+    public bool Throttled => speed?.Throttled == true;
+    public PrivacyStatus Privacy => privacy;
+    public string PrivacyText => privacy.Summary;
+    public string PrivacyApps => string.Join(L("、"), privacy.Microphone.Concat(privacy.Camera).Distinct());
+    public bool PrivacyInUse => privacy.MicInUse || privacy.CamInUse;
+    List<CpuRow> cpuRows = [];
+    public List<CpuRow> CpuRows { get => cpuRows; private set { cpuRows = value; Raise(); } }
+    AgentSnapshot agentSnap = AgentSnapshot.Empty;
+    List<AgentRow> agentRows = [];
+    public List<AgentRow> AgentRows => agentRows;
+    public bool HasAgents => agentSnap.Detected;
+    public string AgentTotal => L("5 小时 %@ · 今天 %@ tokens", AgentUsage.Compact(agentSnap.Last5h.All), AgentUsage.Compact(agentSnap.Today.All));
+    List<DiskHealth> diskHealth = [];
+    public List<DiskHealth> DiskHealthList => diskHealth;
+    public bool HasDiskHealth => diskHealth.Count > 0;
+    public event Action? Sampled;
+
+    static void Push(List<double> list, double v) { list.Add(v); if (list.Count > 60) list.RemoveAt(0); }
+
+    /// <summary>每 2 秒一次. 在监控页面时每 4 秒刷新一次进程列表</summary>
+    public void Tick(bool visible, bool trayOpen = false)
     {
         LoadHistory.Add(Snap.LoadPercent);
         if (LoadHistory.Count > 60) LoadHistory.RemoveAt(0);
+        bool live = visible || trayOpen;
+        try { monitor.Sample(processes: live && ticks % 2 == 0); } catch (Exception) { }
+        Net.Sample();
+        Push(CpuHistory, monitor.Cpu);
+        Push(NetHistory, Net.DownPerSecond + Net.UpPerSecond);
+        Push(DiskHistory, monitor.DiskReadPerSecond + monitor.DiskWritePerSecond);
+        if (live && ticks % 2 == 0) CpuRows = monitor.TopCpu.Select(g => new CpuRow(g)).ToList();
+        if (ticks % 5 == 0 && !slowBusy) _ = SampleSlow();
+        if (live && ticks % 15 == 0 && main.Settings.ShowAgentUsage) _ = RefreshAgents();
         RaiseAll();
-        if (visible && ticks++ % 2 == 0) _ = RefreshGroups();
+        Sampled?.Invoke();
+        if (visible && ticks % 2 == 0) _ = RefreshGroups();
+        ticks++;
+    }
+
+    bool slowBusy;
+
+    /// <summary>电池 (WMI)、处理器速度、麦克风 / 摄像头: 读得慢, 放到后台</summary>
+    async Task SampleSlow()
+    {
+        slowBusy = true;
+        try
+        {
+            var (b, sp, pr) = await Task.Run(() => (SystemMonitor.Battery(), SystemMonitor.Speed(), SystemMonitor.Privacy()));
+            battery = b; speed = sp; privacy = pr;
+            RaiseAll();
+        }
+        catch (Exception) { }
+        finally { slowBusy = false; }
+    }
+
+    bool agentsBusy;
+    public async Task RefreshAgents()
+    {
+        if (agentsBusy) return;
+        agentsBusy = true;
+        try
+        {
+            agentSnap = await Task.Run(() => agents.Scan());
+            agentRows = agentSnap.Agents.Select(a => new AgentRow(a, agentSnap.ScannedAt)).ToList();
+        }
+        catch (Exception) { }
+        finally { agentsBusy = false; }
+        Raise(nameof(AgentRows)); Raise(nameof(HasAgents)); Raise(nameof(AgentTotal));
+    }
+
+    public async Task RefreshDiskHealth()
+    {
+        diskHealth = await Task.Run(DiskHealth.Read);
+        Raise(nameof(DiskHealthList)); Raise(nameof(HasDiskHealth));
+    }
+
+    public async Task QuitCpu(CpuGroup g, bool force)
+    {
+        var pg = new ProcessGroup { Key = g.Key, Name = g.Name, ExePath = g.ExePath, Bytes = g.Bytes, HasWindow = true };
+        pg.Pids.AddRange(g.Pids);
+        await Quit(pg, force);
     }
 
     public async Task RefreshGroups()

@@ -38,7 +38,7 @@ public partial class FloatWindow : Window
     {
         this.vm = vm;
         InitializeComponent();
-        LogoButton.ToolTip = L("打开 Toolula Trim");
+        LogoButton.ToolTip = L("打开 Spacious");
         CleanTitle.Text = L("清理");
         shown = target = vm.Mem.UsedFraction;
 
@@ -260,7 +260,7 @@ public partial class FloatWindow : Window
     {
         var app = (App)Application.Current;
         var menu = new ContextMenu();
-        var open = new MenuItem { Header = L("打开 Toolula Trim") };
+        var open = new MenuItem { Header = L("打开 Spacious") };
         open.Click += (_, _) => app.OpenMain(null);
         var free = new MenuItem { Header = L("整理内存"), IsEnabled = !vm.Freeing };
         free.Click += (_, _) => _ = Free();

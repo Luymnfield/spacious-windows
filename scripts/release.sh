@@ -1,6 +1,6 @@
 #!/bin/zsh
-# 发布新版本 (在 Mac 上交叉编译): 单元测试、翻译检查、发布单文件 ToolulaTrim.exe (x64)、
-# 打 tag、发布 GitHub Release, 然后更新官网 /apps/trim 页的下载数据。
+# 发布新版本 (在 Mac 上交叉编译): 单元测试、翻译检查、发布单文件 Spacious.exe (x64)、
+# 打 tag、发布 GitHub Release, 然后更新官网 /apps/spacious 页的下载数据。
 #
 #   ./scripts/release.sh 1.1.8                 # 发布
 #   ./scripts/release.sh 1.1.8 --notes "…"     # 自定义发布说明
@@ -32,7 +32,7 @@ done
 gh release view "v$VERSION" -R "$REPO" >/dev/null 2>&1 && { echo "v$VERSION 已经发布过了"; exit 1; }
 [[ -z "$(git status --porcelain -- src tests Localization)" ]] || { echo "代码有未提交的改动, 先提交"; exit 1; }
 
-# 更新官网 /apps/trim 的下载数据: 只稀疏克隆官网的 scripts/ 和 src/content/ (几百 KB)。
+# 更新官网 /apps/spacious 的下载数据: 只稀疏克隆官网的 scripts/ 和 src/content/ (几百 KB)。
 site_refresh() {
   local tmp
   tmp=$(mktemp -d) || return 1
@@ -45,7 +45,7 @@ site_refresh() {
         echo "✓ 官网下载数据已经是最新"
       else
         git add src/content/desktop-apps-releases.json &&
-          git commit -qm "apps: Toolula Trim for Windows $VERSION release data" &&
+          git commit -qm "apps: Spacious for Windows $VERSION release data" &&
           git push -q origin HEAD:main &&
           echo "✓ 官网下载数据已提交到 $SITE_REPO main (下次上传 Hostinger 后生效)"
       fi
@@ -64,7 +64,7 @@ rm -rf artifacts
 "$DOTNET" publish src/Tidy.App -c Release -r win-x64 --self-contained true \
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true \
   -o artifacts
-EXE=artifacts/ToolulaTrim.exe
+EXE=artifacts/Spacious.exe
 [[ -f "$EXE" ]] || { echo "没有生成 $EXE"; exit 1; }
 
 git add Directory.Build.props
@@ -73,10 +73,10 @@ git push -q origin HEAD
 git tag -f "v$VERSION" >/dev/null
 git push -q origin "v$VERSION"
 
-[[ -n "$NOTES" ]] || NOTES="Toolula Trim $VERSION for Windows 10 and 11 (x64; runs on Windows 11 ARM laptops through Windows' x64 emulation).
+[[ -n "$NOTES" ]] || NOTES="Spacious $VERSION for Windows 10 and 11 (x64; runs on Windows 11 ARM laptops through Windows' x64 emulation).
 
-Download ToolulaTrim.exe and double-click it; there is nothing to install. The file is not yet code-signed: if SmartScreen warns, click “More info”, then “Run anyway”."
-gh release create "v$VERSION" "$EXE" -R "$REPO" --title "Toolula Trim $VERSION for Windows" --notes "$NOTES"
+Download Spacious.exe and double-click it; there is nothing to install. The file is not yet code-signed: if SmartScreen warns, click “More info”, then “Run anyway”."
+gh release create "v$VERSION" "$EXE" -R "$REPO" --title "Spacious $VERSION for Windows" --notes "$NOTES"
 echo "✓ 已发布: https://github.com/$REPO/releases/tag/v$VERSION"
 
 if [[ $SITE == 1 ]]; then

@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <RootNamespace>Toolula.Tidy.App</RootNamespace>
-    <AssemblyName>ToolulaTrim</AssemblyName>
+    <AssemblyName>Spacious</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- 只发布 64 位 (x64 / ARM64) -->

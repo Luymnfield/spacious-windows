@@ -127,22 +127,25 @@ public static class ShellUtil
 /// <summary>白天 / 夜间模式: 换一整组颜色 (所有颜色都用 DynamicResource, 马上生效)</summary>
 public static class ThemeManager
 {
+    // 墨蓝香槟配色 (和 Mac 版 Spacious 一样). 夜间: 底色不用纯黑, 文字不用纯白, 强调色降低饱和度
     static readonly Dictionary<string, string> Light = new()
     {
-        ["Tidy.Bg"] = "#F6F7F9", ["Tidy.Rail"] = "#ECEEF1", ["Tidy.Card"] = "#FFFFFF", ["Tidy.CardHover"] = "#F1F3F6",
-        ["Tidy.Subtle"] = "#0A000000", ["Tidy.Stroke"] = "#E1E4E8", ["Tidy.Text"] = "#1B1F24", ["Tidy.Text2"] = "#5F6872",
-        ["Tidy.Text3"] = "#9AA1A9", ["Tidy.Accent"] = "#3BB57A", ["Tidy.AccentSoft"] = "#223BB57A", ["Tidy.OnAccent"] = "#FFFFFF",
-        ["Tidy.Warn"] = "#D9730D", ["Tidy.WarnSoft"] = "#1FD9730D", ["Tidy.Danger"] = "#D64541", ["Tidy.Good"] = "#2EA043",
-        ["Tidy.Track"] = "#14000000",
+        ["Tidy.Bg"] = "#F7F4EE", ["Tidy.Rail"] = "#EEE9E0", ["Tidy.Column"] = "#F2EEE7", ["Tidy.Card"] = "#FFFFFF",
+        ["Tidy.CardHover"] = "#FDFBF7", ["Tidy.Well"] = "#EFEAE1", ["Tidy.Subtle"] = "#0B000000", ["Tidy.Stroke"] = "#E5DFD4",
+        ["Tidy.StrokeSubtle"] = "#ECE7DE", ["Tidy.Text"] = "#1F2229", ["Tidy.Text2"] = "#7C7568", ["Tidy.Text3"] = "#A9A296",
+        ["Tidy.Accent"] = "#1C2436", ["Tidy.AccentSoft"] = "#E1E2E8", ["Tidy.TintBorder"] = "#C7CCD9", ["Tidy.OnAccent"] = "#FAF8F4",
+        ["Tidy.Gold"] = "#B48C59", ["Tidy.Display"] = "#1C2436", ["Tidy.Mist"] = "#C9C1B3", ["Tidy.Warn"] = "#9C6A2E",
+        ["Tidy.WarnSoft"] = "#1F9C6A2E", ["Tidy.Danger"] = "#A4503A", ["Tidy.Good"] = "#4E8A5B", ["Tidy.Track"] = "#52C9C1B3",
     };
 
     static readonly Dictionary<string, string> Dark = new()
     {
-        ["Tidy.Bg"] = "#1D1E21", ["Tidy.Rail"] = "#232428", ["Tidy.Card"] = "#2A2C30", ["Tidy.CardHover"] = "#33353A",
-        ["Tidy.Subtle"] = "#12FFFFFF", ["Tidy.Stroke"] = "#3A3D43", ["Tidy.Text"] = "#ECEDEF", ["Tidy.Text2"] = "#A8AEB6",
-        ["Tidy.Text3"] = "#6E747C", ["Tidy.Accent"] = "#4AC785", ["Tidy.AccentSoft"] = "#2E4AC785", ["Tidy.OnAccent"] = "#0E1A13",
-        ["Tidy.Warn"] = "#F0A23B", ["Tidy.WarnSoft"] = "#26F0A23B", ["Tidy.Danger"] = "#F0625D", ["Tidy.Good"] = "#4CC38A",
-        ["Tidy.Track"] = "#26FFFFFF",
+        ["Tidy.Bg"] = "#1E2126", ["Tidy.Rail"] = "#23262C", ["Tidy.Column"] = "#202328", ["Tidy.Card"] = "#272B32",
+        ["Tidy.CardHover"] = "#2C3038", ["Tidy.Well"] = "#191C21", ["Tidy.Subtle"] = "#0FFFFFFF", ["Tidy.Stroke"] = "#32363E",
+        ["Tidy.StrokeSubtle"] = "#2F333B", ["Tidy.Text"] = "#E3DFD7", ["Tidy.Text2"] = "#A29E96", ["Tidy.Text3"] = "#6E6B66",
+        ["Tidy.Accent"] = "#7487AE", ["Tidy.AccentSoft"] = "#343C4D", ["Tidy.TintBorder"] = "#4A556B", ["Tidy.OnAccent"] = "#F7F8FA",
+        ["Tidy.Gold"] = "#C8B08A", ["Tidy.Display"] = "#CDB794", ["Tidy.Mist"] = "#41464F", ["Tidy.Warn"] = "#C9A26F",
+        ["Tidy.WarnSoft"] = "#26C9A26F", ["Tidy.Danger"] = "#CF8C77", ["Tidy.Good"] = "#7FB08A", ["Tidy.Track"] = "#5241464F",
     };
 
     public static bool IsDark { get; private set; }
@@ -241,11 +244,13 @@ public static class Build
         return t;
     }
 
-    /// <summary>圆形底色里的图标</summary>
+    /// <summary>圆角方块淡底里的图标 (和 Mac 版的 IconBadge 一样)</summary>
     public static Border IconCircle(string glyph, double size, double fontSize)
     {
-        var b = new Border { Width = size, Height = size, CornerRadius = new CornerRadius(size / 2), Child = Glyph(glyph, fontSize, "Tidy.Accent") };
+        var b = new Border { Width = size, Height = size, CornerRadius = new CornerRadius(size * 0.28), Child = Glyph(glyph, fontSize, "Tidy.Accent"),
+                             BorderThickness = new Thickness(1) };
         b.SetResourceReference(Border.BackgroundProperty, "Tidy.AccentSoft");
+        b.SetResourceReference(Border.BorderBrushProperty, "Tidy.TintBorder");
         return b;
     }
 }

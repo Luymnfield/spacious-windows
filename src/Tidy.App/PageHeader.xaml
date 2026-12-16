@@ -4,7 +4,7 @@
     <Border BorderBrush="{DynamicResource Tidy.Stroke}" BorderThickness="0,0,0,1" Padding="28,22,28,14">
         <StackPanel>
             <DockPanel>
-                <Border DockPanel.Dock="Left" Width="52" Height="52" CornerRadius="26" Background="{DynamicResource Tidy.AccentSoft}">
+                <Border DockPanel.Dock="Left" Width="48" Height="48" Style="{StaticResource Tidy.IconBadge}">
                     <TextBlock x:Name="GlyphText" Style="{StaticResource Tidy.Glyph}" FontSize="22" Foreground="{DynamicResource Tidy.Accent}"/>
                 </Border>
                 <ContentPresenter x:Name="RightHost" DockPanel.Dock="Right" VerticalAlignment="Center"/>

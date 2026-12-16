@@ -34,7 +34,7 @@
                                         AutomationProperties.AutomationId="{Binding Kind, StringFormat='cat-{0}'}">
                                     <Border x:Name="Row" CornerRadius="8" Padding="8,7" Background="Transparent">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="{DynamicResource Tidy.AccentSoft}">
+                                            <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="8" Background="{DynamicResource Tidy.AccentSoft}">
                                                 <TextBlock Style="{StaticResource Tidy.Glyph}" Text="{Binding Glyph}" FontSize="14" Foreground="{DynamicResource Tidy.Accent}"/>
                                             </Border>
                                             <Grid DockPanel.Dock="Right" Margin="6,0,0,0" VerticalAlignment="Center">
@@ -66,7 +66,7 @@
             <Border BorderBrush="{DynamicResource Tidy.Stroke}" BorderThickness="0,0,0,1" Padding="28,22,28,14">
                 <StackPanel>
                     <DockPanel>
-                        <Border DockPanel.Dock="Left" Width="52" Height="52" CornerRadius="26" Background="{DynamicResource Tidy.AccentSoft}">
+                        <Border DockPanel.Dock="Left" Width="48" Height="48" Style="{StaticResource Tidy.IconBadge}">
                             <TextBlock Style="{StaticResource Tidy.Glyph}" Text="{Binding Glyph}" FontSize="22" Foreground="{DynamicResource Tidy.Accent}"/>
                         </Border>
                         <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
@@ -93,7 +93,14 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Style="{StaticResource Tidy.Glyph}" Text="{Binding NoticeGlyph}" Margin="0,2,8,0" VerticalAlignment="Top"
                                        Foreground="{DynamicResource Tidy.Text2}"/>
-                            <TextBlock Text="{Binding Notice}" Style="{StaticResource Tidy.Secondary}" MaxWidth="560"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Notice}" Style="{StaticResource Tidy.Secondary}" MaxWidth="560"/>
+                                <TextBlock Text="{Binding ModeHint}" Style="{StaticResource Tidy.Caption}" MaxWidth="560" TextWrapping="Wrap" Margin="0,3,0,0"
+                                           Visibility="{Binding ModeHint, Converter={StaticResource TextVis}}"/>
+                                <TextBlock Margin="0,3,0,0" Visibility="{Binding HasHidden, Converter={StaticResource Vis}}">
+                                    <Hyperlink Click="Unhide_Click" Foreground="{DynamicResource Tidy.Accent}"><Run Text="{Binding HiddenText, Mode=OneWay}"/></Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
                         </StackPanel>
                     </DockPanel>
                 </StackPanel>
@@ -123,7 +130,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border x:Name="Row" CornerRadius="8" Padding="10,7" Background="Transparent" MouseLeftButtonUp="Row_Click">
+                                <Border x:Name="Row" CornerRadius="8" Padding="10,7" Background="Transparent" MouseLeftButtonUp="Row_Click" MouseRightButtonUp="Row_Menu">
                                     <DockPanel>
                                         <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                         <Image DockPanel.Dock="Left" Width="28" Height="28" Margin="4,0,12,0"
@@ -133,6 +140,14 @@
                                                 ToolTip="{local:T 在资源管理器中显示}">
                                             <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE721;"/>
                                         </Button>
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Tidy.Badge}" Visibility="{Binding HasChange, Converter={StaticResource Vis}}"
+                                                ToolTip="{local:T 和上次扫描相比}">
+                                            <TextBlock Text="{Binding ChangeText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Gold}"/>
+                                        </Border>
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Tidy.Badge}" Background="{DynamicResource Tidy.AccentSoft}"
+                                                Visibility="{Binding IsCommand, Converter={StaticResource Vis}}" ToolTip="{Binding Command.Text}">
+                                            <TextBlock Text="{local:T 命令}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Accent}"/>
+                                        </Border>
                                         <Border DockPanel.Dock="Right" Style="{StaticResource Tidy.Badge}" Visibility="{Binding Note, Converter={StaticResource TextVis}}">
                                             <TextBlock Text="{Binding Note}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Warn}"/>
                                         </Border>
@@ -163,6 +178,8 @@
                     Background="{DynamicResource Tidy.Card}" Visibility="{Binding ShowFooter, Converter={StaticResource Vis}}">
                 <DockPanel>
                     <Button DockPanel.Dock="Left" Content="{Binding SelectAllText}" Style="{StaticResource Tidy.Button}" Click="SelectAll_Click"/>
+                    <Button x:Name="IdleButton" DockPanel.Dock="Left" Content="{local:T 选闲置的…}" Style="{StaticResource Tidy.Button}" Click="Idle_Click" Margin="8,0,0,0"
+                            Visibility="{Binding CanSelectIdle, Converter={StaticResource Vis}}"/>
                     <Button DockPanel.Dock="Right" Style="{StaticResource Tidy.Primary}" MinWidth="130" Click="Clean_Click"
                             AutomationProperties.AutomationId="category-clean">
                         <StackPanel Orientation="Horizontal">

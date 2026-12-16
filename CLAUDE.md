@@ -1,4 +1,13 @@
-# Toolula Trim for Windows — 交接说明（给在 Windows 电脑上接手的 Claude）
+# Spacious for Windows — 交接说明（给在 Windows 电脑上接手的 Claude）
+
+> **改名（2026-12-16）**：跟着 Mac 版改名为 **Spacious 1.5**（Mac 仓库 `Luymnfield/spacious`），exe 是 `Spacious.exe`，解决方案 `Spacious.slnx`。
+> 新设计（Ink & Champagne 配色、218px 左侧栏 + 磁盘环、概览页三档）和新功能已移植。Mac 专属功能的 Windows 对应：
+> 菜单栏图标 → 通知区域（托盘）图标 + 小面板 + 气泡通知（`Tray.cs`）；Time Machine 快照 / 模拟器 → 不适用；
+> 应用瘦身 → 不适用；APFS 透明压缩 → NTFS 压缩（`compact.exe /c /s /exe:lzx`，`Shrink.cs`）；
+> 系统维护 → ipconfig /flushdns、netsh arp（管理员）、WSReset、ie4uinit、重启资源管理器、删缩略图缓存（`Maintenance.cs`，命令白名单 `Commands.Allowed`）；
+> 热状态 → 处理器速度上限（CallNtPowerInformation）；麦克风 / 摄像头 → ConsentStore 注册表；电池健康 / 硬盘健康 → WMI；
+> 防休眠 → SetThreadExecutionState；演示模式 → 隐藏桌面图标 + 防休眠；息屏 → SC_MONITORPOWER；擦屏 → 全屏黑窗口（按住 Esc 1.5 秒退出）；
+> `spacious` 命令行 → `Spacious.exe status | scan | clean [--yes] | maintenance [<id> --yes] [--json]`（`Cli.cs`，默认只预览）。
 
 > **改名（2026-12-01）**：程序从 Toolula Tidy 改名为 **Toolula Trim**（exe 是 `ToolulaTrim.exe`，解决方案 `ToolulaTrim.slnx`，仓库 `Luymnfield/toolula-trim-windows`），
 > 图标里不再有文字。代码命名空间 `Toolula.Tidy`、项目文件夹 `src/Tidy.*` 和设置文件夹 `%LOCALAPPDATA%\ToolulaTidy` 故意保持不变（避免大改动、保留用户设置）。
@@ -15,13 +24,13 @@ Mac 版 Toolula Trim（SwiftUI，仓库 `Luymnfield/toolula-trim`）的 Windows 
 
 ## 在这台电脑上先做的事
 1. 装好 .NET 10 SDK（`winget install Microsoft.DotNet.SDK.10`）、Git、GitHub CLI。
-2. `dotnet build ToolulaTrim.slnx -c Debug` → 修好所有错误。
+2. `dotnet build Spacious.slnx -c Debug` → 修好所有错误。
 3. `dotnet test tests/Tidy.Core.Tests` → 全部通过（其中 `[WindowsFact]` 的只在 Windows 上跑：真实回收站、注册表）。
-4. 运行 `src\Tidy.App\bin\Debug\net10.0-windows\ToolulaTrim.exe` 看能不能打开；打不开就看 crash.log / 调试器，找到原因修好。
-5. 冒烟测试：`ToolulaTrim.exe --smoke-test smoke.txt`，最后一行必须是 `SMOKE OK`（会打开所有页面 × 10 种语言 × 白天/夜间，在临时的假个人文件夹里扫描、清理、撤销）。
+4. 运行 `src\Tidy.App\bin\Debug\net10.0-windows\Spacious.exe` 看能不能打开；打不开就看 crash.log / 调试器，找到原因修好。
+5. 冒烟测试：`Spacious.exe --smoke-test smoke.txt`，最后一行必须是 `SMOKE OK`（会打开所有页面 × 10 种语言 × 白天/夜间，在临时的假个人文件夹里扫描、清理、撤销）。
 6. 手动把每个页面点一遍，看排版（不同缩放比例 100% / 125% / 150%）、深色模式、长语言（德语、俄语）。
 7. 发布单文件 exe：见 workflow 里的 `dotnet publish ... -r win-x64 --self-contained -p:PublishSingleFile=true`，
-   放到 GitHub Release（预发布 `v1.0.0-testN`）给用户测试。只发一个 `ToolulaTrim.exe`（x64）：
+   放到 GitHub Release（预发布 `v1.0.0-testN`）给用户测试。只发一个 `Spacious.exe`（x64）：
    Windows 11 的 ARM 电脑用系统自带的 x64 模拟运行，用户不用分辨自己的电脑架构。
 
 ## 结构

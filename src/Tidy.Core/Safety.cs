@@ -40,6 +40,11 @@ public static class Safety
                 return Scanner.Browsers().Any(b => Fs.IsInside(p, b.UserData)) && Scanner.BrowserCacheNames.Contains(leaf);
             case CategoryKind.Downloads:
                 return Fs.IsInside(p, Env.Downloads);
+            case CategoryKind.SystemData:
+                return SystemData.Allowed(p);
+            case CategoryKind.Installers:
+                return File.Exists(p) && Scanner.IsInstaller(p) && Scanner.InstallerDirs().Any(d => Fs.Depth(p, d) is 1 or 2)
+                    && !Fs.IsReparsePoint(p) && !Fs.IsReparsePoint(Path.GetDirectoryName(p)!);
             case CategoryKind.RecycleBin:
                 return Fs.IsInside(p, RecycleBin.FallbackDir);
             case CategoryKind.LargeFiles:

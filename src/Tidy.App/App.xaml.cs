@@ -32,8 +32,8 @@ public partial class App : Application
         Log(e);
         try
         {
-            MessageBox.Show($"Toolula Trim {(fatal ? "无法启动 / could not start" : "出错了 / error")}:\n\n{e?.GetBaseException().GetType().Name}: {e?.GetBaseException().Message}\n\n{CrashLog}",
-                            "Toolula Trim", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Spacious {(fatal ? "无法启动 / could not start" : "出错了 / error")}:\n\n{e?.GetBaseException().GetType().Name}: {e?.GetBaseException().Message}\n\n{CrashLog}",
+                            "Spacious", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         catch (Exception) { }
     }
@@ -52,8 +52,15 @@ public partial class App : Application
 
     void Start(string[] args)
     {
+        // 命令行: Spacious.exe status | scan | clean | maintenance (不打开窗口)
+        if (Cli.IsCli(args))
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            Shutdown(Cli.Run(args));
+            return;
+        }
 
-        // 冒烟测试: ToolulaTrim.exe --smoke-test <输出文件>  (CI 用: 打开所有页面、所有语言, 在假个人文件夹里清理再撤销)
+        // 冒烟测试: Spacious.exe --smoke-test <输出文件>  (CI 用: 打开所有页面、所有语言, 在假个人文件夹里清理再撤销)
         int smoke = Array.IndexOf(args, "--smoke-test");
         if (smoke >= 0)
         {
@@ -85,7 +92,67 @@ public partial class App : Application
         MainWindow = w;
         w.Show();
         if (vm.Settings.ShowFloat) SetFloat(true, save: false);
+        if (vm.Settings.ShowTray) SetTray(true, save: false);
+        vm.Notify += (title, body) => tray?.Balloon(title, body);
         _ = vm.Scan(Categories.Quick);
+    }
+
+    // MARK: 托盘图标
+
+    TrayIcon? tray;
+    TrayPanel? trayPanel;
+    public bool TrayShown => tray != null;
+
+    public void SetTray(bool on, bool save = true)
+    {
+        if (vm == null) return;
+        if (save) { vm.Settings.ShowTray = on; vm.SaveSettings(); }
+        if (on && tray == null)
+        {
+            try
+            {
+                tray = new TrayIcon();
+                tray.LeftClick += ToggleTrayPanel;
+                tray.RightClick += ShowTrayMenu;
+                tray.BalloonClick += () => OpenMain(null);
+            }
+            catch (Exception e) { Log(e); tray = null; }
+        }
+        else if (!on && tray != null)
+        {
+            tray.Dispose();
+            tray = null;
+            trayPanel?.Close();
+            trayPanel = null;
+            if (MainWindow is { IsVisible: false } && floatWin == null) Quit();
+        }
+    }
+
+    void ToggleTrayPanel()
+    {
+        if (vm == null) return;
+        trayPanel ??= new TrayPanel(vm);
+        if (trayPanel.IsVisible) trayPanel.Hide();
+        else if ((DateTime.Now - trayPanel.HiddenAt).TotalMilliseconds > 400) trayPanel.ShowNearTray();
+    }
+
+    void ShowTrayMenu()
+    {
+        if (vm == null) return;
+        var menu = new System.Windows.Controls.ContextMenu();
+        void Add(string header, Action click)
+        {
+            var item = new System.Windows.Controls.MenuItem { Header = header };
+            item.Click += (_, _) => click();
+            menu.Items.Add(item);
+        }
+        Add(Loc.T("打开 Spacious"), () => OpenMain(null));
+        Add(Loc.T("扫描"), () => { OpenMain(Section.Home); _ = vm.ScanFull(); });
+        Add(vm.Utilities.KeepAwake ? Loc.T("关闭防休眠") : Loc.T("防休眠"), vm.Utilities.ToggleKeepAwake);
+        menu.Items.Add(new System.Windows.Controls.Separator());
+        Add(Loc.T("退出"), Quit);
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint;
+        menu.IsOpen = true;
     }
 
     // MARK: 悬浮窗
@@ -127,6 +194,9 @@ public partial class App : Application
     {
         if (MainWindow is MainWindow w) w.ForceClose = true;
         floatWin?.Close();
+        vm?.Utilities.Restore();
+        tray?.Dispose();
+        tray = null;
         Shutdown();
     }
 
@@ -160,6 +230,12 @@ public partial class App : Application
             floatWin.Close();
             SetFloat(true, save: false, offscreen: off);
         }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try { vm?.Utilities.Restore(); tray?.Dispose(); tray = null; } catch (Exception) { }
+        base.OnExit(e);
     }
 
     internal void AttachForSmokeTest(MainVm model) => vm = model;

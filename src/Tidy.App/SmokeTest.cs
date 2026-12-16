@@ -7,7 +7,7 @@ namespace Toolula.Tidy.App;
 /// <summary>
 /// 冒烟测试 (CI 在真正的 Windows 上运行): 在临时的假个人文件夹里放一些测试文件,
 /// 打开每一个页面、每一种语言、白天和夜间模式, 扫描 → 清理 → 撤销, 出任何错误都记下来并以失败结束.
-/// 用法: ToolulaTrim.exe --smoke-test &lt;结果文件&gt;
+/// 用法: Spacious.exe --smoke-test &lt;结果文件&gt;
 /// </summary>
 public static class SmokeTest
 {
@@ -97,6 +97,28 @@ public static class SmokeTest
             Check(vm.Memory.Groups.Count > 0, "memory groups listed");
             Wait(vm.Uninstall.Load());
             Check(vm.Uninstall.Loaded, "installed programs listed");
+            Wait(vm.Uninstall.ScanOrphans());
+            Check(vm.Uninstall.OrphansScanned, "leftovers scanned");
+            _ = vm.Uninstall.Twice;
+
+            // 5. Spacious 1.5 的新功能
+            var task = vm.Maint.Tasks[0];
+            Wait(vm.Maint.Run(task));
+            Check(vm.Maint.DoneAt(task.Id) != null, "maintenance task ran (fake)");
+            vm.Utilities.SetKeepAwake(true, TimeSpan.FromMinutes(30));
+            Check(vm.Utilities.KeepAwake && vm.Utilities.KeepAwakeUntil != null, "keep awake on");
+            vm.Utilities.SetPresenting(true);
+            Check(vm.Utilities.Presenting, "presentation mode on");
+            vm.Utilities.Restore();
+            Check(!vm.Utilities.KeepAwake && !vm.Utilities.Presenting, "utilities restored");
+            vm.Memory.Tick(true);
+            vm.Memory.Tick(true);
+            Check(vm.Memory.CpuHistory.Count >= 2, "monitor sampled");
+            Wait(vm.Scan(Categories.All));
+            vm.SelectToFree(1);
+            Check(vm.SelectedTotal > 0, "free-up selection picked items");
+            vm.SelectSafeOnly();
+            Check(vm.CatList.All(c => c.Items.All(i => i.Selected == (i.Safe && !c.Kind.IsYours()))), "safe-only selection");
 
             vm.Page = Section.Home;
             Pump();

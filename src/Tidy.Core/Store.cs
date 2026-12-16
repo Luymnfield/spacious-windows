@@ -18,6 +18,23 @@ public sealed class Settings
     /// <summary>悬浮窗位置 (与 DPI 无关的单位); 没有记录时放在主屏幕右侧</summary>
     public double? FloatLeft { get; set; }
     public double? FloatTop { get; set; }
+    /// <summary>在任务栏通知区域显示 Spacious (托盘图标 + 点开的小面板)</summary>
+    public bool ShowTray { get; set; } = true;
+    /// <summary>托盘面板里显示 AI 编程助手用量</summary>
+    public bool ShowAgentUsage { get; set; } = true;
+    /// <summary>硬盘空间不足时提醒</summary>
+    public bool LowSpaceAlert { get; set; }
+    public bool LowSpaceFired { get; set; }
+    /// <summary>记住变化 (只存在这台电脑上)</summary>
+    public bool RememberChanges { get; set; } = true;
+    /// <summary>每周总结 (多占了 2 GB 以上时通知)</summary>
+    public bool WeeklySummary { get; set; }
+    /// <summary>每周自动清理会重新生成的缓存</summary>
+    public bool WeeklyAutoClean { get; set; }
+    /// <summary>也在其他硬盘上找开发项目</summary>
+    public bool ExternalProjects { get; set; }
+    /// <summary>隐藏的项目 ("类别|ID"), 以后扫描不再显示 (例如想留着的模型)</summary>
+    public List<string> Hidden { get; set; } = [];
 
     static string FilePath => Path.Combine(Env.AppDataDir, "settings.json");
 

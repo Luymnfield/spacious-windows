@@ -219,6 +219,7 @@ public static class Uninstaller
         (Env.RoamingAppData, L("应用数据")),
         (Env.LocalAppData, L("本地数据")),
         (Env.LocalLow, L("本地数据")),
+        (Path.Combine(Env.LocalAppData, "Programs"), L("安装文件夹")),
         (Env.ProgramData, L("共享数据（所有用户）")),
         (Env.StartMenuPrograms, L("开始菜单")),
         (Env.CommonStartMenuPrograms, L("开始菜单（所有用户）")),

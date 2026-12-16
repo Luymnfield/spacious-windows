@@ -10,13 +10,15 @@
         <local:PageHeader x:Name="Header"/>
         <Grid Grid.Row="1" Margin="28,16,28,20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="380"/>
                 <ColumnDefinition Width="20"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <Border Style="{StaticResource Tidy.CardBox}">
+                    <!-- CPU、硬盘、网络、显卡、电池、处理器速度、麦克风 / 摄像头、AI 助手、硬盘健康 (代码里生成) -->
+                    <StackPanel x:Name="MonitorHost"/>
+                    <Border Style="{StaticResource Tidy.CardBox}" Margin="0,14,0,0">
                         <StackPanel>
                             <TextBlock Text="{local:T 内存使用}" Style="{StaticResource Tidy.H2}"/>
                             <TextBlock Text="{Binding LoadText}" FontSize="40" FontWeight="Bold" Margin="0,6,0,0"/>
@@ -67,9 +69,42 @@
                         <Button DockPanel.Dock="Right" Style="{StaticResource Tidy.SubtleButton}" Click="Refresh_Click" ToolTip="{local:T 刷新}">
                             <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE72C;"/>
                         </Button>
-                        <TextBlock Text="{local:T 占用内存最多的程序}" Style="{StaticResource Tidy.H2}"/>
+                        <Border DockPanel.Dock="Right" Background="{DynamicResource Tidy.Well}" CornerRadius="8" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ByMemory" Style="{StaticResource Tidy.Segment}" Content="{local:T 内存}" IsChecked="True" GroupName="procmode" Checked="Mode_Changed"/>
+                                <RadioButton x:Name="ByCpu" Style="{StaticResource Tidy.Segment}" Content="CPU" GroupName="procmode" Checked="Mode_Changed"
+                                             AutomationProperties.AutomationId="monitor-by-cpu"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock x:Name="ListTitle" Text="{local:T 占用内存最多的程序}" Style="{StaticResource Tidy.H2}" VerticalAlignment="Center"/>
                     </DockPanel>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid>
+                    <ScrollViewer x:Name="CpuList" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                        <ItemsControl ItemsSource="{Binding CpuRows}" Margin="8,0,8,8">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border x:Name="Row" CornerRadius="8" Padding="8,6" Background="Transparent">
+                                        <DockPanel>
+                                            <Image DockPanel.Dock="Left" Width="26" Height="26" Margin="0,0,10,0" Source="{Binding ExePath, Converter={StaticResource Icon}}"/>
+                                            <Button DockPanel.Dock="Right" Content="{local:T 强制结束}" Style="{StaticResource Tidy.Button}" Padding="8,3" Margin="6,0,0,0"
+                                                    Click="ForceCpu_Click"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Value}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0"/>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Sub}" Style="{StaticResource Tidy.Caption}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <DataTemplate.Triggers>
+                                        <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Tidy.Subtle}"/>
+                                        </Trigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <ScrollViewer x:Name="MemList" VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding Groups}" Margin="8,0,8,8">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -98,6 +133,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
+                    </Grid>
                 </DockPanel>
             </Border>
         </Grid>

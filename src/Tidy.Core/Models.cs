@@ -26,7 +26,7 @@ public abstract class ObservableObject : INotifyPropertyChanged
 }
 
 /// <summary>清理的类别</summary>
-public enum CategoryKind { AppCaches, Logs, Developer, Projects, Browser, Downloads, RecycleBin, LargeFiles }
+public enum CategoryKind { AppCaches, Logs, Developer, Projects, SystemData, Browser, Downloads, Installers, RecycleBin, LargeFiles }
 
 public static class Categories
 {
@@ -34,7 +34,27 @@ public static class Categories
     /// <summary>打开程序时自动扫描的 (快, 不会弹出授权)</summary>
     public static readonly CategoryKind[] Quick = [CategoryKind.AppCaches, CategoryKind.Logs, CategoryKind.Developer, CategoryKind.Browser, CategoryKind.RecycleBin];
     /// <summary>「全面扫描」(大文件较慢, 进入它的页面才扫)</summary>
-    public static readonly CategoryKind[] Full = [CategoryKind.AppCaches, CategoryKind.Logs, CategoryKind.Developer, CategoryKind.Projects, CategoryKind.Browser, CategoryKind.Downloads, CategoryKind.RecycleBin];
+    public static readonly CategoryKind[] Full = [CategoryKind.AppCaches, CategoryKind.Logs, CategoryKind.Developer, CategoryKind.Projects, CategoryKind.SystemData, CategoryKind.Browser, CategoryKind.Downloads, CategoryKind.Installers, CategoryKind.RecycleBin];
+    /// <summary>主页三档里的「你自己的文件」</summary>
+    public static readonly CategoryKind[] Yours = [CategoryKind.Downloads, CategoryKind.Installers, CategoryKind.LargeFiles, CategoryKind.RecycleBin];
+
+    public static bool IsYours(this CategoryKind k) => Yours.Contains(k);
+
+    /// <summary>左侧栏、清理页列表用的短名字</summary>
+    public static string ShortTitle(this CategoryKind k) => k switch
+    {
+        CategoryKind.AppCaches => L("应用缓存"),
+        CategoryKind.Logs => L("日志"),
+        CategoryKind.Developer => L("开发者"),
+        CategoryKind.Projects => L("项目"),
+        CategoryKind.SystemData => L("系统数据"),
+        CategoryKind.Browser => L("浏览器"),
+        CategoryKind.Downloads => L("下载"),
+        CategoryKind.Installers => L("安装包"),
+        CategoryKind.RecycleBin => L("回收站"),
+        CategoryKind.LargeFiles => L("大文件"),
+        _ => k.ToString(),
+    };
 
     public static string Title(this CategoryKind k) => k switch
     {
@@ -42,8 +62,10 @@ public static class Categories
         CategoryKind.Logs => L("日志与崩溃报告"),
         CategoryKind.Developer => L("开发者垃圾"),
         CategoryKind.Projects => L("开发项目里的垃圾"),
+        CategoryKind.SystemData => L("系统数据"),
         CategoryKind.Browser => L("浏览器缓存"),
         CategoryKind.Downloads => L("下载里的旧文件"),
+        CategoryKind.Installers => L("安装包"),
         CategoryKind.RecycleBin => L("回收站"),
         CategoryKind.LargeFiles => L("大文件"),
         _ => k.ToString(),
@@ -69,8 +91,10 @@ public static class Categories
         CategoryKind.Logs => L("应用日志、崩溃转储和 Windows 错误报告，只用来排查问题"),
         CategoryKind.Developer => L("npm、pip、NuGet、Gradle、Go 等下载和编译缓存"),
         CategoryKind.Projects => L("项目里的 node_modules、.venv、bin/obj、target 等文件夹，需要时能重新安装、重新编译"),
+        CategoryKind.SystemData => L("AI 模型、iPhone 备份、虚拟机、安卓模拟器、旧版本的开发工具等，平时看不到却很占地方"),
         CategoryKind.Browser => L("Chrome、Edge、Firefox 等浏览器的网页缓存，不动书签和密码"),
         CategoryKind.Downloads => L("下载文件夹里很久没碰过的文件，需要你自己挑"),
+        CategoryKind.Installers => L("下载、桌面、文档等常见位置留下的安装包（.exe、.msi、.iso 等），装完通常就不需要了"),
         CategoryKind.RecycleBin => L("清空回收站，才会真正腾出空间"),
         CategoryKind.LargeFiles => L("找出个人文件夹和其他硬盘上占地方的大文件"),
         _ => "",
@@ -82,15 +106,17 @@ public static class Categories
         CategoryKind.Logs => L("日志和崩溃报告只用来排查问题，可以放心清理。"),
         CategoryKind.Developer => L("删除后下次编译或安装会重新下载。NuGet 包文件夹默认不勾选。"),
         CategoryKind.Projects => L("只列出能重新生成的依赖包和编译产物，不动源代码。超过 30 天没改过的项目默认勾选。"),
+        CategoryKind.SystemData => L("只有会自动重新下载的缓存默认勾选。模型、备份、虚拟机删了有代价，请看清再选。删除的东西会移到回收站。"),
         CategoryKind.Browser => L("只清理网页缓存，不会动书签、密码、历史记录和登录状态。正在运行的浏览器需要先退出。"),
         CategoryKind.Downloads => L("这些是你自己下载的文件，默认都不勾选，请看清楚再选。删除的文件会移到回收站。"),
+        CategoryKind.Installers => L("这些是你下载或保存的安装包，默认都不勾选，请确认程序已经装好后再清理。删除的文件会移到回收站。"),
         CategoryKind.RecycleBin => L("清空后无法恢复，请确认里面没有还要用的东西。"),
         CategoryKind.LargeFiles => L("只找个人文件夹和其他硬盘上你自己的文件（不含 AppData、系统和程序文件夹、隐藏文件夹）。默认不勾选，删除的文件会移到回收站。"),
         _ => "",
     };
 
     /// <summary>你自己的文件: 默认不勾选, 永远只移到回收站</summary>
-    public static bool IsUserData(this CategoryKind k) => k is CategoryKind.Downloads or CategoryKind.LargeFiles;
+    public static bool IsUserData(this CategoryKind k) => k is CategoryKind.Downloads or CategoryKind.LargeFiles or CategoryKind.Installers or CategoryKind.SystemData;
 }
 
 /// <summary>怎么删一项</summary>
@@ -118,6 +144,23 @@ public sealed class CleanItem : ObservableObject
     /// <summary>取图标用的路径 (例如对应的程序)</summary>
     public string? IconPath { get; init; }
     public CleanMode Mode { get; init; } = CleanMode.Normal;
+    /// <summary>扫描时默认勾选的 (= 删了会自动重新生成, 没什么代价). 「腾出空间」先选这些</summary>
+    public bool Safe { get; init; }
+    /// <summary>不是删文件, 而是运行这个命令清理 (Docker、Ollama…). 不能撤销</summary>
+    public Command? Command { get; init; }
+    public bool IsCommand => Command != null;
+    /// <summary>多少天没动过 (项目、系统数据): 「选中很久没动的」用</summary>
+    public int? IdleDays { get; init; }
+    /// <summary>和大约 7 天前比涨了多少 / 新出现的 / 清理过又长回来了 (「记住变化」打开时才有)</summary>
+    public long? Growth { get; set; }
+    public bool IsNew { get; set; }
+    public bool CameBack { get; set; }
+
+    /// <summary>增长的提示 (清理页每一行右边的小标签)</summary>
+    public string? ChangeText => CameBack ? L("清理后又长回来了")
+        : IsNew ? L("新出现的")
+        : Growth is long g && g >= 100_000_000 ? L("一周多了 %@", Bytes.Format(g)) : null;
+    public bool HasChange => ChangeText != null;
 
     bool selected;
     public bool Selected { get => selected; set => Set(ref selected, value); }
@@ -128,7 +171,7 @@ public sealed class CleanItem : ObservableObject
     public string? RevealPath => Paths.Count > 0 ? Paths[0] : null;
 }
 
-public sealed record ScanContext(IReadOnlySet<string> RunningProcesses, long LargeThreshold, int DownloadsDays);
+public sealed record ScanContext(IReadOnlySet<string> RunningProcesses, long LargeThreshold, int DownloadsDays, bool ExternalProjects = false);
 
 public sealed record ScanOutput(List<CleanItem> Items, string? Error = null);
 

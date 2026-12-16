@@ -1,4 +1,15 @@
 {
+ "%@\n\n将运行以下命令：\n%@": {
+  "en": "%@\n\nExact commands:\n%@",
+  "zh-Hant": "%@\n\n將執行以下指令：\n%@",
+  "ja": "%@\n\n実行するコマンド：\n%@",
+  "ko": "%@\n\n실행할 명령:\n%@",
+  "de": "%@\n\nAusgeführte Befehle:\n%@",
+  "fr": "%@\n\nCommandes exactes :\n%@",
+  "es": "%@\n\nComandos exactos:\n%@",
+  "pt": "%@\n\nComandos exatos:\n%@",
+  "ru": "%@\n\nКоманды:\n%@"
+ },
  "%@ · 日志": {
   "en": "%@ · Logs",
   "zh-Hant": "%@ · 記錄檔",
@@ -43,6 +54,61 @@
   "pt": "%@ aplicativos",
   "ru": "Программ: %@"
  },
+ "%@ 个程序装了不止一份。通常留下版本最新的那一份": {
+  "en": "%@ apps are installed more than once. Usually keep the newest version",
+  "zh-Hant": "%@ 個程式裝了不止一份。通常留下版本最新的那一份",
+  "ja": "%@ 個のアプリが複数インストールされています。通常は最新版を残します",
+  "ko": "%@개 앱이 두 번 이상 설치되어 있습니다. 보통 최신 버전을 남깁니다",
+  "de": "%@ Apps sind mehrfach installiert. Behalte meist die neueste Version",
+  "fr": "%@ apps sont installées plusieurs fois. Gardez en général la plus récente",
+  "es": "%@ apps están instaladas más de una vez. Normalmente conserva la versión más nueva",
+  "pt": "%@ apps estão instalados mais de uma vez. Normalmente mantenha a versão mais nova",
+  "ru": "%@ прил. установлены несколько раз. Обычно оставляют самую новую версию"
+ },
+ "%@ 个进程": {
+  "en": "%@ processes",
+  "zh-Hant": "%@ 個處理程序",
+  "ja": "%@個のプロセス",
+  "ko": "프로세스 %@개",
+  "de": "%@ Prozesse",
+  "fr": "%@ processus",
+  "es": "%@ procesos",
+  "pt": "%@ processos",
+  "ru": "Процессов: %@"
+ },
+ "%@ 个逻辑处理器": {
+  "en": "%@ logical processors",
+  "zh-Hant": "%@ 個邏輯處理器",
+  "ja": "論理プロセッサ %@ 個",
+  "ko": "논리 프로세서 %@개",
+  "de": "%@ logische Prozessoren",
+  "fr": "%@ processeurs logiques",
+  "es": "%@ procesadores lógicos",
+  "pt": "%@ processadores lógicos",
+  "ru": "Логических процессоров: %@"
+ },
+ "%@ 分钟": {
+  "en": "%@ min",
+  "zh-Hant": "%@ 分鐘",
+  "ja": "%@ 分",
+  "ko": "%@분",
+  "de": "%@ Min.",
+  "fr": "%@ min",
+  "es": "%@ min",
+  "pt": "%@ min",
+  "ru": "%@ мин"
+ },
+ "%@ 分钟前": {
+  "en": "%@ min ago",
+  "zh-Hant": "%@ 分鐘前",
+  "ja": "%@ 分前",
+  "ko": "%@분 전",
+  "de": "vor %@ Min.",
+  "fr": "il y a %@ min",
+  "es": "hace %@ min",
+  "pt": "há %@ min",
+  "ru": "%@ мин назад"
+ },
  "%@ 可用，共 %@": {
   "en": "%@ free of %@",
   "zh-Hant": "%@ 可用，共 %@",
@@ -76,6 +142,17 @@
   "pt": "Há %@ dias · %@",
   "ru": "Дней назад: %@ · %@"
  },
+ "%@ 天没动过": {
+  "en": "untouched for %@ days",
+  "zh-Hant": "%@ 天沒動過",
+  "ja": "%@ 日間変更なし",
+  "ko": "%@일 동안 변경 없음",
+  "de": "seit %@ Tagen unverändert",
+  "fr": "inchangé depuis %@ jours",
+  "es": "sin cambios desde hace %@ días",
+  "pt": "sem alterações há %@ dias",
+  "ru": "без изменений %@ дн."
+ },
  "%@ 天没改过 · %@": {
   "en": "Unchanged for %@ days · %@",
   "zh-Hant": "%@ 天沒改過 · %@",
@@ -86,6 +163,39 @@
   "es": "Sin cambios desde hace %@ días · %@",
   "pt": "Sem alterações há %@ dias · %@",
   "ru": "Без изменений дней: %@ · %@"
+ },
+ "%@ 完成": {
+  "en": "Done at %@",
+  "zh-Hant": "%@ 完成",
+  "ja": "%@ に完了",
+  "ko": "%@ 완료",
+  "de": "Fertig um %@",
+  "fr": "Terminé à %@",
+  "es": "Hecho a las %@",
+  "pt": "Concluído às %@",
+  "ru": "Готово в %@"
+ },
+ "%@ 小时 %@ 分": {
+  "en": "%@ h %@ min",
+  "zh-Hant": "%@ 小時 %@ 分",
+  "ja": "%@ 時間 %@ 分",
+  "ko": "%@시간 %@분",
+  "de": "%@ Std. %@ Min.",
+  "fr": "%@ h %@ min",
+  "es": "%@ h %@ min",
+  "pt": "%@ h %@ min",
+  "ru": "%@ ч %@ мин"
+ },
+ "%@ 小时前": {
+  "en": "%@ h ago",
+  "zh-Hant": "%@ 小時前",
+  "ja": "%@ 時間前",
+  "ko": "%@시간 전",
+  "de": "vor %@ Std.",
+  "fr": "il y a %@ h",
+  "es": "hace %@ h",
+  "pt": "há %@ h",
+  "ru": "%@ ч назад"
  },
  "%@ 核 CPU": {
   "en": "%@-Core CPU",
@@ -131,6 +241,39 @@
   "pt": "%@: %@ livres",
   "ru": "%@: свободно %@"
  },
+ "%@% · 接着电源": {
+  "en": "%@% · Plugged in",
+  "zh-Hant": "%@% · 接著電源",
+  "ja": "%@% · 電源接続中",
+  "ko": "%@% · 전원 연결됨",
+  "de": "%@ % · Am Netz",
+  "fr": "%@ % · Sur secteur",
+  "es": "%@ % · Conectado",
+  "pt": "%@% · Na tomada",
+  "ru": "%@% · От сети"
+ },
+ "%@% · 正在充电": {
+  "en": "%@% · Charging",
+  "zh-Hant": "%@% · 正在充電",
+  "ja": "%@% · 充電中",
+  "ko": "%@% · 충전 중",
+  "de": "%@ % · Lädt",
+  "fr": "%@ % · En charge",
+  "es": "%@ % · Cargando",
+  "pt": "%@% · Carregando",
+  "ru": "%@% · Заряжается"
+ },
+ "%@% · 用电池": {
+  "en": "%@% · On battery",
+  "zh-Hant": "%@% · 使用電池",
+  "ja": "%@% · バッテリー駆動",
+  "ko": "%@% · 배터리 사용 중",
+  "de": "%@ % · Akkubetrieb",
+  "fr": "%@ % · Sur batterie",
+  "es": "%@ % · Con batería",
+  "pt": "%@% · Na bateria",
+  "ru": "%@% · От батареи"
+ },
  "%@，需要时可以从回收站放回去。": {
   "en": "%@. You can restore it from the Recycle Bin if needed.",
   "zh-Hant": "%@，需要時可以從資源回收筒還原。",
@@ -153,6 +296,17 @@
   "pt": "Saída de compilação do .NET",
   "ru": "Результаты сборки .NET"
  },
+ "1 小时": {
+  "en": "1 hour",
+  "zh-Hant": "1 小時",
+  "ja": "1 時間",
+  "ko": "1시간",
+  "de": "1 Std.",
+  "fr": "1 heure",
+  "es": "1 hora",
+  "pt": "1 hora",
+  "ru": "1 час"
+ },
  "1 年": {
   "en": "1 year",
   "zh-Hant": "1 年",
@@ -163,6 +317,50 @@
   "es": "1 año",
   "pt": "1 ano",
   "ru": "1 год"
+ },
+ "2 小时": {
+  "en": "2 hours",
+  "zh-Hant": "2 小時",
+  "ja": "2 時間",
+  "ko": "2시간",
+  "de": "2 Std.",
+  "fr": "2 heures",
+  "es": "2 horas",
+  "pt": "2 horas",
+  "ru": "2 часа"
+ },
+ "30 分钟": {
+  "en": "30 min",
+  "zh-Hant": "30 分鐘",
+  "ja": "30 分",
+  "ko": "30분",
+  "de": "30 Min.",
+  "fr": "30 min",
+  "es": "30 min",
+  "pt": "30 min",
+  "ru": "30 мин"
+ },
+ "5 小时 %@ · 今天 %@ tokens": {
+  "en": "5 h %@ · today %@ tokens",
+  "zh-Hant": "5 小時 %@ · 今天 %@ tokens",
+  "ja": "5 時間 %@ · 今日 %@ トークン",
+  "ko": "5시간 %@ · 오늘 %@ 토큰",
+  "de": "5 Std. %@ · heute %@ Tokens",
+  "fr": "5 h %@ · aujourd'hui %@ jetons",
+  "es": "5 h %@ · hoy %@ tokens",
+  "pt": "5 h %@ · hoje %@ tokens",
+  "ru": "5 ч %@ · сегодня %@ токенов"
+ },
+ "5 小时 %@ 次请求 · 今天 %@ · %@": {
+  "en": "%@ requests in 5 h · today %@ · %@",
+  "zh-Hant": "5 小時 %@ 次請求 · 今天 %@ · %@",
+  "ja": "5 時間で %@ 件 · 今日 %@ · %@",
+  "ko": "5시간 %@회 요청 · 오늘 %@ · %@",
+  "de": "%@ Anfragen in 5 Std. · heute %@ · %@",
+  "fr": "%@ requêtes en 5 h · aujourd'hui %@ · %@",
+  "es": "%@ solicitudes en 5 h · hoy %@ · %@",
+  "pt": "%@ solicitações em 5 h · hoje %@ · %@",
+  "ru": "%@ запросов за 5 ч · сегодня %@ · %@"
  },
  "AI 模型": {
   "en": "AI Model",
@@ -175,6 +373,28 @@
   "pt": "Modelo de IA",
   "ru": "ИИ-модель"
  },
+ "AI 模型、iPhone 备份、虚拟机、安卓模拟器、旧版本的开发工具等，平时看不到却很占地方": {
+  "en": "AI models, iPhone backups, virtual machines, Android emulators, old developer tool versions and more: hidden but large",
+  "zh-Hant": "AI 模型、iPhone 備份、虛擬機器、Android 模擬器、舊版本的開發工具等，平時看不到卻很佔空間",
+  "ja": "AI モデル、iPhone バックアップ、仮想マシン、Android エミュレータ、古い開発ツールなど。普段見えないのに大きい",
+  "ko": "AI 모델, iPhone 백업, 가상 머신, Android 에뮬레이터, 이전 버전 개발 도구 등 잘 안 보이지만 큰 것들",
+  "de": "KI-Modelle, iPhone-Backups, VMs, Android-Emulatoren, alte Entwicklertools usw.: unsichtbar, aber groß",
+  "fr": "Modèles IA, sauvegardes iPhone, machines virtuelles, émulateurs Android, anciens outils de développement… invisibles mais volumineux",
+  "es": "Modelos de IA, copias de iPhone, máquinas virtuales, emuladores Android, herramientas antiguas, etc.: ocultos pero grandes",
+  "pt": "Modelos de IA, backups de iPhone, máquinas virtuais, emuladores Android, ferramentas antigas etc.: ocultos, mas grandes",
+  "ru": "ИИ-модели, резервные копии iPhone, виртуальные машины, эмуляторы Android, старые версии инструментов: незаметные, но большие"
+ },
+ "AI 编程助手用量": {
+  "en": "AI coding assistants",
+  "zh-Hant": "AI 程式設計助手用量",
+  "ja": "AI コーディングアシスタント",
+  "ko": "AI 코딩 도우미",
+  "de": "KI-Coding-Assistenten",
+  "fr": "Assistants de code IA",
+  "es": "Asistentes de código IA",
+  "pt": "Assistentes de código IA",
+  "ru": "ИИ-помощники для кода"
+ },
  "AMD 着色器缓存": {
   "en": "AMD Shader Cache",
   "zh-Hant": "AMD 著色器快取",
@@ -186,6 +406,28 @@
   "pt": "Cache de sombreador da AMD",
   "ru": "Кэш шейдеров AMD"
  },
+ "Bun 缓存": {
+  "en": "Bun cache",
+  "zh-Hant": "Bun 快取",
+  "ja": "Bun キャッシュ",
+  "ko": "Bun 캐시",
+  "de": "Bun-Cache",
+  "fr": "Cache Bun",
+  "es": "Caché de Bun",
+  "pt": "Cache do Bun",
+  "ru": "Кэш Bun"
+ },
+ "CPU、内存、网络、电池": {
+  "en": "CPU, memory, network, battery",
+  "zh-Hant": "CPU、記憶體、網路、電池",
+  "ja": "CPU、メモリ、ネットワーク、バッテリー",
+  "ko": "CPU, 메모리, 네트워크, 배터리",
+  "de": "CPU, Speicher, Netzwerk, Akku",
+  "fr": "CPU, mémoire, réseau, batterie",
+  "es": "CPU, memoria, red, batería",
+  "pt": "CPU, memória, rede, bateria",
+  "ru": "ЦП, память, сеть, батарея"
+ },
  "Cargo 下载缓存": {
   "en": "Cargo Download Cache",
   "zh-Hant": "Cargo 下載快取",
@@ -196,6 +438,28 @@
   "es": "Caché de descargas de Cargo",
   "pt": "Cache de downloads do Cargo",
   "ru": "Кэш загрузок Cargo"
+ },
+ "Chrome 内置 AI 模型": {
+  "en": "Chrome built-in AI model",
+  "zh-Hant": "Chrome 內建 AI 模型",
+  "ja": "Chrome 内蔵 AI モデル",
+  "ko": "Chrome 내장 AI 모델",
+  "de": "Eingebautes KI-Modell von Chrome",
+  "fr": "Modèle d’IA intégré à Chrome",
+  "es": "Modelo de IA integrado de Chrome",
+  "pt": "Modelo de IA integrado do Chrome",
+  "ru": "Встроенная модель ИИ Chrome"
+ },
+ "Chrome 内置的 AI 模型，Chrome 需要时会重新下载": {
+  "en": "Chrome’s built-in AI model; Chrome downloads it again when needed",
+  "zh-Hant": "Chrome 內建的 AI 模型，Chrome 需要時會重新下載",
+  "ja": "Chrome 内蔵の AI モデルです。必要なら Chrome が再ダウンロードします",
+  "ko": "Chrome 내장 AI 모델입니다. 필요하면 Chrome이 다시 내려받습니다",
+  "de": "Das eingebaute KI-Modell von Chrome; Chrome lädt es bei Bedarf neu",
+  "fr": "Le modèle d’IA intégré à Chrome ; Chrome le retélécharge au besoin",
+  "es": "El modelo de IA integrado de Chrome; Chrome lo vuelve a descargar si hace falta",
+  "pt": "O modelo de IA integrado do Chrome; o Chrome baixa de novo quando precisar",
+  "ru": "Встроенная модель ИИ Chrome; Chrome скачает её снова при необходимости"
  },
  "Chrome、Edge、Firefox 等浏览器的网页缓存，不动书签和密码": {
   "en": "Web caches from Chrome, Edge, Firefox and other browsers — bookmarks and passwords stay untouched",
@@ -219,6 +483,17 @@
   "pt": "Pacotes do CocoaPods",
   "ru": "Пакеты CocoaPods"
  },
+ "Conda 下载缓存": {
+  "en": "Conda package cache",
+  "zh-Hant": "Conda 下載快取",
+  "ja": "Conda パッケージキャッシュ",
+  "ko": "Conda 패키지 캐시",
+  "de": "Conda-Paket-Cache",
+  "fr": "Cache des paquets Conda",
+  "es": "Caché de paquetes de Conda",
+  "pt": "Cache de pacotes do Conda",
+  "ru": "Кэш пакетов Conda"
+ },
  "Dart 工具缓存": {
   "en": "Dart tool cache",
   "zh-Hant": "Dart 工具快取",
@@ -241,6 +516,83 @@
   "pt": "Cache de sombreador do DirectX",
   "ru": "Кэш шейдеров DirectX"
  },
+ "Docker 停了的容器": {
+  "en": "Stopped Docker containers",
+  "zh-Hant": "Docker 停了的容器",
+  "ja": "停止中の Docker コンテナ",
+  "ko": "중지된 Docker 컨테이너",
+  "de": "Gestoppte Docker-Container",
+  "fr": "Conteneurs Docker arrêtés",
+  "es": "Contenedores de Docker detenidos",
+  "pt": "Contêineres do Docker parados",
+  "ru": "Остановленные контейнеры Docker"
+ },
+ "Docker 构建缓存": {
+  "en": "Docker build cache",
+  "zh-Hant": "Docker 建置快取",
+  "ja": "Docker ビルドキャッシュ",
+  "ko": "Docker 빌드 캐시",
+  "de": "Docker-Build-Cache",
+  "fr": "Cache de build Docker",
+  "es": "Caché de compilación de Docker",
+  "pt": "Cache de build do Docker",
+  "ru": "Кэш сборки Docker"
+ },
+ "Docker 没在用的数据卷": {
+  "en": "Unused Docker volumes",
+  "zh-Hant": "Docker 沒在用的資料卷",
+  "ja": "使われていない Docker ボリューム",
+  "ko": "사용하지 않는 Docker 볼륨",
+  "de": "Unbenutzte Docker-Volumes",
+  "fr": "Volumes Docker inutilisés",
+  "es": "Volúmenes de Docker sin usar",
+  "pt": "Volumes do Docker sem uso",
+  "ru": "Неиспользуемые тома Docker"
+ },
+ "Docker 没在用的镜像": {
+  "en": "Unused Docker images",
+  "zh-Hant": "Docker 沒在用的映像",
+  "ja": "使われていない Docker イメージ",
+  "ko": "사용하지 않는 Docker 이미지",
+  "de": "Unbenutzte Docker-Images",
+  "fr": "Images Docker inutilisées",
+  "es": "Imágenes de Docker sin usar",
+  "pt": "Imagens do Docker sem uso",
+  "ru": "Неиспользуемые образы Docker"
+ },
+ "Edge 内置 AI 模型": {
+  "en": "Edge AI model",
+  "zh-Hant": "Edge 內建 AI 模型",
+  "ja": "Edge 内蔵 AI モデル",
+  "ko": "Edge 내장 AI 모델",
+  "de": "Edge-KI-Modell",
+  "fr": "Modèle IA d'Edge",
+  "es": "Modelo de IA de Edge",
+  "pt": "Modelo de IA do Edge",
+  "ru": "ИИ-модель Edge"
+ },
+ "Edge 内置的 AI 模型，Edge 需要时会重新下载": {
+  "en": "Edge's built-in AI model; Edge downloads it again when needed",
+  "zh-Hant": "Edge 內建的 AI 模型，Edge 需要時會重新下載",
+  "ja": "Edge 内蔵の AI モデル。必要になれば Edge が再ダウンロードします",
+  "ko": "Edge 내장 AI 모델, 필요하면 Edge가 다시 받습니다",
+  "de": "Eingebautes KI-Modell von Edge; Edge lädt es bei Bedarf neu",
+  "fr": "Modèle IA intégré d'Edge ; Edge le retélécharge si besoin",
+  "es": "Modelo de IA integrado de Edge; Edge lo vuelve a descargar si hace falta",
+  "pt": "Modelo de IA embutido do Edge; o Edge baixa de novo quando precisar",
+  "ru": "Встроенная ИИ-модель Edge; Edge скачает её снова при необходимости"
+ },
+ "Go 模块缓存": {
+  "en": "Go module cache",
+  "zh-Hant": "Go 模組快取",
+  "ja": "Go モジュールキャッシュ",
+  "ko": "Go 모듈 캐시",
+  "de": "Go-Modul-Cache",
+  "fr": "Cache des modules Go",
+  "es": "Caché de módulos de Go",
+  "pt": "Cache de módulos Go",
+  "ru": "Кэш модулей Go"
+ },
  "Go 编译缓存": {
   "en": "Go Build Cache",
   "zh-Hant": "Go 編譯快取",
@@ -262,6 +614,17 @@
   "es": "Archivos compilados de Gradle / Flutter",
   "pt": "Arquivos compilados do Gradle / Flutter",
   "ru": "Результаты сборки Gradle / Flutter"
+ },
+ "Gradle 版本": {
+  "en": "Gradle distributions",
+  "zh-Hant": "Gradle 版本",
+  "ja": "Gradle ディストリビューション",
+  "ko": "Gradle 배포판",
+  "de": "Gradle-Distributionen",
+  "fr": "Distributions Gradle",
+  "es": "Distribuciones de Gradle",
+  "pt": "Distribuições do Gradle",
+  "ru": "Дистрибутивы Gradle"
  },
  "Gradle 缓存": {
   "en": "Gradle Cache",
@@ -306,6 +669,17 @@
   "es": "Caché de JetBrains · %@",
   "pt": "Cache do JetBrains · %@",
   "ru": "Кэш JetBrains · %@"
+ },
+ "Maven 缓存": {
+  "en": "Maven repository",
+  "zh-Hant": "Maven 快取",
+  "ja": "Maven リポジトリ",
+  "ko": "Maven 저장소",
+  "de": "Maven-Repository",
+  "fr": "Dépôt Maven",
+  "es": "Repositorio de Maven",
+  "pt": "Repositório do Maven",
+  "ru": "Репозиторий Maven"
  },
  "NVIDIA OpenGL 缓存": {
   "en": "NVIDIA OpenGL Cache",
@@ -383,6 +757,50 @@
   "es": "Caché de compilación de Nuxt",
   "pt": "Cache de compilação do Nuxt",
   "ru": "Кэш сборки Nuxt"
+ },
+ "Ollama 模型（全部）": {
+  "en": "Ollama models (all)",
+  "zh-Hant": "Ollama 模型（全部）",
+  "ja": "Ollama モデル（すべて）",
+  "ko": "Ollama 모델(전체)",
+  "de": "Ollama-Modelle (alle)",
+  "fr": "Modèles Ollama (tous)",
+  "es": "Modelos de Ollama (todos)",
+  "pt": "Modelos do Ollama (todos)",
+  "ru": "Модели Ollama (все)"
+ },
+ "Playwright 浏览器": {
+  "en": "Playwright browsers",
+  "zh-Hant": "Playwright 瀏覽器",
+  "ja": "Playwright ブラウザ",
+  "ko": "Playwright 브라우저",
+  "de": "Playwright-Browser",
+  "fr": "Navigateurs Playwright",
+  "es": "Navegadores de Playwright",
+  "pt": "Navegadores do Playwright",
+  "ru": "Браузеры Playwright"
+ },
+ "Puppeteer 浏览器": {
+  "en": "Puppeteer browsers",
+  "zh-Hant": "Puppeteer 瀏覽器",
+  "ja": "Puppeteer のブラウザ",
+  "ko": "Puppeteer 브라우저",
+  "de": "Puppeteer-Browser",
+  "fr": "Navigateurs Puppeteer",
+  "es": "Navegadores de Puppeteer",
+  "pt": "Navegadores do Puppeteer",
+  "ru": "Браузеры Puppeteer"
+ },
+ "PyTorch 下载的模型": {
+  "en": "Models downloaded by PyTorch",
+  "zh-Hant": "PyTorch 下載的模型",
+  "ja": "PyTorch がダウンロードしたモデル",
+  "ko": "PyTorch가 내려받은 모델",
+  "de": "Von PyTorch geladene Modelle",
+  "fr": "Modèles téléchargés par PyTorch",
+  "es": "Modelos descargados por PyTorch",
+  "pt": "Modelos baixados pelo PyTorch",
+  "ru": "Модели, скачанные PyTorch"
  },
  "Python 虚拟环境": {
   "en": "Python virtual environment",
@@ -472,6 +890,17 @@
   "pt": "Cache do Yarn",
   "ru": "Кэш Yarn"
  },
+ "iPhone / iPad 备份": {
+  "en": "iPhone / iPad backups",
+  "zh-Hant": "iPhone / iPad 備份",
+  "ja": "iPhone / iPad のバックアップ",
+  "ko": "iPhone / iPad 백업",
+  "de": "iPhone-/iPad-Backups",
+  "fr": "Sauvegardes iPhone / iPad",
+  "es": "Copias de iPhone / iPad",
+  "pt": "Backups de iPhone / iPad",
+  "ru": "Резервные копии iPhone / iPad"
+ },
  "npm 缓存": {
   "en": "npm Cache",
   "zh-Hant": "npm 快取",
@@ -516,6 +945,17 @@
   "pt": "Cache do pnpm",
   "ru": "Кэш pnpm"
  },
+ "uv 缓存": {
+  "en": "uv cache",
+  "zh-Hant": "uv 快取",
+  "ja": "uv キャッシュ",
+  "ko": "uv 캐시",
+  "de": "uv-Cache",
+  "fr": "Cache uv",
+  "es": "Caché de uv",
+  "pt": "Cache do uv",
+  "ru": "Кэш uv"
+ },
  "、": {
   "en": ", ",
   "zh-Hant": "、",
@@ -526,6 +966,28 @@
   "es": ", ",
   "pt": ", ",
   "ru": ", "
+ },
+ "「%@」以后不再显示": {
+  "en": "“%@” won't be shown again",
+  "zh-Hant": "「%@」以後不再顯示",
+  "ja": "「%@」は今後表示されません",
+  "ko": "“%@”을(를) 더 이상 표시하지 않습니다",
+  "de": "„%@“ wird nicht mehr angezeigt",
+  "fr": "« %@ » ne sera plus affiché",
+  "es": "«%@» no se volverá a mostrar",
+  "pt": "“%@” não será mais mostrado",
+  "ru": "«%@» больше не будет показываться"
+ },
+ "「%@」压缩好了：从 %@ 变成 %@，省下 %@": {
+  "en": "“%@” compressed: %@ → %@, saved %@",
+  "zh-Hant": "「%@」壓縮好了：從 %@ 變成 %@，省下 %@",
+  "ja": "「%@」を圧縮しました：%@ → %@、%@ 節約",
+  "ko": "“%@” 압축 완료: %@ → %@, %@ 절약",
+  "de": "„%@“ komprimiert: %@ → %@, %@ gespart",
+  "fr": "« %@ » compressé : %@ → %@, %@ gagnés",
+  "es": "«%@» comprimido: %@ → %@, ahorrados %@",
+  "pt": "“%@” compactado: %@ → %@, %@ economizados",
+  "ru": "«%@» сжато: %@ → %@, сэкономлено %@"
  },
  "「%@」还没有卸载（可能被取消了）": {
   "en": "“%@” hasn’t been uninstalled (it may have been canceled)",
@@ -549,6 +1011,39 @@
   "pt": "“Otimizar memória” só pede aos apps em segundo plano que devolvam a memória que não estão usando. Nada é fechado, mas ao voltar para esses apps eles podem ficar um pouco mais lentos no início.",
   "ru": "«Оптимизировать память» лишь просит фоновые программы вернуть неиспользуемую память. Ничего не закрывается, но при возврате к этим программам они поначалу могут работать чуть медленнее."
  },
+ "一周多了 %@": {
+  "en": "+%@ this week",
+  "zh-Hant": "一週多了 %@",
+  "ja": "今週 +%@",
+  "ko": "이번 주 +%@",
+  "de": "+%@ diese Woche",
+  "fr": "+%@ cette semaine",
+  "es": "+%@ esta semana",
+  "pt": "+%@ nesta semana",
+  "ru": "+%@ за неделю"
+ },
+ "一直": {
+  "en": "Indefinitely",
+  "zh-Hant": "一直",
+  "ja": "無期限",
+  "ko": "계속",
+  "de": "Unbegrenzt",
+  "fr": "Indéfiniment",
+  "es": "Indefinidamente",
+  "pt": "Indefinidamente",
+  "ru": "Без ограничения"
+ },
+ "一秒后关掉屏幕，动一下鼠标或按任意键就会亮": {
+  "en": "Turning the screen off in a second; move the mouse or press any key to wake it",
+  "zh-Hant": "一秒後關閉螢幕，動一下滑鼠或按任意鍵就會亮",
+  "ja": "1 秒後に画面をオフ。マウスを動かすかキーを押すと点灯します",
+  "ko": "1초 후 화면을 끕니다. 마우스를 움직이거나 키를 누르면 켜집니다",
+  "de": "Bildschirm geht gleich aus; Maus bewegen oder Taste drücken zum Aufwecken",
+  "fr": "Écran éteint dans une seconde ; bougez la souris ou appuyez sur une touche pour le rallumer",
+  "es": "La pantalla se apaga en un segundo; mueve el ratón o pulsa una tecla para encenderla",
+  "pt": "A tela desliga em um segundo; mova o mouse ou pressione uma tecla para acender",
+  "ru": "Экран погаснет через секунду; пошевелите мышью или нажмите клавишу"
+ },
  "上传": {
   "en": "Upload",
   "zh-Hant": "上傳",
@@ -559,6 +1054,17 @@
   "es": "Subida",
   "pt": "Upload",
   "ru": "Отдача"
+ },
+ "上传 %@": {
+  "en": "Up %@",
+  "zh-Hant": "上傳 %@",
+  "ja": "上り %@",
+  "ko": "업 %@",
+  "de": "Senden %@",
+  "fr": "Envoi %@",
+  "es": "Subida %@",
+  "pt": "Upload %@",
+  "ru": "Передача %@"
  },
  "上次扫描 %@": {
   "en": "Last scan: %@",
@@ -571,6 +1077,17 @@
   "pt": "Última análise: %@",
   "ru": "Последняя проверка: %@"
  },
+ "下次构建会重新生成，只是会慢一些": {
+  "en": "Rebuilt on the next build, which will just be a bit slower",
+  "zh-Hant": "下次建置會重新產生，只是會慢一些",
+  "ja": "次のビルドで再生成されます（少し遅くなるだけ）",
+  "ko": "다음 빌드 때 다시 만들어집니다. 조금 느려질 뿐입니다",
+  "de": "Wird beim nächsten Build neu erzeugt, der nur etwas langsamer ist",
+  "fr": "Recréé au prochain build, juste un peu plus lent",
+  "es": "Se regenera en la próxima compilación, que solo será algo más lenta",
+  "pt": "É recriado no próximo build, que só fica um pouco mais lento",
+  "ru": "Создастся заново при следующей сборке, она лишь будет чуть медленнее"
+ },
  "下载": {
   "en": "Download",
   "zh-Hant": "下載",
@@ -581,6 +1098,39 @@
   "es": "Bajada",
   "pt": "Download",
   "ru": "Загрузка"
+ },
+ "下载 %@": {
+  "en": "Down %@",
+  "zh-Hant": "下載 %@",
+  "ja": "下り %@",
+  "ko": "다운 %@",
+  "de": "Empfang %@",
+  "fr": "Réception %@",
+  "es": "Bajada %@",
+  "pt": "Download %@",
+  "ru": "Приём %@"
+ },
+ "下载、安装包、大文件，默认不勾选": {
+  "en": "Downloads, installers, large files; unchecked by default",
+  "zh-Hant": "下載、安裝檔、大檔案，預設不勾選",
+  "ja": "ダウンロード、インストーラ、大きなファイル。既定で未選択",
+  "ko": "다운로드, 설치 파일, 큰 파일. 기본으로 선택 안 됨",
+  "de": "Downloads, Installer, große Dateien; standardmäßig nicht ausgewählt",
+  "fr": "Téléchargements, installeurs, gros fichiers ; non cochés par défaut",
+  "es": "Descargas, instaladores, archivos grandes; sin marcar por defecto",
+  "pt": "Downloads, instaladores, arquivos grandes; desmarcados por padrão",
+  "ru": "Загрузки, установщики, большие файлы; по умолчанию не выбраны"
+ },
+ "下载、桌面、文档等常见位置留下的安装包（.exe、.msi、.iso 等），装完通常就不需要了": {
+  "en": "Installers left in Downloads, Desktop, Documents and similar places (.exe, .msi, .iso…), usually not needed once installed",
+  "zh-Hant": "下載、桌面、文件等常見位置留下的安裝檔（.exe、.msi、.iso 等），裝完通常就不需要了",
+  "ja": "ダウンロード、デスクトップ、ドキュメントなどに残ったインストーラ（.exe、.msi、.iso など）。インストール後は通常不要",
+  "ko": "다운로드, 바탕 화면, 문서 등에 남은 설치 파일(.exe, .msi, .iso 등). 설치 후엔 보통 필요 없음",
+  "de": "Installer in Downloads, Desktop, Dokumenten usw. (.exe, .msi, .iso …), nach der Installation meist überflüssig",
+  "fr": "Installeurs laissés dans Téléchargements, Bureau, Documents… (.exe, .msi, .iso), souvent inutiles après installation",
+  "es": "Instaladores en Descargas, Escritorio, Documentos, etc. (.exe, .msi, .iso…), normalmente innecesarios tras instalar",
+  "pt": "Instaladores em Downloads, Área de trabalho, Documentos etc. (.exe, .msi, .iso…), normalmente desnecessários após instalar",
+  "ru": "Установщики в «Загрузках», на рабочем столе, в «Документах» (.exe, .msi, .iso…), после установки обычно не нужны"
  },
  "下载和大文件是你自己的文件，默认不勾选": {
   "en": "Downloads and large files are your own files, so they’re not selected by default",
@@ -615,6 +1165,17 @@
   "pt": "Arquivos em Downloads sem uso há muito tempo; você escolhe quais",
   "ru": "Давно не открывавшиеся файлы в Загрузках; выбираете Вы сами"
  },
+ "下载缓存": {
+  "en": "Download Caches",
+  "zh-Hant": "下載快取",
+  "ja": "ダウンロードキャッシュ",
+  "ko": "다운로드 캐시",
+  "de": "Download-Caches",
+  "fr": "Caches de téléchargement",
+  "es": "Cachés de descarga",
+  "pt": "Caches de download",
+  "ru": "Кэши загрузок"
+ },
  "下载里的旧文件": {
   "en": "Old Files in Downloads",
   "zh-Hant": "下載項目中的舊檔案",
@@ -625,6 +1186,17 @@
   "es": "Archivos antiguos en Descargas",
   "pt": "Arquivos antigos em Downloads",
   "ru": "Старые файлы в Загрузках"
+ },
+ "不健康": {
+  "en": "Unhealthy",
+  "zh-Hant": "不健康",
+  "ja": "異常",
+  "ko": "비정상",
+  "de": "Fehlerhaft",
+  "fr": "Défaillant",
+  "es": "Con fallos",
+  "pt": "Com falhas",
+  "ru": "Неисправен"
  },
  "不再等待": {
   "en": "Stop Waiting",
@@ -647,6 +1219,17 @@
   "es": "Ubicación no permitida para limpiar: %@",
   "pt": "Local não permitido para limpeza: %@",
   "ru": "Очистка в этом месте запрещена: %@"
+ },
+ "不认得的命令，没有运行：%@": {
+  "en": "Unknown command, not run: %@",
+  "zh-Hant": "不認得的命令，沒有執行：%@",
+  "ja": "不明なコマンドのため実行しませんでした：%@",
+  "ko": "알 수 없는 명령이라 실행하지 않음: %@",
+  "de": "Unbekannter Befehl, nicht ausgeführt: %@",
+  "fr": "Commande inconnue, non exécutée : %@",
+  "es": "Comando desconocido, no se ejecutó: %@",
+  "pt": "Comando desconhecido, não executado: %@",
+  "ru": "Неизвестная команда, не выполнена: %@"
  },
  "个人文件夹": {
   "en": "Home folder",
@@ -692,6 +1275,39 @@
   "pt": "Arquivos temporários (com mais de 24 horas)",
   "ru": "Временные файлы (старше 24 часов)"
  },
+ "今天没用过": {
+  "en": "Not used today",
+  "zh-Hant": "今天沒用過",
+  "ja": "今日は未使用",
+  "ko": "오늘 사용 안 함",
+  "de": "Heute nicht genutzt",
+  "fr": "Pas utilisé aujourd'hui",
+  "es": "Sin uso hoy",
+  "pt": "Sem uso hoje",
+  "ru": "Сегодня не использовался"
+ },
+ "以后不再显示": {
+  "en": "Don't show again",
+  "zh-Hant": "以後不再顯示",
+  "ja": "今後表示しない",
+  "ko": "다시 표시 안 함",
+  "de": "Nicht mehr anzeigen",
+  "fr": "Ne plus afficher",
+  "es": "No volver a mostrar",
+  "pt": "Não mostrar novamente",
+  "ru": "Больше не показывать"
+ },
+ "以管理员身份：": {
+  "en": "As administrator: ",
+  "zh-Hant": "以管理員身分：",
+  "ja": "管理者として：",
+  "ko": "관리자로: ",
+  "de": "Als Administrator: ",
+  "fr": "En tant qu’administrateur : ",
+  "es": "Como administrador: ",
+  "pt": "Como administrador: ",
+  "ru": "От имени администратора: "
+ },
  "会先运行它自带的卸载程序。卸载完成后，勾选的 %@ 个残留文件（%@）移到回收站，需要时可以放回去。": {
   "en": "The app’s own uninstaller will run first. When it’s done, the %@ selected leftover files (%@) will be moved to the Recycle Bin, where you can restore them if needed.",
   "zh-Hant": "會先執行它內建的解除安裝程式。解除安裝完成後，勾選的 %@ 個殘留檔案（%@）會移到資源回收筒，需要時可以還原。",
@@ -703,6 +1319,50 @@
   "pt": "Primeiro, o desinstalador do próprio aplicativo será executado. Depois, os %@ arquivos restantes selecionados (%@) serão movidos para a Lixeira, de onde você pode restaurá-los se precisar.",
   "ru": "Сначала запустится собственный деинсталлятор программы. После удаления выбранные оставшиеся файлы (%@ шт., %@) будут перемещены в корзину, откуда их при необходимости можно восстановить."
  },
+ "会移到回收站（%@），需要时可以放回去。": {
+  "en": "They go to the Recycle Bin (%@) and can be restored if needed.",
+  "zh-Hant": "會移到資源回收筒（%@），需要時可以放回去。",
+  "ja": "ごみ箱（%@）へ移動します。必要なら戻せます。",
+  "ko": "휴지통(%@)으로 이동하며 필요하면 복원할 수 있습니다.",
+  "de": "Sie kommen in den Papierkorb (%@) und lassen sich wiederherstellen.",
+  "fr": "Ils iront à la Corbeille (%@) et pourront être restaurés.",
+  "es": "Irán a la Papelera (%@) y se pueden restaurar.",
+  "pt": "Vão para a Lixeira (%@) e podem ser restaurados.",
+  "ru": "Будут перемещены в корзину (%@), их можно вернуть."
+ },
+ "会自动重新下载": {
+  "en": "Downloads again on its own",
+  "zh-Hant": "會自動重新下載",
+  "ja": "自動で再ダウンロードされます",
+  "ko": "자동으로 다시 내려받습니다",
+  "de": "Wird automatisch neu geladen",
+  "fr": "Se retélécharge automatiquement",
+  "es": "Se vuelve a descargar sola",
+  "pt": "É baixado de novo automaticamente",
+  "ru": "Скачается заново автоматически"
+ },
+ "会运行它自带的卸载程序。另一份还装着，所以不会清理它的设置和数据。": {
+  "en": "Runs its own uninstaller. The other copy stays installed, so its settings and data are left alone.",
+  "zh-Hant": "會執行它內建的解除安裝程式。另一份還裝著，所以不會清理它的設定和資料。",
+  "ja": "付属のアンインストーラを実行します。もう一方は残るので、設定やデータは削除しません。",
+  "ko": "자체 제거 프로그램을 실행합니다. 다른 사본은 남아 있으므로 설정과 데이터는 정리하지 않습니다.",
+  "de": "Führt das eigene Deinstallationsprogramm aus. Die andere Kopie bleibt installiert, daher bleiben Einstellungen und Daten erhalten.",
+  "fr": "Lance son propre programme de désinstallation. L'autre copie reste installée, ses réglages et données sont donc conservés.",
+  "es": "Ejecuta su propio desinstalador. La otra copia sigue instalada, así que sus ajustes y datos no se tocan.",
+  "pt": "Executa o próprio desinstalador. A outra cópia continua instalada, então configurações e dados ficam intactos.",
+  "ru": "Запускает его собственный деинсталлятор. Другая копия остаётся, поэтому настройки и данные не трогаются."
+ },
+ "会运行这些命令（不能撤销）：": {
+  "en": "These commands will run (cannot be undone):",
+  "zh-Hant": "會執行這些命令（不能復原）：",
+  "ja": "次のコマンドを実行します（取り消せません）：",
+  "ko": "다음 명령을 실행합니다(실행 취소 불가):",
+  "de": "Diese Befehle werden ausgeführt (nicht rückgängig zu machen):",
+  "fr": "Ces commandes seront exécutées (irréversible) :",
+  "es": "Se ejecutarán estos comandos (no se puede deshacer):",
+  "pt": "Estes comandos serão executados (não dá para desfazer):",
+  "ru": "Будут выполнены команды (отменить нельзя):"
+ },
  "你的启动项": {
   "en": "Your Startup Items",
   "zh-Hant": "你的啟動項目",
@@ -713,6 +1373,28 @@
   "es": "Tus ítems de arranque",
   "pt": "Seus itens de inicialização",
   "ru": "Ваши объекты автозапуска"
+ },
+ "你自己的文件": {
+  "en": "Your files",
+  "zh-Hant": "你自己的檔案",
+  "ja": "あなたのファイル",
+  "ko": "내 파일",
+  "de": "Deine Dateien",
+  "fr": "Vos fichiers",
+  "es": "Tus archivos",
+  "pt": "Seus arquivos",
+  "ru": "Ваши файлы"
+ },
+ "保持亮屏": {
+  "en": "Stay awake",
+  "zh-Hant": "保持亮屏",
+  "ja": "画面をつけたままにする",
+  "ko": "화면 켜 두기",
+  "de": "Wach bleiben",
+  "fr": "Rester éveillé",
+  "es": "Mantener activo",
+  "pt": "Manter ativo",
+  "ru": "Не засыпать"
  },
  "保留": {
   "en": "Keep",
@@ -736,6 +1418,28 @@
   "pt": "Elevada",
   "ru": "Повышенная"
  },
+ "健康": {
+  "en": "Healthy",
+  "zh-Hant": "健康",
+  "ja": "正常",
+  "ko": "정상",
+  "de": "Gesund",
+  "fr": "Sain",
+  "es": "Correcto",
+  "pt": "Saudável",
+  "ru": "Исправен"
+ },
+ "充电 %@ 次": {
+  "en": "%@ charge cycles",
+  "zh-Hant": "充電 %@ 次",
+  "ja": "充電回数 %@",
+  "ko": "충전 %@회",
+  "de": "%@ Ladezyklen",
+  "fr": "%@ cycles de charge",
+  "es": "%@ ciclos de carga",
+  "pt": "%@ ciclos de carga",
+  "ru": "Циклов зарядки: %@"
+ },
  "先扫描给你看，确认了才清理，默认移到回收站": {
   "en": "Shows you what it finds first, cleans only when you confirm, and uses the Recycle Bin by default",
   "zh-Hant": "先掃描給你看，確認後才清理，預設移到資源回收筒",
@@ -746,6 +1450,17 @@
   "es": "Primero te muestra lo que encuentra, solo limpia cuando lo confirmas y, de forma predeterminada, mueve todo a la Papelera de reciclaje",
   "pt": "Mostra primeiro o que encontrou, só limpa depois que você confirma e, por padrão, move para a Lixeira",
   "ru": "Сначала показывает, что найдено, очищает только после подтверждения и по умолчанию перемещает в корзину"
+ },
+ "先把所有类别扫描一遍，扫描完再选一次": {
+  "en": "Scanning every category first. Choose again when the scan is done",
+  "zh-Hant": "先把所有類別掃描一遍，掃描完再選一次",
+  "ja": "まずすべてのカテゴリをスキャンします。終わったらもう一度選んでください",
+  "ko": "먼저 모든 카테고리를 검사합니다. 검사가 끝나면 다시 고르세요",
+  "de": "Zuerst werden alle Kategorien gescannt. Wähle danach noch einmal",
+  "fr": "Analyse de toutes les catégories d’abord. Choisissez à nouveau une fois terminé",
+  "es": "Primero se analizan todas las categorías. Vuelve a elegir cuando termine",
+  "pt": "Primeiro todas as categorias são verificadas. Escolha de novo ao terminar",
+  "ru": "Сначала сканируются все категории. Выберите снова после сканирования"
  },
  "先按大小筛选，再逐字节比较内容，只有完全一样的才算重复。": {
   "en": "Files are first matched by size, then compared byte by byte. Only identical files count as duplicates.",
@@ -790,6 +1505,17 @@
   "es": "Seleccionar todo",
   "pt": "Selecionar Tudo",
   "ru": "Выбрать все"
+ },
+ "全部 Ollama 模型，删掉后要用时需要重新 ollama pull": {
+  "en": "All Ollama models; run ollama pull again to use them",
+  "zh-Hant": "全部 Ollama 模型，刪掉後要用時需要重新 ollama pull",
+  "ja": "すべての Ollama モデルです。使うときは ollama pull をやり直します",
+  "ko": "모든 Ollama 모델입니다. 쓰려면 ollama pull을 다시 해야 합니다",
+  "de": "Alle Ollama-Modelle; zum Benutzen erneut ollama pull ausführen",
+  "fr": "Tous les modèles Ollama ; relancez ollama pull pour les utiliser",
+  "es": "Todos los modelos de Ollama; vuelve a ejecutar ollama pull para usarlos",
+  "pt": "Todos os modelos do Ollama; execute ollama pull de novo para usá-los",
+  "ru": "Все модели Ollama; чтобы пользоваться, снова выполните ollama pull"
  },
  "全面扫描": {
   "en": "Full Scan",
@@ -857,16 +1583,16 @@
   "pt": "Dados compartilhados (todos os usuários)",
   "ru": "Общие данные (все пользователи)"
  },
- "关于 Toolula Trim": {
-  "en": "About Toolula Trim",
-  "zh-Hant": "關於 Toolula Trim",
-  "ja": "Toolula Trim について",
-  "ko": "Toolula Trim 정보",
-  "de": "Über Toolula Trim",
-  "fr": "À propos de Toolula Trim",
-  "es": "Acerca de Toolula Trim",
-  "pt": "Sobre o Toolula Trim",
-  "ru": "О программе Toolula Trim"
+ "关于 Spacious": {
+  "en": "About Spacious",
+  "zh-Hant": "關於 Spacious",
+  "ja": "Spacious について",
+  "ko": "Spacious 정보",
+  "de": "Über Spacious",
+  "fr": "À propos de Spacious",
+  "es": "Acerca de Spacious",
+  "pt": "Sobre o Spacious",
+  "ru": "О программе Spacious"
  },
  "关掉只是不再自动运行，不删除任何东西，随时可以再打开。": {
   "en": "Turning something off only stops it from running automatically. Nothing is deleted, and you can turn it back on anytime.",
@@ -878,6 +1604,50 @@
   "es": "Desactivar solo impide que se abra automáticamente. No se elimina nada y puedes volver a activarlo cuando quieras.",
   "pt": "Desativar só impede a abertura automática. Nada é apagado, e você pode reativar a qualquer momento.",
   "ru": "Отключение лишь останавливает автозапуск. Ничего не удаляется, включить снова можно в любой момент."
+ },
+ "关掉屏幕": {
+  "en": "Turn off screen",
+  "zh-Hant": "關閉螢幕",
+  "ja": "画面をオフ",
+  "ko": "화면 끄기",
+  "de": "Bildschirm ausschalten",
+  "fr": "Éteindre l'écran",
+  "es": "Apagar la pantalla",
+  "pt": "Desligar a tela",
+  "ru": "Выключить экран"
+ },
+ "关闭": {
+  "en": "Off",
+  "zh-Hant": "關閉",
+  "ja": "オフ",
+  "ko": "끔",
+  "de": "Aus",
+  "fr": "Désactivé",
+  "es": "Desactivado",
+  "pt": "Desativado",
+  "ru": "Выкл."
+ },
+ "关闭防休眠": {
+  "en": "Turn off Keep Awake",
+  "zh-Hant": "關閉防休眠",
+  "ja": "スリープ防止をオフ",
+  "ko": "잠자기 방지 끄기",
+  "de": "Wachhalten aus",
+  "fr": "Désactiver Rester éveillé",
+  "es": "Desactivar Mantener activo",
+  "pt": "Desativar Manter ativo",
+  "ru": "Выключить «Не засыпать»"
+ },
+ "关闭：电脑会按电源设置正常休眠和关屏": {
+  "en": "Off: the PC sleeps and turns off the screen as set in power settings",
+  "zh-Hant": "關閉：電腦會依電源設定正常睡眠和關閉螢幕",
+  "ja": "オフ：電源設定どおりにスリープと画面オフ",
+  "ko": "끔: 전원 설정에 따라 절전 및 화면 끄기",
+  "de": "Aus: Der PC schläft und schaltet den Bildschirm laut Energieeinstellungen ab",
+  "fr": "Désactivé : le PC se met en veille et éteint l'écran selon les réglages d'alimentation",
+  "es": "Desactivado: el PC suspende y apaga la pantalla según la configuración de energía",
+  "pt": "Desativado: o PC suspende e desliga a tela conforme as opções de energia",
+  "ru": "Выкл.: ПК засыпает и гасит экран по настройкам питания"
  },
  "其他 %@ 项": {
   "en": "%@ others",
@@ -989,16 +1759,27 @@
   "pt": "Arquivos com conteúdo idêntico. Uma cópia de cada grupo é mantida e o restante vai para a Lixeira.",
   "ru": "Файлы с одинаковым содержимым. В каждой группе остается одна копия, остальные перемещаются в корзину."
  },
- "内容完全一样的文件，每组留一份": {
-  "en": "Files with identical content; keep one per group",
-  "zh-Hant": "內容完全相同的檔案，每組留一份",
-  "ja": "内容が同じファイル。各グループに1つ残します",
-  "ko": "내용이 같은 파일, 그룹마다 하나만 남기기",
-  "de": "Dateien mit gleichem Inhalt, eine pro Gruppe behalten",
-  "fr": "Fichiers identiques, un conservé par groupe",
-  "es": "Archivos idénticos; se conserva uno por grupo",
-  "pt": "Arquivos idênticos; mantém um por grupo",
-  "ru": "Одинаковые файлы, по одной копии в группе"
+ "内容完全一样，每组留一份": {
+  "en": "Identical files; keep one of each",
+  "zh-Hant": "內容完全一樣，每組留一份",
+  "ja": "内容が同じファイル。1 つずつ残す",
+  "ko": "내용이 같은 파일, 하나씩 남김",
+  "de": "Identische Dateien; je eine behalten",
+  "fr": "Fichiers identiques ; en garder un",
+  "es": "Archivos idénticos; conserva uno",
+  "pt": "Arquivos idênticos; mantenha um",
+  "ru": "Одинаковые файлы; оставить по одному"
+ },
+ "写 %@": {
+  "en": "Write %@",
+  "zh-Hant": "寫 %@",
+  "ja": "書き込み %@",
+  "ko": "쓰기 %@",
+  "de": "Schreiben %@",
+  "fr": "Écriture %@",
+  "es": "Escritura %@",
+  "pt": "Gravação %@",
+  "ru": "Запись %@"
  },
  "准备就绪": {
   "en": "Ready",
@@ -1022,6 +1803,50 @@
   "pt": "Ocorreu um erro: %@",
   "ru": "Произошла ошибка: %@"
  },
+ "列出系统维护项": {
+  "en": "List maintenance tasks",
+  "zh-Hant": "列出系統維護項目",
+  "ja": "メンテナンス項目を一覧表示",
+  "ko": "유지 관리 항목 보기",
+  "de": "Wartungsaufgaben auflisten",
+  "fr": "Lister les tâches de maintenance",
+  "es": "Listar tareas de mantenimiento",
+  "pt": "Listar tarefas de manutenção",
+  "ru": "Список задач обслуживания"
+ },
+ "刚刚": {
+  "en": "Just now",
+  "zh-Hant": "剛剛",
+  "ja": "たった今",
+  "ko": "방금",
+  "de": "Gerade eben",
+  "fr": "À l'instant",
+  "es": "Ahora mismo",
+  "pt": "Agora mesmo",
+  "ru": "Только что"
+ },
+ "删掉后要用时会重新下载": {
+  "en": "Downloaded again when needed",
+  "zh-Hant": "刪掉後要用時會重新下載",
+  "ja": "必要になったときに再ダウンロードされます",
+  "ko": "필요할 때 다시 내려받습니다",
+  "de": "Wird bei Bedarf neu geladen",
+  "fr": "Retéléchargé au besoin",
+  "es": "Se vuelve a descargar cuando haga falta",
+  "pt": "É baixado de novo quando necessário",
+  "ru": "Скачается заново при необходимости"
+ },
+ "删掉后要用时需要重新 ollama pull": {
+  "en": "Run ollama pull again to use it",
+  "zh-Hant": "刪掉後要用時需要重新 ollama pull",
+  "ja": "使うときは ollama pull をやり直します",
+  "ko": "쓰려면 ollama pull을 다시 해야 합니다",
+  "de": "Zum Benutzen erneut ollama pull",
+  "fr": "Relancez ollama pull pour l’utiliser",
+  "es": "Vuelve a ejecutar ollama pull para usarlo",
+  "pt": "Execute ollama pull de novo para usar",
+  "ru": "Чтобы пользоваться, снова выполните ollama pull"
+ },
  "删除": {
   "en": "Delete",
   "zh-Hant": "刪除",
@@ -1032,6 +1857,17 @@
   "es": "Eliminar",
   "pt": "Excluir",
   "ru": "Удалить"
+ },
+ "删除 %@ 里的 thumbcache_*.db": {
+  "en": "Delete thumbcache_*.db in %@",
+  "zh-Hant": "刪除 %@ 裡的 thumbcache_*.db",
+  "ja": "%@ の thumbcache_*.db を削除",
+  "ko": "%@의 thumbcache_*.db 삭제",
+  "de": "thumbcache_*.db in %@ löschen",
+  "fr": "Supprimer thumbcache_*.db dans %@",
+  "es": "Eliminar thumbcache_*.db en %@",
+  "pt": "Apagar thumbcache_*.db em %@",
+  "ru": "Удалить thumbcache_*.db в %@"
  },
  "删除「%@」的启动项？": {
   "en": "Delete the startup item for “%@”?",
@@ -1077,6 +1913,39 @@
   "pt": "Atualizar",
   "ru": "Обновить"
  },
+ "刷新 DNS 缓存": {
+  "en": "Flush DNS Cache",
+  "zh-Hant": "重新整理 DNS 快取",
+  "ja": "DNS キャッシュを消去",
+  "ko": "DNS 캐시 비우기",
+  "de": "DNS-Cache leeren",
+  "fr": "Vider le cache DNS",
+  "es": "Vaciar caché DNS",
+  "pt": "Limpar cache DNS",
+  "ru": "Сбросить кэш DNS"
+ },
+ "刷新 DNS、图标和缩略图缓存": {
+  "en": "Refresh DNS, icon and thumbnail caches",
+  "zh-Hant": "重新整理 DNS、圖示和縮圖快取",
+  "ja": "DNS・アイコン・サムネイルのキャッシュを更新",
+  "ko": "DNS, 아이콘, 미리보기 캐시 새로 고침",
+  "de": "DNS-, Symbol- und Miniaturcache erneuern",
+  "fr": "Actualiser les caches DNS, icônes et miniatures",
+  "es": "Renovar cachés de DNS, iconos y miniaturas",
+  "pt": "Renovar caches de DNS, ícones e miniaturas",
+  "ru": "Обновить кэш DNS, значков и эскизов"
+ },
+ "刷新 Windows 自带的缓存和服务。每一项都会先显示要运行的命令，由你确认": {
+  "en": "Refresh Windows' built-in caches and services. Each task shows the exact commands first, for you to confirm",
+  "zh-Hant": "重新整理 Windows 內建的快取和服務。每一項都會先顯示要執行的指令，由你確認",
+  "ja": "Windows 標準のキャッシュとサービスを更新します。実行するコマンドを先に表示し、確認してから実行",
+  "ko": "Windows 기본 캐시와 서비스를 새로 고칩니다. 각 항목은 실행할 명령을 먼저 보여 주고 확인을 받습니다",
+  "de": "Erneuert eingebaute Caches und Dienste von Windows. Jede Aufgabe zeigt zuerst die Befehle zur Bestätigung",
+  "fr": "Actualise les caches et services intégrés de Windows. Chaque tâche affiche d'abord les commandes à confirmer",
+  "es": "Renueva las cachés y servicios integrados de Windows. Cada tarea muestra antes los comandos para que confirmes",
+  "pt": "Renova caches e serviços internos do Windows. Cada tarefa mostra os comandos antes, para você confirmar",
+  "ru": "Обновляет встроенные кэши и службы Windows. Каждая задача сначала показывает команды для подтверждения"
+ },
  "刷新列表": {
   "en": "Refresh List",
   "zh-Hant": "重新整理列表",
@@ -1087,6 +1956,17 @@
   "es": "Actualizar lista",
   "pt": "Atualizar Lista",
   "ru": "Обновить список"
+ },
+ "刷新图标缓存": {
+  "en": "Refresh icon cache",
+  "zh-Hant": "重新整理圖示快取",
+  "ja": "アイコンキャッシュを更新",
+  "ko": "아이콘 캐시 새로 고침",
+  "de": "Symbolcache erneuern",
+  "fr": "Actualiser le cache des icônes",
+  "es": "Renovar caché de iconos",
+  "pt": "Renovar cache de ícones",
+  "ru": "Обновить кэш значков"
  },
  "剩 %@": {
   "en": "%@ free",
@@ -1099,6 +1979,17 @@
   "pt": "%@ livres",
   "ru": "Своб. %@"
  },
+ "包含未在白名单内的命令，已拒绝执行": {
+  "en": "Refused to run command outside the allowlist",
+  "zh-Hant": "包含未在白名單內的指令，已拒絕執行",
+  "ja": "許可リストにないコマンドが含まれているため拒否しました",
+  "ko": "허용 목록에 없는 명령이 포함되어 실행이 거부되었습니다",
+  "de": "Befehl außerhalb der Positivliste wurde abgelehnt",
+  "fr": "Exécution refusée : commande hors liste autorisée",
+  "es": "Se rechazó un comando fuera de la lista permitida",
+  "pt": "Comando fora da lista permitida foi recusado",
+  "ru": "Выполнение отклонено: команда не входит в белый список"
+ },
  "半年": {
   "en": "6 months",
   "zh-Hant": "半年",
@@ -1109,6 +2000,17 @@
   "es": "6 meses",
   "pt": "6 meses",
   "ru": "6 месяцев"
+ },
+ "占用 CPU 最多的程序": {
+  "en": "Apps using the most CPU",
+  "zh-Hant": "佔用 CPU 最多的程式",
+  "ja": "CPU を最も使っているアプリ",
+  "ko": "CPU를 가장 많이 쓰는 앱",
+  "de": "Apps mit der höchsten CPU-Last",
+  "fr": "Apps utilisant le plus le CPU",
+  "es": "Apps que más CPU usan",
+  "pt": "Apps que mais usam CPU",
+  "ru": "Приложения, больше всего нагружающие ЦП"
  },
  "占用内存最多的程序": {
   "en": "Apps Using the Most Memory",
@@ -1165,6 +2067,17 @@
   "pt": "Desinstalar aplicativos",
   "ru": "Удаление программ"
  },
+ "卸载这一份": {
+  "en": "Uninstall this copy",
+  "zh-Hant": "解除安裝這一份",
+  "ja": "このコピーをアンインストール",
+  "ko": "이 사본 제거",
+  "de": "Diese Kopie deinstallieren",
+  "fr": "Désinstaller cette copie",
+  "es": "Desinstalar esta copia",
+  "pt": "Desinstalar esta cópia",
+  "ru": "Удалить эту копию"
+ },
  "压力%@": {
   "en": "%@",
   "zh-Hant": "壓力%@",
@@ -1175,6 +2088,61 @@
   "es": "%@",
   "pt": "%@",
   "ru": "%@"
+ },
+ "压缩": {
+  "en": "Compress",
+  "zh-Hant": "壓縮",
+  "ja": "圧縮",
+  "ko": "압축",
+  "de": "Komprimieren",
+  "fr": "Compresser",
+  "es": "Comprimir",
+  "pt": "Compactar",
+  "ru": "Сжать"
+ },
+ "压缩「%@」？": {
+  "en": "Compress “%@”?",
+  "zh-Hant": "壓縮「%@」？",
+  "ja": "「%@」を圧縮しますか？",
+  "ko": "“%@”을(를) 압축할까요?",
+  "de": "„%@“ komprimieren?",
+  "fr": "Compresser « %@ » ?",
+  "es": "¿Comprimir «%@»?",
+  "pt": "Compactar “%@”?",
+  "ru": "Сжать «%@»?"
+ },
+ "压缩没成功：%@": {
+  "en": "Compression failed: %@",
+  "zh-Hant": "壓縮沒成功：%@",
+  "ja": "圧縮できませんでした：%@",
+  "ko": "압축 실패: %@",
+  "de": "Komprimieren fehlgeschlagen: %@",
+  "fr": "Échec de la compression : %@",
+  "es": "Falló la compresión: %@",
+  "pt": "A compressão falhou: %@",
+  "ru": "Не удалось сжать: %@"
+ },
+ "压缩（不删除，占用变小）…": {
+  "en": "Compress (keep files, use less space)…",
+  "zh-Hant": "壓縮（不刪除，佔用變小）…",
+  "ja": "圧縮（削除せず容量を減らす）…",
+  "ko": "압축(삭제하지 않고 용량 줄이기)…",
+  "de": "Komprimieren (behalten, weniger Platz)…",
+  "fr": "Compresser (garder, moins d'espace)…",
+  "es": "Comprimir (conservar, menos espacio)…",
+  "pt": "Compactar (manter, menos espaço)…",
+  "ru": "Сжать (не удаляя, меньше места)…"
+ },
+ "原来指向 %@": {
+  "en": "Pointed to %@",
+  "zh-Hant": "原本指向 %@",
+  "ja": "参照先 %@",
+  "ko": "원래 대상 %@",
+  "de": "Zeigte auf %@",
+  "fr": "Pointait vers %@",
+  "es": "Apuntaba a %@",
+  "pt": "Apontava para %@",
+  "ru": "Указывал на %@"
  },
  "原来的位置已经有同名的东西（可能已经重新生成）": {
   "en": "Something with the same name is already in the original location (it may have been recreated)",
@@ -1198,6 +2166,17 @@
   "pt": "Cancelar",
   "ru": "Отменить"
  },
+ "取消了管理员确认": {
+  "en": "Administrator approval was cancelled",
+  "zh-Hant": "取消了管理員確認",
+  "ja": "管理者の確認がキャンセルされました",
+  "ko": "관리자 승인이 취소되었습니다",
+  "de": "Administratorfreigabe abgebrochen",
+  "fr": "Accord administrateur annulé",
+  "es": "Se canceló la aprobación de administrador",
+  "pt": "Aprovação de administrador cancelada",
+  "ru": "Подтверждение администратора отменено"
+ },
  "只列出能重新生成的依赖包和编译产物，不动源代码。超过 30 天没改过的项目默认勾选。": {
   "en": "Only lists packages and build output that can be regenerated. Source code is never touched. Projects unchanged for over 30 days are checked by default.",
   "zh-Hant": "只列出能重新產生的相依套件和編譯產物，不動原始碼。超過 30 天沒改過的專案預設勾選。",
@@ -1208,6 +2187,28 @@
   "es": "Solo muestra paquetes y archivos compilados que se pueden regenerar; el código fuente no se toca. Los proyectos sin cambios desde hace más de 30 días se marcan por omisión.",
   "pt": "Lista só pacotes e arquivos compilados que podem ser gerados de novo; o código-fonte não é alterado. Projetos sem alterações há mais de 30 dias ficam marcados por padrão.",
   "ru": "Показываются только пакеты и результаты сборки, которые можно создать заново. Исходный код не затрагивается. Проекты без изменений более 30 дней отмечены по умолчанию."
+ },
+ "只剩 %@。打开 Spacious，用「腾出空间」挑一组可以安全删除的东西。": {
+  "en": "Only %@ left. Open Spacious and use Free Up Space to pick what can be removed safely.",
+  "zh-Hant": "只剩 %@。打開 Spacious，用「騰出空間」挑一組可以安全刪除的東西。",
+  "ja": "残り %@ です。Spacious を開き、「空き容量を作る」で安全に削除できるものを選んでください。",
+  "ko": "%@만 남았습니다. Spacious을 열고 ‘공간 확보’로 안전하게 지울 항목을 고르세요.",
+  "de": "Nur noch %@ frei. Öffne Spacious und wähle mit „Speicher freigeben“, was sich sicher entfernen lässt.",
+  "fr": "Plus que %@. Ouvrez Spacious et utilisez « Libérer de l’espace » pour choisir ce qui peut être supprimé sans risque.",
+  "es": "Solo quedan %@. Abre Spacious y usa «Liberar espacio» para elegir lo que se puede eliminar sin riesgo.",
+  "pt": "Restam só %@. Abra o Spacious e use “Liberar espaço” para escolher o que pode ser removido com segurança.",
+  "ru": "Осталось только %@. Откройте Spacious и с помощью «Освободить место» выберите, что можно безопасно удалить."
+ },
+ "只勾选了会自己重新生成的": {
+  "en": "Selected only items that regenerate on their own",
+  "zh-Hant": "只勾選了會自己重新產生的",
+  "ja": "自動で再生成されるものだけを選択しました",
+  "ko": "자동으로 다시 생기는 항목만 선택했습니다",
+  "de": "Nur selbst regenerierende Einträge ausgewählt",
+  "fr": "Seuls les éléments régénérables sont sélectionnés",
+  "es": "Solo se seleccionó lo que se regenera solo",
+  "pt": "Só foram selecionados itens que se recriam sozinhos",
+  "ru": "Выбрано только то, что создаётся заново само"
  },
  "只找个人文件夹和其他硬盘上你自己的文件（不含 AppData、系统和程序文件夹、隐藏文件夹）。每组默认留下最早的那份，开发项目里的文件默认不勾选。": {
   "en": "Only looks at your own files in your user folder and on other drives (not AppData, system or program folders, or hidden folders). Each group keeps the oldest copy by default; files in development projects are unchecked by default.",
@@ -1242,6 +2243,17 @@
   "pt": "Somente no Windows",
   "ru": "Только для Windows"
  },
+ "只有会自动重新下载的缓存默认勾选。模型、备份、虚拟机删了有代价，请看清再选。删除的东西会移到回收站。": {
+  "en": "Only caches that download again by themselves are checked by default. Models, backups and virtual machines are costly to lose, so look before selecting. Deleted items go to the Recycle Bin.",
+  "zh-Hant": "只有會自動重新下載的快取預設勾選。模型、備份、虛擬機器刪了有代價，請看清再選。刪除的東西會移到資源回收筒。",
+  "ja": "自動で再ダウンロードされるキャッシュだけが既定で選択されます。モデル、バックアップ、仮想マシンは削除の代償が大きいので確認してから選んでください。削除したものはごみ箱へ移動します。",
+  "ko": "자동으로 다시 받는 캐시만 기본 선택됩니다. 모델, 백업, 가상 머신은 지우면 손해가 크니 확인 후 선택하세요. 삭제한 항목은 휴지통으로 이동합니다.",
+  "de": "Nur Caches, die sich selbst neu laden, sind vorausgewählt. Modelle, Backups und VMs zu verlieren kostet, also erst prüfen. Gelöschtes kommt in den Papierkorb.",
+  "fr": "Seuls les caches qui se retéléchargent seuls sont cochés. Perdre modèles, sauvegardes ou machines virtuelles a un coût : vérifiez avant. Les éléments supprimés vont à la Corbeille.",
+  "es": "Solo se marcan por defecto las cachés que se vuelven a descargar solas. Perder modelos, copias o máquinas virtuales tiene coste: revísalo antes. Lo eliminado va a la Papelera.",
+  "pt": "Só caches que se baixam sozinhos vêm marcados. Perder modelos, backups e máquinas virtuais tem custo, então confira antes. O que for apagado vai para a Lixeira.",
+  "ru": "По умолчанию выбраны только кэши, которые скачаются сами. Потеря моделей, копий и ВМ обходится дорого — проверьте перед выбором. Удалённое попадает в корзину."
+ },
  "只清理你个人文件夹里的缓存和垃圾，不碰系统文件": {
   "en": "Only cleans caches and junk in your user folder — system files are never touched",
   "zh-Hant": "只清理使用者資料夾裡的快取和垃圾檔案，不會動到系統檔案",
@@ -1253,6 +2265,17 @@
   "pt": "Limpa apenas caches e arquivos inúteis da sua pasta de usuário, sem mexer nos arquivos do sistema",
   "ru": "Очищает только кэш и мусор в папке пользователя, не трогая системные файлы"
  },
+ "只清理缓存这类放心删的项，移到回收站，可以撤销": {
+  "en": "Only caches and other safe items, to the Recycle Bin; can be undone",
+  "zh-Hant": "只清理快取這類放心刪的項目，移到資源回收筒，可以復原",
+  "ja": "キャッシュなど安全な項目のみ、ごみ箱へ。取り消し可能",
+  "ko": "캐시 같은 안전한 항목만 휴지통으로, 되돌릴 수 있음",
+  "de": "Nur Caches und andere sichere Elemente, in den Papierkorb; umkehrbar",
+  "fr": "Uniquement caches et éléments sûrs, à la Corbeille ; annulable",
+  "es": "Solo cachés y otros elementos seguros, a la Papelera; se puede deshacer",
+  "pt": "Só caches e itens seguros, para a Lixeira; pode desfazer",
+  "ru": "Только кэши и другое безопасное, в корзину; можно отменить"
+ },
  "只清理网页缓存，不会动书签、密码、历史记录和登录状态。正在运行的浏览器需要先退出。": {
   "en": "Only web caches are cleaned — bookmarks, passwords, history and sign-ins stay untouched. Quit running browsers first.",
   "zh-Hant": "只清理網頁快取，不會動到書籤、密碼、瀏覽記錄和登入狀態。正在執行的瀏覽器需要先結束。",
@@ -1263,6 +2286,83 @@
   "es": "Solo se borra la caché web; no se tocan marcadores, contraseñas, historial ni sesiones iniciadas. Cierra antes los navegadores abiertos.",
   "pt": "Só o cache web é limpo; favoritos, senhas, histórico e logins não são afetados. Encerre os navegadores abertos antes.",
   "ru": "Удаляется только веб-кэш; закладки, пароли, история и входы в аккаунты не затрагиваются. Сначала закройте открытые браузеры."
+ },
+ "只记大小，用来显示哪里变大了。存在这台电脑上": {
+  "en": "Only sizes are kept, to show what grew. Stored on this PC",
+  "zh-Hant": "只記大小，用來顯示哪裡變大了。存在這台電腦上",
+  "ja": "サイズだけを記録し、何が増えたかを表示します。この PC に保存",
+  "ko": "크기만 기록해 무엇이 커졌는지 보여 줍니다. 이 PC에 저장",
+  "de": "Nur Größen, um Zuwachs zu zeigen. Auf diesem PC gespeichert",
+  "fr": "Seules les tailles sont gardées, pour montrer ce qui a grossi. Stocké sur ce PC",
+  "es": "Solo se guardan tamaños, para mostrar qué creció. Se guarda en este PC",
+  "pt": "Só tamanhos, para mostrar o que cresceu. Salvo neste PC",
+  "ru": "Хранятся только размеры, чтобы показать рост. Сохраняется на этом ПК"
+ },
+ "只运行 Windows 自带的命令，不删除你的文件。带盾牌的项需要管理员确认（会弹出系统的确认框）。": {
+  "en": "Only runs commands that come with Windows and never deletes your files. Items with a shield need administrator approval (Windows will ask).",
+  "zh-Hant": "只執行 Windows 內建的指令，不刪除你的檔案。帶盾牌的項目需要管理員確認（會跳出系統的確認框）。",
+  "ja": "Windows 標準のコマンドだけを実行し、ファイルは削除しません。盾マークの項目は管理者の確認が必要です（Windows が確認します）。",
+  "ko": "Windows 기본 명령만 실행하며 파일을 삭제하지 않습니다. 방패 표시 항목은 관리자 승인이 필요합니다(Windows가 확인 창을 띄움).",
+  "de": "Führt nur Windows-eigene Befehle aus und löscht keine Dateien. Elemente mit Schild brauchen Administratorfreigabe (Windows fragt nach).",
+  "fr": "N'exécute que des commandes fournies avec Windows, sans supprimer vos fichiers. Les éléments avec un bouclier demandent l'accord administrateur (Windows le demandera).",
+  "es": "Solo ejecuta comandos incluidos en Windows y nunca borra tus archivos. Los elementos con escudo requieren aprobación de administrador (Windows lo pedirá).",
+  "pt": "Só executa comandos do próprio Windows e nunca apaga seus arquivos. Itens com escudo exigem aprovação de administrador (o Windows vai pedir).",
+  "ru": "Выполняет только встроенные команды Windows и не удаляет ваши файлы. Пункты со щитом требуют подтверждения администратора (Windows спросит)."
+ },
+ "只选放心删的": {
+  "en": "Select only safe items",
+  "zh-Hant": "只選放心刪的",
+  "ja": "安全な項目だけ選択",
+  "ko": "안전한 항목만 선택",
+  "de": "Nur sichere auswählen",
+  "fr": "Sélectionner seulement les éléments sûrs",
+  "es": "Seleccionar solo lo seguro",
+  "pt": "Selecionar só o seguro",
+  "ru": "Выбрать только безопасное"
+ },
+ "可以在 Spacious 的「清理记录」里撤销": {
+  "en": "You can undo it under History in Spacious",
+  "zh-Hant": "可以在 Spacious 的「清理記錄」裡復原",
+  "ja": "Spacious の「履歴」から取り消せます",
+  "ko": "Spacious의 기록에서 실행 취소할 수 있습니다",
+  "de": "Rückgängig unter „Verlauf“ in Spacious",
+  "fr": "Annulable depuis l'historique de Spacious",
+  "es": "Puedes deshacerlo en el historial de Spacious",
+  "pt": "Pode desfazer no histórico do Spacious",
+  "ru": "Можно отменить в истории Spacious"
+ },
+ "可以擦屏幕和键盘了。按住 Esc 1.5 秒退出，2 分钟后自动退出": {
+  "en": "Wipe away. Hold Esc for 1.5 seconds to exit; it exits by itself after 2 minutes",
+  "zh-Hant": "可以擦螢幕和鍵盤了。按住 Esc 1.5 秒退出，2 分鐘後自動退出",
+  "ja": "画面とキーボードを拭けます。Esc を 1.5 秒長押しで終了、2 分後に自動で終了します",
+  "ko": "화면과 키보드를 닦으세요. Esc를 1.5초 누르면 종료되며, 2분 뒤 자동 종료됩니다",
+  "de": "Jetzt wischen. Esc 1,5 Sekunden halten zum Beenden; endet nach 2 Minuten von selbst",
+  "fr": "Vous pouvez nettoyer. Maintenez Échap 1,5 s pour quitter ; fin automatique après 2 minutes",
+  "es": "Ya puedes limpiar. Mantén Esc 1,5 s para salir; se cierra solo a los 2 minutos",
+  "pt": "Pode limpar. Segure Esc por 1,5 s para sair; fecha sozinho após 2 minutos",
+  "ru": "Можно протирать. Удерживайте Esc 1,5 с для выхода; через 2 минуты выход автоматически"
+ },
+ "可以放心删": {
+  "en": "Safe to remove",
+  "zh-Hant": "可以放心刪",
+  "ja": "安心して削除できます",
+  "ko": "안심하고 삭제 가능",
+  "de": "Sicher zu löschen",
+  "fr": "Suppression sans risque",
+  "es": "Seguro de eliminar",
+  "pt": "Seguro remover",
+  "ru": "Можно удалить"
+ },
+ "可以腾出": {
+  "en": "You can free up",
+  "zh-Hant": "可以騰出",
+  "ja": "空けられる容量",
+  "ko": "확보 가능",
+  "de": "Freigebbar",
+  "fr": "Récupérable",
+  "es": "Puedes liberar",
+  "pt": "Dá para liberar",
+  "ru": "Можно освободить"
  },
  "可清理": {
   "en": "Can be cleaned",
@@ -1285,6 +2385,28 @@
   "es": "Disponible: %@",
   "pt": "Disponível: %@",
   "ru": "Доступно: %@"
+ },
+ "可用 · 共 %@": {
+  "en": "free of %@",
+  "zh-Hant": "可用 · 共 %@",
+  "ja": "空き · 全 %@",
+  "ko": "사용 가능 · 전체 %@",
+  "de": "frei von %@",
+  "fr": "libres sur %@",
+  "es": "libres de %@",
+  "pt": "livres de %@",
+  "ru": "свободно из %@"
+ },
+ "可能有你的数据": {
+  "en": "May hold your data",
+  "zh-Hant": "可能有你的資料",
+  "ja": "データが入っている可能性",
+  "ko": "데이터가 있을 수 있음",
+  "de": "Kann deine Daten enthalten",
+  "fr": "Peut contenir vos données",
+  "es": "Puede tener tus datos",
+  "pt": "Pode ter seus dados",
+  "ru": "Могут быть ваши данные"
  },
  "可腾出": {
   "en": "Can free up",
@@ -1319,6 +2441,50 @@
   "pt": "Item de inicialização %@",
   "ru": "Автозапуск %@"
  },
+ "命令": {
+  "en": "Command",
+  "zh-Hant": "指令",
+  "ja": "コマンド",
+  "ko": "명령",
+  "de": "Befehl",
+  "fr": "Commande",
+  "es": "Comando",
+  "pt": "Comando",
+  "ru": "Команда"
+ },
+ "命令没有成功（代码 %@）": {
+  "en": "The command failed (code %@)",
+  "zh-Hant": "指令沒有成功（代碼 %@）",
+  "ja": "コマンドが失敗しました（コード %@）",
+  "ko": "명령 실패(코드 %@)",
+  "de": "Befehl fehlgeschlagen (Code %@)",
+  "fr": "La commande a échoué (code %@)",
+  "es": "El comando falló (código %@)",
+  "pt": "O comando falhou (código %@)",
+  "ru": "Команда не выполнена (код %@)"
+ },
+ "和上周比多占了 %@。": {
+  "en": "%@ more than last week. ",
+  "zh-Hant": "和上週比多佔了 %@。",
+  "ja": "先週より %@ 増えました。",
+  "ko": "지난주보다 %@ 늘었습니다. ",
+  "de": "%@ mehr als letzte Woche. ",
+  "fr": "%@ de plus que la semaine dernière. ",
+  "es": "%@ más que la semana pasada. ",
+  "pt": "%@ a mais que na semana passada. ",
+  "ru": "На %@ больше, чем неделю назад. "
+ },
+ "和上次扫描相比": {
+  "en": "Compared with the last scan",
+  "zh-Hant": "和上次掃描相比",
+  "ja": "前回のスキャンとの比較",
+  "ko": "지난 스캔과 비교",
+  "de": "Im Vergleich zum letzten Scan",
+  "fr": "Par rapport à la dernière analyse",
+  "es": "Comparado con el último análisis",
+  "pt": "Comparado com a última análise",
+  "ru": "По сравнению с прошлым сканированием"
+ },
  "回收站": {
   "en": "Recycle Bin",
   "zh-Hant": "資源回收筒",
@@ -1341,6 +2507,17 @@
   "pt": "%@ itens na Lixeira",
   "ru": "Объектов в корзине: %@"
  },
+ "在任务栏通知区域显示图标": {
+  "en": "Show icon in the notification area",
+  "zh-Hant": "在工作列通知區域顯示圖示",
+  "ja": "通知領域にアイコンを表示",
+  "ko": "알림 영역에 아이콘 표시",
+  "de": "Symbol im Infobereich anzeigen",
+  "fr": "Afficher l'icône dans la zone de notification",
+  "es": "Mostrar icono en el área de notificación",
+  "pt": "Mostrar ícone na área de notificação",
+  "ru": "Значок в области уведомлений"
+ },
  "在开发项目里": {
   "en": "In a dev project",
   "zh-Hant": "在開發專案裡",
@@ -1362,6 +2539,50 @@
   "es": "Mostrar en el Explorador de archivos",
   "pt": "Mostrar no Explorador de Arquivos",
   "ru": "Показать в Проводнике"
+ },
+ "处理器全速": {
+  "en": "CPU at full speed",
+  "zh-Hant": "處理器全速",
+  "ja": "CPU はフルスピード",
+  "ko": "CPU 최고 속도",
+  "de": "CPU mit voller Leistung",
+  "fr": "CPU à pleine vitesse",
+  "es": "CPU a toda velocidad",
+  "pt": "CPU em velocidade máxima",
+  "ru": "ЦП на полной скорости"
+ },
+ "处理器状态": {
+  "en": "CPU status",
+  "zh-Hant": "處理器狀態",
+  "ja": "CPU の状態",
+  "ko": "CPU 상태",
+  "de": "CPU-Status",
+  "fr": "État du CPU",
+  "es": "Estado de la CPU",
+  "pt": "Estado da CPU",
+  "ru": "Состояние ЦП"
+ },
+ "处理器速度": {
+  "en": "CPU speed",
+  "zh-Hant": "處理器速度",
+  "ja": "CPU 速度",
+  "ko": "CPU 속도",
+  "de": "CPU-Takt",
+  "fr": "Vitesse du CPU",
+  "es": "Velocidad de CPU",
+  "pt": "Velocidade da CPU",
+  "ru": "Частота ЦП"
+ },
+ "处理器降速了": {
+  "en": "CPU is throttled",
+  "zh-Hant": "處理器降速了",
+  "ja": "CPU が減速しています",
+  "ko": "CPU 속도 제한됨",
+  "de": "CPU gedrosselt",
+  "fr": "CPU bridé",
+  "es": "CPU limitada",
+  "pt": "CPU limitada",
+  "ru": "ЦП замедлен"
  },
  "外观": {
   "en": "Appearance",
@@ -1451,6 +2672,50 @@
   "pt": "Segurança",
   "ru": "Безопасность"
  },
+ "安卓 SDK 缓存": {
+  "en": "Android SDK cache",
+  "zh-Hant": "Android SDK 快取",
+  "ja": "Android SDK キャッシュ",
+  "ko": "Android SDK 캐시",
+  "de": "Android-SDK-Cache",
+  "fr": "Cache du SDK Android",
+  "es": "Caché del SDK de Android",
+  "pt": "Cache do SDK Android",
+  "ru": "Кэш Android SDK"
+ },
+ "安卓模拟器 · %@": {
+  "en": "Android emulator · %@",
+  "zh-Hant": "Android 模擬器 · %@",
+  "ja": "Android エミュレータ · %@",
+  "ko": "Android 에뮬레이터 · %@",
+  "de": "Android-Emulator · %@",
+  "fr": "Émulateur Android · %@",
+  "es": "Emulador de Android · %@",
+  "pt": "Emulador Android · %@",
+  "ru": "Эмулятор Android · %@"
+ },
+ "安卓模拟器和里面的数据": {
+  "en": "An Android emulator and its data",
+  "zh-Hant": "Android 模擬器和裡面的資料",
+  "ja": "Android エミュレータとそのデータ",
+  "ko": "Android 에뮬레이터와 그 데이터",
+  "de": "Ein Android-Emulator und seine Daten",
+  "fr": "Un émulateur Android et ses données",
+  "es": "Un emulador de Android y sus datos",
+  "pt": "Um emulador Android e os dados dele",
+  "ru": "Эмулятор Android и его данные"
+ },
+ "安卓系统镜像 · %@": {
+  "en": "Android system image · %@",
+  "zh-Hant": "Android 系統映像 · %@",
+  "ja": "Android システムイメージ · %@",
+  "ko": "Android 시스템 이미지 · %@",
+  "de": "Android-Systemabbild · %@",
+  "fr": "Image système Android · %@",
+  "es": "Imagen de sistema de Android · %@",
+  "pt": "Imagem de sistema Android · %@",
+  "ru": "Образ системы Android · %@"
+ },
  "安装于 %@": {
   "en": "Installed on %@",
   "zh-Hant": "安裝於 %@",
@@ -1461,6 +2726,17 @@
   "es": "Instalado el %@",
   "pt": "Instalado em %@",
   "ru": "Установлено: %@"
+ },
+ "安装包": {
+  "en": "Installers",
+  "zh-Hant": "安裝包",
+  "ja": "インストーラ",
+  "ko": "설치 파일",
+  "de": "Installationsdateien",
+  "fr": "Installeurs",
+  "es": "Instaladores",
+  "pt": "Instaladores",
+  "ru": "Установщики"
  },
  "安装文件夹": {
   "en": "Install folder",
@@ -1473,6 +2749,28 @@
   "pt": "Pasta de instalação",
   "ru": "Папка установки"
  },
+ "屏幕": {
+  "en": "Screen",
+  "zh-Hant": "螢幕",
+  "ja": "画面",
+  "ko": "화면",
+  "de": "Bildschirm",
+  "fr": "Écran",
+  "es": "Pantalla",
+  "pt": "Tela",
+  "ru": "Экран"
+ },
+ "屏幕全黑，键盘和鼠标暂时不起作用，方便擦屏幕和键盘。按住 Esc 1.5 秒退出": {
+  "en": "The screen goes black and the keyboard and mouse are ignored, so you can wipe them. Hold Esc for 1.5 seconds to exit",
+  "zh-Hant": "螢幕全黑，鍵盤和滑鼠暫時不起作用，方便擦螢幕和鍵盤。按住 Esc 1.5 秒退出",
+  "ja": "画面が黒くなり、キーボードとマウスが一時的に無効になるので拭けます。Esc を 1.5 秒長押しで終了",
+  "ko": "화면이 검게 되고 키보드와 마우스가 잠시 무시되어 닦을 수 있습니다. Esc를 1.5초 누르면 종료",
+  "de": "Der Bildschirm wird schwarz, Tastatur und Maus werden ignoriert – zum Abwischen. Esc 1,5 Sekunden halten zum Beenden",
+  "fr": "L'écran devient noir et le clavier et la souris sont ignorés pour les nettoyer. Maintenez Échap 1,5 s pour quitter",
+  "es": "La pantalla se pone negra y se ignoran el teclado y el ratón para poder limpiarlos. Mantén Esc 1,5 s para salir",
+  "pt": "A tela fica preta e o teclado e o mouse são ignorados para você limpar. Segure Esc por 1,5 s para sair",
+  "ru": "Экран чернеет, клавиатура и мышь временно не работают — можно протереть. Удерживайте Esc 1,5 с для выхода"
+ },
  "崩溃转储": {
   "en": "Crash Dumps",
   "zh-Hant": "當機傾印",
@@ -1483,6 +2781,17 @@
   "es": "Volcados de memoria",
   "pt": "Despejos de memória",
   "ru": "Аварийные дампы"
+ },
+ "工具": {
+  "en": "Tools",
+  "zh-Hant": "工具",
+  "ja": "ツール",
+  "ko": "도구",
+  "de": "Werkzeuge",
+  "fr": "Outils",
+  "es": "Herramientas",
+  "pt": "Ferramentas",
+  "ru": "Инструменты"
  },
  "已关掉「%@」，下次登录不会再自动运行": {
   "en": "Turned off “%@”. It won’t run automatically next time you log in",
@@ -1517,6 +2826,17 @@
   "pt": "%@ itens selecionados, %@ no total",
   "ru": "Выбрано объектов: %@, всего %@"
  },
+ "已勾选 %@，够腾出 %@。看一眼再点「清理所选」": {
+  "en": "Selected %@, enough to free %@. Take a look, then click Clean Selected",
+  "zh-Hant": "已勾選 %@，夠騰出 %@。看一眼再點「清理所選」",
+  "ja": "%@ を選択しました（%@ に十分）。確認してから「選択項目を削除」を押してください",
+  "ko": "%@ 선택됨, %@ 확보에 충분합니다. 확인한 뒤 ‘선택 항목 정리’를 누르세요",
+  "de": "%@ ausgewählt, genug für %@. Kurz prüfen, dann „Auswahl bereinigen“",
+  "fr": "%@ sélectionnés, assez pour libérer %@. Vérifiez puis cliquez sur « Nettoyer la sélection »",
+  "es": "Seleccionados %@, suficiente para liberar %@. Revisa y pulsa «Limpiar selección»",
+  "pt": "Selecionados %@, o bastante para liberar %@. Confira e clique em “Limpar seleção”",
+  "ru": "Выбрано %@ — хватит, чтобы освободить %@. Проверьте и нажмите «Очистить выбранное»"
+ },
  "已卸载「%@」": {
   "en": "Uninstalled “%@”",
   "zh-Hant": "已解除安裝「%@」",
@@ -1528,6 +2848,17 @@
   "pt": "“%@” desinstalado",
   "ru": "Программа «%@» удалена"
  },
+ "已卸载程序的残留": {
+  "en": "Leftovers from removed apps",
+  "zh-Hant": "已解除安裝程式的殘留",
+  "ja": "削除済みアプリの残りファイル",
+  "ko": "제거된 앱의 남은 파일",
+  "de": "Reste deinstallierter Apps",
+  "fr": "Restes d'apps désinstallées",
+  "es": "Restos de apps desinstaladas",
+  "pt": "Sobras de apps desinstalados",
+  "ru": "Остатки удалённых приложений"
+ },
  "已取消": {
   "en": "Canceled",
   "zh-Hant": "已取消",
@@ -1538,6 +2869,28 @@
   "es": "Cancelado",
   "pt": "Cancelado",
   "ru": "Отменено"
+ },
+ "已安装": {
+  "en": "Installed",
+  "zh-Hant": "已安裝",
+  "ja": "インストール済み",
+  "ko": "설치됨",
+  "de": "Installiert",
+  "fr": "Installées",
+  "es": "Instaladas",
+  "pt": "Instalados",
+  "ru": "Установлено"
+ },
+ "已完成「%@」": {
+  "en": "Completed \"%@\"",
+  "zh-Hant": "已完成「%@」",
+  "ja": "「%@」を完了しました",
+  "ko": "‘%@’ 완료됨",
+  "de": "„%@“ abgeschlossen",
+  "fr": "« %@ » terminé",
+  "es": "«%@» completado",
+  "pt": "\"%@\" concluído",
+  "ru": "Выполнено: «%@»"
  },
  "已打开「%@」": {
   "en": "Turned on “%@”",
@@ -1560,6 +2913,17 @@
   "es": "Se movieron %@ archivos duplicados a la Papelera de reciclaje, %@",
   "pt": "%@ arquivos duplicados movidos para a Lixeira, %@",
   "ru": "Дубликатов перемещено в корзину: %@, %@"
+ },
+ "已把 %@ 项残留移到回收站": {
+  "en": "Moved %@ leftovers to the Recycle Bin",
+  "zh-Hant": "已把 %@ 項殘留移到資源回收筒",
+  "ja": "%@ 個の残りファイルをごみ箱へ移動しました",
+  "ko": "남은 항목 %@개를 휴지통으로 이동했습니다",
+  "de": "%@ Reste in den Papierkorb verschoben",
+  "fr": "%@ restes mis à la Corbeille",
+  "es": "%@ restos enviados a la Papelera",
+  "pt": "%@ sobras enviadas à Lixeira",
+  "ru": "Остатки (%@) перемещены в корзину"
  },
  "已把「%@」移到回收站，%@": {
   "en": "Moved “%@” to the Recycle Bin, %@",
@@ -1649,6 +3013,28 @@
   "pt": "Não está mais na Lixeira",
   "ru": "Уже нет в корзине"
  },
+ "已经停止的容器和它们里面改过的文件": {
+  "en": "Stopped containers and the files changed inside them",
+  "zh-Hant": "已經停止的容器和它們裡面改過的檔案",
+  "ja": "停止したコンテナと、その中で変更されたファイル",
+  "ko": "중지된 컨테이너와 그 안에서 바뀐 파일",
+  "de": "Gestoppte Container und darin geänderte Dateien",
+  "fr": "Conteneurs arrêtés et fichiers modifiés à l’intérieur",
+  "es": "Contenedores detenidos y los archivos cambiados dentro",
+  "pt": "Contêineres parados e os arquivos alterados dentro deles",
+  "ru": "Остановленные контейнеры и изменённые в них файлы"
+ },
+ "已经压缩过了，或者里面的文件压缩不了": {
+  "en": "Already compressed, or its files don’t compress",
+  "zh-Hant": "已經壓縮過了，或者裡面的檔案壓縮不了",
+  "ja": "すでに圧縮済みか、圧縮できないファイルです",
+  "ko": "이미 압축되었거나 압축할 수 없는 파일입니다",
+  "de": "Schon komprimiert oder nicht komprimierbar",
+  "fr": "Déjà compressé ou non compressible",
+  "es": "Ya está comprimido o no se puede comprimir",
+  "pt": "Já comprimido ou não comprimível",
+  "ru": "Уже сжато или не сжимается"
+ },
  "已结束「%@」": {
   "en": "Ended “%@”",
   "zh-Hant": "已結束「%@」",
@@ -1704,6 +3090,17 @@
   "pt": "%@ selecionados · %@",
   "ru": "Выбрано: %@ · %@"
  },
+ "带「命令」标记的项会运行它自己的清理命令，不能撤销": {
+  "en": "Items marked “Command” run their own cleanup command and can't be undone",
+  "zh-Hant": "帶「指令」標記的項目會執行它自己的清理指令，無法復原",
+  "ja": "「コマンド」の項目は専用の削除コマンドを実行し、取り消せません",
+  "ko": "“명령” 표시 항목은 자체 정리 명령을 실행하며 되돌릴 수 없습니다",
+  "de": "Elemente mit „Befehl“ nutzen ihren eigenen Aufräumbefehl und sind nicht umkehrbar",
+  "fr": "Les éléments « Commande » lancent leur propre commande de nettoyage, sans annulation possible",
+  "es": "Los elementos «Comando» ejecutan su propio comando de limpieza y no se pueden deshacer",
+  "pt": "Itens “Comando” executam o próprio comando de limpeza e não podem ser desfeitos",
+  "ru": "Элементы с меткой «Команда» очищаются своей командой, отменить нельзя"
+ },
  "应用为加速保存的临时文件，删了会自动重新生成": {
   "en": "Temporary files apps keep to speed things up; they’re recreated automatically",
   "zh-Hant": "App 為了加速而儲存的暫存檔，刪除後會自動重新產生",
@@ -1748,6 +3145,39 @@
   "pt": "Caches",
   "ru": "Кэш"
  },
+ "建议留下": {
+  "en": "Keep",
+  "zh-Hant": "建議留下",
+  "ja": "残すのがおすすめ",
+  "ko": "유지 권장",
+  "de": "Behalten",
+  "fr": "À garder",
+  "es": "Conservar",
+  "pt": "Manter",
+  "ru": "Оставить"
+ },
+ "开发工具": {
+  "en": "Developer Tools",
+  "zh-Hant": "開發工具",
+  "ja": "開発ツール",
+  "ko": "개발 도구",
+  "de": "Entwicklerwerkzeuge",
+  "fr": "Outils de développement",
+  "es": "Herramientas de desarrollo",
+  "pt": "Ferramentas de desenvolvimento",
+  "ru": "Инструменты разработки"
+ },
+ "开发者": {
+  "en": "Developer",
+  "zh-Hant": "開發者",
+  "ja": "開発者",
+  "ko": "개발자",
+  "de": "Entwickler",
+  "fr": "Développeur",
+  "es": "Desarrollo",
+  "pt": "Programação",
+  "ru": "Разработка"
+ },
  "开发者垃圾": {
   "en": "Developer Junk",
   "zh-Hant": "開發者垃圾檔案",
@@ -1769,6 +3199,50 @@
   "es": "Basura de proyectos de desarrollo",
   "pt": "Arquivos descartáveis de projetos",
   "ru": "Мусор в проектах разработки"
+ },
+ "开启：不会休眠和关屏，直到你关掉": {
+  "en": "On: no sleep or screen off until you turn it off",
+  "zh-Hant": "開啟：不會睡眠和關閉螢幕，直到你關掉",
+  "ja": "オン：オフにするまでスリープ・画面オフしません",
+  "ko": "켬: 끌 때까지 절전 및 화면 꺼짐 없음",
+  "de": "An: kein Ruhezustand, bis du es ausschaltest",
+  "fr": "Activé : pas de veille jusqu'à désactivation",
+  "es": "Activado: sin suspensión hasta que lo desactives",
+  "pt": "Ativado: sem suspensão até você desativar",
+  "ru": "Вкл.: без сна, пока не выключите"
+ },
+ "开启：到 %@ 前不会休眠和关屏": {
+  "en": "On: no sleep or screen off until %@",
+  "zh-Hant": "開啟：到 %@ 前不會睡眠和關閉螢幕",
+  "ja": "オン：%@ までスリープ・画面オフしません",
+  "ko": "켬: %@까지 절전 및 화면 꺼짐 없음",
+  "de": "An: kein Ruhezustand bis %@",
+  "fr": "Activé : pas de veille avant %@",
+  "es": "Activado: sin suspensión hasta las %@",
+  "pt": "Ativado: sem suspensão até %@",
+  "ru": "Вкл.: без сна и отключения экрана до %@"
+ },
+ "开启：桌面图标已隐藏，电脑不会休眠": {
+  "en": "On: desktop icons hidden, the PC won't sleep",
+  "zh-Hant": "開啟：桌面圖示已隱藏，電腦不會睡眠",
+  "ja": "オン：デスクトップアイコンを非表示、スリープしません",
+  "ko": "켬: 바탕 화면 아이콘 숨김, 절전 안 함",
+  "de": "An: Desktopsymbole ausgeblendet, kein Ruhezustand",
+  "fr": "Activé : icônes du bureau masquées, pas de veille",
+  "es": "Activado: iconos del escritorio ocultos, sin suspensión",
+  "pt": "Ativado: ícones da área de trabalho ocultos, sem suspensão",
+  "ru": "Вкл.: значки рабочего стола скрыты, ПК не уснёт"
+ },
+ "开始": {
+  "en": "Start",
+  "zh-Hant": "開始",
+  "ja": "開始",
+  "ko": "시작",
+  "de": "Starten",
+  "fr": "Démarrer",
+  "es": "Iniciar",
+  "pt": "Iniciar",
+  "ru": "Начать"
  },
  "开始查找": {
   "en": "Start Search",
@@ -1836,6 +3310,17 @@
   "pt": "Tudo limpo",
   "ru": "Всё чисто"
  },
+ "息屏": {
+  "en": "Screen off",
+  "zh-Hant": "關閉螢幕",
+  "ja": "画面オフ",
+  "ko": "화면 끄기",
+  "de": "Bildschirm aus",
+  "fr": "Écran éteint",
+  "es": "Apagar pantalla",
+  "pt": "Desligar tela",
+  "ru": "Выключить экран"
+ },
  "所有用户登录时都会启动。要管理员权限才能更改，可以在任务管理器的「启动应用」里关掉。": {
   "en": "Starts when any user signs in. Changing it requires administrator rights; you can turn it off under Startup apps in Task Manager.",
   "zh-Hant": "所有使用者登入時都會啟動。需要系統管理員權限才能變更，可以在工作管理員的「啟動應用程式」中關閉。",
@@ -1880,16 +3365,16 @@
   "pt": "Abrir",
   "ru": "Открыть"
  },
- "打开 Toolula Trim": {
-  "en": "Open Toolula Trim",
-  "zh-Hant": "打開 Toolula Trim",
-  "ja": "Toolula Trim を開く",
-  "ko": "Toolula Trim 열기",
-  "de": "Toolula Trim öffnen",
-  "fr": "Ouvrir Toolula Trim",
-  "es": "Abrir Toolula Trim",
-  "pt": "Abrir o Toolula Trim",
-  "ru": "Открыть Toolula Trim"
+ "打开 Spacious": {
+  "en": "Open Spacious",
+  "zh-Hant": "打開 Spacious",
+  "ja": "Spacious を開く",
+  "ko": "Spacious 열기",
+  "de": "Spacious öffnen",
+  "fr": "Ouvrir Spacious",
+  "es": "Abrir Spacious",
+  "pt": "Abrir o Spacious",
+  "ru": "Открыть Spacious"
  },
  "打开 Windows 的「应用」设置…": {
   "en": "Open Apps in Windows Settings…",
@@ -1913,6 +3398,17 @@
   "pt": "Abrir o Gerenciador de Tarefas…",
   "ru": "Открыть Диспетчер задач…"
  },
+ "扫描": {
+  "en": "Scan",
+  "zh-Hant": "掃描",
+  "ja": "スキャン",
+  "ko": "스캔",
+  "de": "Scannen",
+  "fr": "Analyser",
+  "es": "Analizar",
+  "pt": "Analisar",
+  "ru": "Сканировать"
+ },
  "扫描中": {
   "en": "Scanning…",
   "zh-Hant": "掃描中",
@@ -1935,6 +3431,28 @@
   "pt": "Analisando…",
   "ru": "Проверка…"
  },
+ "扫描其他磁盘上的项目": {
+  "en": "Scan projects on other drives",
+  "zh-Hant": "掃描其他磁碟上的專案",
+  "ja": "他のドライブのプロジェクトもスキャン",
+  "ko": "다른 드라이브의 프로젝트도 스캔",
+  "de": "Projekte auf anderen Laufwerken scannen",
+  "fr": "Analyser les projets sur d'autres disques",
+  "es": "Analizar proyectos en otras unidades",
+  "pt": "Analisar projetos em outras unidades",
+  "ru": "Сканировать проекты на других дисках"
+ },
+ "扫描可以清理的东西（不删除）": {
+  "en": "Scan for things to clean (deletes nothing)",
+  "zh-Hant": "掃描可以清理的東西（不刪除）",
+  "ja": "削除できるものをスキャン（削除しない）",
+  "ko": "정리할 항목 스캔(삭제 안 함)",
+  "de": "Nach Aufräumbarem suchen (löscht nichts)",
+  "fr": "Rechercher ce qui peut être nettoyé (ne supprime rien)",
+  "es": "Buscar lo que se puede limpiar (no borra nada)",
+  "pt": "Procurar o que pode ser limpo (não apaga nada)",
+  "ru": "Найти, что можно очистить (ничего не удаляет)"
+ },
  "找出个人文件夹和其他硬盘上占地方的大文件": {
   "en": "Find big files taking up space in your user folder and on other drives",
   "zh-Hant": "找出個人資料夾和其他硬碟上佔空間的大檔案",
@@ -1945,6 +3463,17 @@
   "es": "Encuentra archivos grandes que ocupan espacio en tu carpeta de usuario y en otros discos",
   "pt": "Encontre arquivos grandes que ocupam espaço na pasta do usuário e em outros discos",
   "ru": "Найти большие файлы в папке пользователя и на других дисках"
+ },
+ "找到 %@ 项（%@）。文件夹默认不勾选，请确认不再需要": {
+  "en": "Found %@ items (%@). Folders are unchecked by default; make sure you no longer need them",
+  "zh-Hant": "找到 %@ 項（%@）。資料夾預設不勾選，請確認不再需要",
+  "ja": "%@ 項目（%@）が見つかりました。フォルダは既定で未選択です。不要か確認してください",
+  "ko": "%@개 항목(%@)을 찾았습니다. 폴더는 기본으로 선택되지 않으니 필요 없는지 확인하세요",
+  "de": "%@ Elemente gefunden (%@). Ordner sind nicht ausgewählt; prüfe, ob du sie noch brauchst",
+  "fr": "%@ éléments trouvés (%@). Les dossiers ne sont pas cochés ; vérifiez que vous n'en avez plus besoin",
+  "es": "Se encontraron %@ elementos (%@). Las carpetas no se marcan; confirma que ya no las necesitas",
+  "pt": "Encontrados %@ itens (%@). Pastas não vêm marcadas; confirme que não precisa mais delas",
+  "ru": "Найдено %@ элем. (%@). Папки не выбраны; убедитесь, что они не нужны"
  },
  "找到 %@ 项（%@），卸载后一起移到回收站": {
   "en": "Found %@ items (%@); they’ll be moved to the Recycle Bin after uninstalling",
@@ -1979,6 +3508,17 @@
   "pt": "Mover os arquivos duplicados para a Lixeira?",
   "ru": "Переместить дубликаты в корзину?"
  },
+ "指向的程序已经不在了": {
+  "en": "Its program is gone",
+  "zh-Hant": "指向的程式已經不在了",
+  "ja": "参照先のプログラムがありません",
+  "ko": "대상 프로그램이 없음",
+  "de": "Programm fehlt",
+  "fr": "Programme introuvable",
+  "es": "El programa ya no existe",
+  "pt": "O programa não existe mais",
+  "ru": "Программа удалена"
+ },
  "按名称": {
   "en": "By name",
   "zh-Hant": "依名稱",
@@ -2012,6 +3552,17 @@
   "pt": "Por data de instalação",
   "ru": "По дате установки"
  },
+ "授权并运行": {
+  "en": "Authorize & Run",
+  "zh-Hant": "授權並執行",
+  "ja": "認証して実行",
+  "ko": "인증 및 실행",
+  "de": "Autorisieren & Ausführen",
+  "fr": "Autoriser et exécuter",
+  "es": "Autorizar y ejecutar",
+  "pt": "Autorizar e executar",
+  "ru": "Авторизовать и запустить"
+ },
  "排序": {
   "en": "Sort",
   "zh-Hant": "排序",
@@ -2022,6 +3573,17 @@
   "es": "Ordenar",
   "pt": "Ordenar",
   "ru": "Сортировка"
+ },
+ "摄像头正在使用": {
+  "en": "Camera is in use",
+  "zh-Hant": "相機正在使用",
+  "ja": "カメラが使用中です",
+  "ko": "카메라가 사용 중입니다",
+  "de": "Kamera ist aktiv",
+  "fr": "La caméra est utilisée",
+  "es": "La cámara está en uso",
+  "pt": "A câmera está em uso",
+  "ru": "Камера используется"
  },
  "撤销": {
   "en": "Undo",
@@ -2045,6 +3607,72 @@
   "pt": "A operação foi cancelada",
   "ru": "Операция отменена"
  },
+ "擦屏": {
+  "en": "Clean Screen",
+  "zh-Hant": "擦螢幕",
+  "ja": "画面クリーニング",
+  "ko": "화면 청소",
+  "de": "Bildschirm reinigen",
+  "fr": "Nettoyer l'écran",
+  "es": "Limpiar pantalla",
+  "pt": "Limpar tela",
+  "ru": "Протереть экран"
+ },
+ "放心删": {
+  "en": "Safe to remove",
+  "zh-Hant": "放心刪",
+  "ja": "安全に削除",
+  "ko": "안심하고 삭제",
+  "de": "Sicher zu löschen",
+  "fr": "Sans risque",
+  "es": "Seguro de eliminar",
+  "pt": "Seguro remover",
+  "ru": "Безопасно"
+ },
+ "放心删的共 %@。运行 Spacious.exe clean --yes 把它们移到回收站": {
+  "en": "%@ is safe to delete. Run Spacious.exe clean --yes to move it to the Recycle Bin",
+  "zh-Hant": "放心刪的共 %@。執行 Spacious.exe clean --yes 把它們移到資源回收筒",
+  "ja": "安全に削除できるのは %@。Spacious.exe clean --yes でごみ箱へ移動します",
+  "ko": "안전하게 삭제할 수 있는 항목 %@. Spacious.exe clean --yes로 휴지통에 이동하세요",
+  "de": "%@ sicher löschbar. Spacious.exe clean --yes verschiebt es in den Papierkorb",
+  "fr": "%@ peut être supprimé sans risque. Lancez Spacious.exe clean --yes pour le mettre à la Corbeille",
+  "es": "%@ se puede borrar sin riesgo. Ejecuta Spacious.exe clean --yes para enviarlo a la Papelera",
+  "pt": "%@ pode ser apagado com segurança. Execute Spacious.exe clean --yes para enviar à Lixeira",
+  "ru": "Безопасно удалить: %@. Выполните Spacious.exe clean --yes, чтобы переместить в корзину"
+ },
+ "散热充裕，性能不受影响": {
+  "en": "Plenty of thermal headroom, full performance",
+  "zh-Hant": "散熱充裕，效能不受影響",
+  "ja": "冷却に余裕があり、性能に影響はありません",
+  "ko": "냉각 여유가 충분해 성능에 영향이 없습니다",
+  "de": "Genug Kühlreserve, volle Leistung",
+  "fr": "Refroidissement suffisant, performances intactes",
+  "es": "Refrigeración holgada, rendimiento completo",
+  "pt": "Refrigeração folgada, desempenho total",
+  "ru": "Охлаждения хватает, производительность не снижена"
+ },
+ "数据库之类的数据常放在这里，删了就没了": {
+  "en": "Databases often keep their data here; removing it loses that data",
+  "zh-Hant": "資料庫之類的資料常放在這裡，刪了就沒了",
+  "ja": "データベースなどのデータがよくここにあります。削除すると失われます",
+  "ko": "데이터베이스 같은 데이터가 자주 여기 있습니다. 지우면 사라집니다",
+  "de": "Datenbanken speichern hier oft ihre Daten; Löschen heißt Datenverlust",
+  "fr": "Les bases de données y gardent souvent leurs données ; les supprimer les fait disparaître",
+  "es": "Las bases de datos suelen guardar aquí sus datos; al eliminarlos se pierden",
+  "pt": "Bancos de dados costumam guardar dados aqui; ao remover, eles se perdem",
+  "ru": "Здесь часто хранятся данные баз данных; удалив, вы их потеряете"
+ },
+ "整台虚拟机和里面的所有文件": {
+  "en": "The whole virtual machine and every file in it",
+  "zh-Hant": "整台虛擬機和裡面的所有檔案",
+  "ja": "仮想マシン全体と中のすべてのファイル",
+  "ko": "가상 머신 전체와 그 안의 모든 파일",
+  "de": "Die ganze virtuelle Maschine mit allen Dateien darin",
+  "fr": "La machine virtuelle entière et tous ses fichiers",
+  "es": "Toda la máquina virtual y todos sus archivos",
+  "pt": "A máquina virtual inteira e todos os arquivos dela",
+  "ru": "Вся виртуальная машина и все файлы в ней"
+ },
  "整理内存": {
   "en": "Tidy Up Memory",
   "zh-Hant": "整理記憶體",
@@ -2067,6 +3695,17 @@
   "pt": "O arquivo não existe mais",
   "ru": "Файл больше не существует"
  },
+ "新出现的": {
+  "en": "New",
+  "zh-Hant": "新出現的",
+  "ja": "新規",
+  "ko": "새 항목",
+  "de": "Neu",
+  "fr": "Nouveau",
+  "es": "Nuevo",
+  "pt": "Novo",
+  "ru": "Новое"
+ },
  "方块越大，占的空间越多。点文件夹进去看，右键可以在资源管理器中显示。": {
   "en": "Bigger blocks take up more space. Click a folder to open it, or right-click to show it in File Explorer.",
   "zh-Hant": "方塊越大，佔用的空間越多。按一下資料夾即可進入查看，按右鍵可以在檔案總管中顯示。",
@@ -2077,6 +3716,17 @@
   "es": "Cuanto más grande es el bloque, más espacio ocupa. Haz clic en una carpeta para abrirla o haz clic con el botón derecho para mostrarla en el Explorador de archivos.",
   "pt": "Quanto maior o bloco, mais espaço ele ocupa. Clique em uma pasta para abri-la ou clique com o botão direito para mostrá-la no Explorador de Arquivos.",
   "ru": "Чем больше блок, тем больше места он занимает. Щелкните папку, чтобы открыть ее, или щелкните правой кнопкой мыши, чтобы показать ее в Проводнике."
+ },
+ "日志": {
+  "en": "Logs",
+  "zh-Hant": "記錄檔",
+  "ja": "ログ",
+  "ko": "로그",
+  "de": "Protokolle",
+  "fr": "Journaux",
+  "es": "Registros",
+  "pt": "Registros",
+  "ru": "Журналы"
  },
  "日志与崩溃报告": {
   "en": "Logs & Crash Reports",
@@ -2100,6 +3750,61 @@
   "pt": "Registros e relatórios de falhas servem só para diagnosticar problemas; pode limpar sem preocupação.",
   "ru": "Журналы и отчеты о сбоях нужны только для диагностики, их можно смело удалить."
  },
+ "显卡": {
+  "en": "GPU",
+  "zh-Hant": "顯示卡",
+  "ja": "GPU",
+  "ko": "GPU",
+  "de": "GPU",
+  "fr": "GPU",
+  "es": "GPU",
+  "pt": "GPU",
+  "ru": "ГП"
+ },
+ "显卡占用": {
+  "en": "GPU usage",
+  "zh-Hant": "顯示卡使用率",
+  "ja": "GPU 使用率",
+  "ko": "GPU 사용률",
+  "de": "GPU-Auslastung",
+  "fr": "Utilisation GPU",
+  "es": "Uso de GPU",
+  "pt": "Uso da GPU",
+  "ru": "Загрузка ГП"
+ },
+ "显存 %@": {
+  "en": "VRAM %@",
+  "zh-Hant": "顯示記憶體 %@",
+  "ja": "VRAM %@",
+  "ko": "VRAM %@",
+  "de": "VRAM %@",
+  "fr": "VRAM %@",
+  "es": "VRAM %@",
+  "pt": "VRAM %@",
+  "ru": "Видеопамять %@"
+ },
+ "显示 %@ 个隐藏的项目": {
+  "en": "Show %@ hidden items",
+  "zh-Hant": "顯示 %@ 個隱藏的項目",
+  "ja": "非表示の %@ 項目を表示",
+  "ko": "숨긴 항목 %@개 표시",
+  "de": "%@ ausgeblendete Elemente zeigen",
+  "fr": "Afficher %@ éléments masqués",
+  "es": "Mostrar %@ elementos ocultos",
+  "pt": "Mostrar %@ itens ocultos",
+  "ru": "Показать скрытые (%@)"
+ },
+ "显示 AI 编程助手用量": {
+  "en": "Show AI coding assistant usage",
+  "zh-Hant": "顯示 AI 程式設計助手用量",
+  "ja": "AI コーディングアシスタントの使用量を表示",
+  "ko": "AI 코딩 도우미 사용량 표시",
+  "de": "Nutzung von KI-Coding-Assistenten zeigen",
+  "fr": "Afficher l'usage des assistants de code IA",
+  "es": "Mostrar uso de asistentes de código IA",
+  "pt": "Mostrar uso de assistentes de código IA",
+  "ru": "Показывать использование ИИ-помощников"
+ },
  "显示悬浮窗": {
   "en": "Show Floating Widget",
   "zh-Hant": "顯示懸浮窗",
@@ -2110,6 +3815,17 @@
   "es": "Mostrar widget flotante",
   "pt": "Mostrar widget flutuante",
   "ru": "Показать плавающий виджет"
+ },
+ "暂时关闭资源管理器，删掉缩略图缓存再重新打开，修复图片和视频预览空白或错乱": {
+  "en": "Briefly closes Explorer, deletes the thumbnail cache and reopens it, fixing blank or wrong photo and video previews",
+  "zh-Hant": "暫時關閉檔案總管，刪掉縮圖快取再重新開啟，修復圖片和影片預覽空白或錯亂",
+  "ja": "エクスプローラーを一時終了してサムネイルキャッシュを削除し、再起動。写真や動画のプレビューの不具合を直します",
+  "ko": "탐색기를 잠시 닫고 미리보기 캐시를 지운 뒤 다시 열어 사진·동영상 미리보기 오류를 고칩니다",
+  "de": "Schließt kurz den Explorer, löscht den Miniaturcache und öffnet ihn wieder – gegen leere oder falsche Vorschauen",
+  "fr": "Ferme brièvement l'Explorateur, supprime le cache des miniatures puis le rouvre, pour corriger les aperçus vides ou erronés",
+  "es": "Cierra un momento el Explorador, borra la caché de miniaturas y lo vuelve a abrir; corrige vistas previas vacías o erróneas",
+  "pt": "Fecha o Explorador por um instante, apaga o cache de miniaturas e o reabre, corrigindo pré-visualizações vazias ou erradas",
+  "ru": "Ненадолго закрывает Проводник, удаляет кэш эскизов и открывает снова — исправляет пустые или неверные превью"
  },
  "最近 2 分钟": {
   "en": "Last 2 Minutes",
@@ -2133,6 +3849,17 @@
   "pt": "Em uso recente",
   "ru": "Недавно использовался"
  },
+ "有警告": {
+  "en": "Warning",
+  "zh-Hant": "有警告",
+  "ja": "警告あり",
+  "ko": "경고",
+  "de": "Warnung",
+  "fr": "Avertissement",
+  "es": "Advertencia",
+  "pt": "Aviso",
+  "ru": "Предупреждение"
+ },
  "未勾选": {
   "en": "None selected",
   "zh-Hant": "未勾選",
@@ -2154,6 +3881,17 @@
   "es": "Sin analizar",
   "pt": "Pendente",
   "ru": "Не проверено"
+ },
+ "未知": {
+  "en": "Unknown",
+  "zh-Hant": "未知",
+  "ja": "不明",
+  "ko": "알 수 없음",
+  "de": "Unbekannt",
+  "fr": "Inconnu",
+  "es": "Desconocido",
+  "pt": "Desconhecido",
+  "ru": "Неизвестно"
  },
  "本地数据": {
   "en": "Local data",
@@ -2177,28 +3915,6 @@
   "pt": "Buscar arquivos duplicados",
   "ru": "Поиск дубликатов"
  },
- "查看「%@」的空间地图": {
-  "en": "View the space map of “%@”",
-  "zh-Hant": "查看「%@」的空間地圖",
-  "ja": "「%@」のスペースマップを見る",
-  "ko": "‘%@’의 공간 지도 보기",
-  "de": "Speicherplatzkarte von „%@“ anzeigen",
-  "fr": "Voir la carte de l’espace de « %@ »",
-  "es": "Ver el mapa de espacio de «%@»",
-  "pt": "Ver o mapa de espaço de “%@”",
-  "ru": "Карта места на «%@»"
- },
- "查看内存 ›": {
-  "en": "View memory ›",
-  "zh-Hant": "查看記憶體 ›",
-  "ja": "メモリを表示 ›",
-  "ko": "메모리 보기 ›",
-  "de": "Speicher anzeigen ›",
-  "fr": "Voir la mémoire ›",
-  "es": "Ver memoria ›",
-  "pt": "Ver memória ›",
-  "ru": "Сведения о памяти ›"
- },
  "查看详情": {
   "en": "Details",
   "zh-Hant": "查看詳細資訊",
@@ -2221,6 +3937,39 @@
   "pt": "Atalhos da área de trabalho",
   "ru": "Ярлыки на рабочем столе"
  },
+ "概览": {
+  "en": "Overview",
+  "zh-Hant": "概覽",
+  "ja": "概要",
+  "ko": "개요",
+  "de": "Übersicht",
+  "fr": "Aperçu",
+  "es": "Resumen",
+  "pt": "Resumo",
+  "ru": "Обзор"
+ },
+ "模型、旧版本、项目依赖，删了要重新下载": {
+  "en": "Models, old versions, project dependencies; must be downloaded again",
+  "zh-Hant": "模型、舊版本、專案相依套件，刪了要重新下載",
+  "ja": "モデル、古いバージョン、依存関係。削除すると再ダウンロードが必要",
+  "ko": "모델, 이전 버전, 프로젝트 의존성. 삭제하면 다시 받아야 함",
+  "de": "Modelle, alte Versionen, Abhängigkeiten; müssen neu geladen werden",
+  "fr": "Modèles, anciennes versions, dépendances ; à retélécharger",
+  "es": "Modelos, versiones antiguas, dependencias; hay que volver a descargarlos",
+  "pt": "Modelos, versões antigas, dependências; precisam ser baixados de novo",
+  "ru": "Модели, старые версии, зависимости; придётся скачать заново"
+ },
+ "正在压缩「%@」…": {
+  "en": "Compressing “%@”…",
+  "zh-Hant": "正在壓縮「%@」…",
+  "ja": "「%@」を圧縮中…",
+  "ko": "‘%@’ 압축 중…",
+  "de": "„%@“ wird komprimiert …",
+  "fr": "Compression de « %@ »…",
+  "es": "Comprimiendo «%@»…",
+  "pt": "Comprimindo “%@”…",
+  "ru": "Сжатие «%@»…"
+ },
  "正在扫描 %@…": {
   "en": "Scanning %@…",
   "zh-Hant": "正在掃描%@…",
@@ -2242,6 +3991,17 @@
   "es": "Analizando…",
   "pt": "Analisando…",
   "ru": "Проверка…"
+ },
+ "正在查找残留…": {
+  "en": "Looking for leftovers…",
+  "zh-Hant": "正在尋找殘留…",
+  "ja": "残りファイルを検索中…",
+  "ko": "남은 파일 찾는 중…",
+  "de": "Suche nach Resten…",
+  "fr": "Recherche des restes…",
+  "es": "Buscando restos…",
+  "pt": "Procurando sobras…",
+  "ru": "Поиск остатков…"
  },
  "正在查找残留文件…": {
   "en": "Looking for leftover files…",
@@ -2276,6 +4036,17 @@
   "pt": "Comparando o conteúdo dos arquivos. Com muitos arquivos, isso pode levar um ou dois minutos…",
   "ru": "Сравнение содержимого файлов. Если файлов много, это займёт минуту-две…"
  },
+ "正在清理…": {
+  "en": "Cleaning…",
+  "zh-Hant": "正在清理…",
+  "ja": "クリーンアップ中…",
+  "ko": "정리 중…",
+  "de": "Bereinigen …",
+  "fr": "Nettoyage…",
+  "es": "Limpiando…",
+  "pt": "Limpando…",
+  "ru": "Очистка…"
+ },
  "正在被使用": {
   "en": "In use",
   "zh-Hant": "正在使用中",
@@ -2308,6 +4079,17 @@
   "es": "Abierta",
   "pt": "Em execução",
   "ru": "Открыто"
+ },
+ "正在运行…": {
+  "en": "Running…",
+  "zh-Hant": "正在執行…",
+  "ja": "実行中…",
+  "ko": "실행 중…",
+  "de": "Wird ausgeführt…",
+  "fr": "En cours…",
+  "es": "Ejecutando…",
+  "pt": "Executando…",
+  "ru": "Выполняется…"
  },
  "正在运行「%@」的卸载程序，请在它的窗口里完成卸载…": {
   "en": "Running the uninstaller for “%@”. Finish uninstalling in its window…",
@@ -2353,6 +4135,61 @@
   "pt": "Normal",
   "ru": "Нормальная"
  },
+ "残留": {
+  "en": "Leftovers",
+  "zh-Hant": "殘留",
+  "ja": "残りファイル",
+  "ko": "잔여 파일",
+  "de": "Reste",
+  "fr": "Restes",
+  "es": "Restos",
+  "pt": "Restos",
+  "ru": "Остатки"
+ },
+ "每周在后台扫描一次，告诉你可以腾出多少": {
+  "en": "Scans once a week in the background and tells you how much you can free",
+  "zh-Hant": "每週在背景掃描一次，告訴你可以騰出多少",
+  "ja": "週に 1 回バックグラウンドでスキャンし、空けられる容量を通知",
+  "ko": "매주 백그라운드에서 스캔해 확보 가능한 공간을 알려 줍니다",
+  "de": "Scannt einmal pro Woche im Hintergrund und meldet, wie viel frei werden kann",
+  "fr": "Analyse une fois par semaine en arrière-plan et indique l'espace récupérable",
+  "es": "Analiza una vez por semana en segundo plano y te dice cuánto puedes liberar",
+  "pt": "Analisa uma vez por semana em segundo plano e diz quanto dá para liberar",
+  "ru": "Раз в неделю сканирует в фоне и сообщает, сколько можно освободить"
+ },
+ "每周总结": {
+  "en": "Weekly summary",
+  "zh-Hant": "每週總結",
+  "ja": "週ごとのまとめ",
+  "ko": "주간 요약",
+  "de": "Wochenübersicht",
+  "fr": "Résumé hebdomadaire",
+  "es": "Resumen semanal",
+  "pt": "Resumo semanal",
+  "ru": "Еженедельная сводка"
+ },
+ "每周自动清理": {
+  "en": "Weekly auto-clean",
+  "zh-Hant": "每週自動清理",
+  "ja": "毎週の自動削除",
+  "ko": "주간 자동 정리",
+  "de": "Wöchentliche Bereinigung",
+  "fr": "Nettoyage hebdomadaire",
+  "es": "Limpieza semanal",
+  "pt": "Limpeza semanal",
+  "ru": "Еженедельная очистка"
+ },
+ "每周自动清理放心删的项": {
+  "en": "Clean safe items weekly",
+  "zh-Hant": "每週自動清理放心刪的項目",
+  "ja": "安全な項目を毎週自動削除",
+  "ko": "매주 안전한 항목 자동 정리",
+  "de": "Sichere Elemente wöchentlich aufräumen",
+  "fr": "Nettoyer les éléments sûrs chaque semaine",
+  "es": "Limpiar lo seguro cada semana",
+  "pt": "Limpar itens seguros toda semana",
+  "ru": "Еженедельно очищать безопасное"
+ },
  "每组只留一份": {
   "en": "Keep One per Group",
   "zh-Hant": "每組只留一份",
@@ -2374,6 +4211,28 @@
   "es": "Cada grupo debe conservar al menos un archivo",
   "pt": "Cada grupo precisa manter pelo menos um arquivo",
   "ru": "В каждой группе должен остаться хотя бы один файл"
+ },
+ "比上周多 %@": {
+  "en": "%@ more than last week",
+  "zh-Hant": "比上週多 %@",
+  "ja": "先週より %@ 増加",
+  "ko": "지난주보다 %@ 증가",
+  "de": "%@ mehr als letzte Woche",
+  "fr": "%@ de plus que la semaine dernière",
+  "es": "%@ más que la semana pasada",
+  "pt": "%@ a mais que na semana passada",
+  "ru": "На %@ больше, чем неделю назад"
+ },
+ "比上周少 %@": {
+  "en": "%@ less than last week",
+  "zh-Hant": "比上週少 %@",
+  "ja": "先週より %@ 減少",
+  "ko": "지난주보다 %@ 감소",
+  "de": "%@ weniger als letzte Woche",
+  "fr": "%@ de moins que la semaine dernière",
+  "es": "%@ menos que la semana pasada",
+  "pt": "%@ a menos que na semana passada",
+  "ru": "На %@ меньше, чем неделю назад"
  },
  "永久删除": {
   "en": "Delete permanently",
@@ -2419,6 +4278,17 @@
   "pt": "Nada selecionado para limpar",
   "ru": "Ничего не выбрано для очистки"
  },
+ "没有容器在用的镜像，要用时会重新下载或构建": {
+  "en": "Images no container uses; pulled or built again when needed",
+  "zh-Hant": "沒有容器在用的映像，要用時會重新下載或建置",
+  "ja": "どのコンテナも使っていないイメージです。必要なら再取得・再ビルドされます",
+  "ko": "어떤 컨테이너도 쓰지 않는 이미지입니다. 필요하면 다시 받거나 빌드합니다",
+  "de": "Von keinem Container genutzte Images; bei Bedarf neu geladen oder gebaut",
+  "fr": "Images utilisées par aucun conteneur ; retéléchargées ou reconstruites au besoin",
+  "es": "Imágenes que ningún contenedor usa; se descargan o construyen de nuevo si hace falta",
+  "pt": "Imagens que nenhum contêiner usa; baixadas ou construídas de novo quando preciso",
+  "ru": "Образы, которые не использует ни один контейнер; при необходимости скачаются или соберутся снова"
+ },
  "没有找到可以卸载的程序": {
   "en": "No apps found that can be uninstalled",
   "zh-Hant": "找不到可以解除安裝的程式",
@@ -2440,6 +4310,17 @@
   "es": "No se encontró configuración ni datos restantes",
   "pt": "Nenhuma configuração ou dado restante encontrado",
   "ru": "Оставшихся настроек и данных не найдено"
+ },
+ "没有找到残留": {
+  "en": "No Leftovers Found",
+  "zh-Hant": "沒有找到殘留檔案",
+  "ja": "残りファイルは見つかりませんでした",
+  "ko": "잔여 파일이 없습니다",
+  "de": "Keine Reste gefunden",
+  "fr": "Aucun résidu trouvé",
+  "es": "No se encontraron restos",
+  "pt": "Nenhum resto encontrado",
+  "ru": "Остатков не найдено"
  },
  "没有找到登录时自动运行的程序": {
   "en": "No apps found that run when you sign in",
@@ -2474,6 +4355,50 @@
   "pt": "Acesso negado (talvez sejam necessários direitos de administrador, ou é um arquivo protegido do sistema)",
   "ru": "Нет доступа (возможно, нужны права администратора или это защищенный системный файл)"
  },
+ "没有电池（台式机）": {
+  "en": "No battery (desktop)",
+  "zh-Hant": "沒有電池（桌上型電腦）",
+  "ja": "バッテリーなし（デスクトップ）",
+  "ko": "배터리 없음(데스크톱)",
+  "de": "Kein Akku (Desktop)",
+  "fr": "Pas de batterie (PC fixe)",
+  "es": "Sin batería (sobremesa)",
+  "pt": "Sem bateria (desktop)",
+  "ru": "Нет батареи (настольный ПК)"
+ },
+ "没有装了两份的程序": {
+  "en": "No apps installed twice",
+  "zh-Hant": "沒有裝了兩份的程式",
+  "ja": "二重にインストールされたアプリはありません",
+  "ko": "두 번 설치된 앱이 없습니다",
+  "de": "Keine doppelt installierten Apps",
+  "fr": "Aucune app installée en double",
+  "es": "No hay apps instaladas dos veces",
+  "pt": "Nenhum app instalado em duplicidade",
+  "ru": "Нет приложений, установленных дважды"
+ },
+ "没有超过 %@ 天没动过的": {
+  "en": "Nothing untouched for over %@ days",
+  "zh-Hant": "沒有超過 %@ 天沒動過的",
+  "ja": "%@ 日以上変更のないものはありません",
+  "ko": "%@일 넘게 변경 없는 항목이 없습니다",
+  "de": "Nichts seit über %@ Tagen unverändert",
+  "fr": "Rien d’inchangé depuis plus de %@ jours",
+  "es": "Nada sin cambios desde hace más de %@ días",
+  "pt": "Nada sem alterações há mais de %@ dias",
+  "ru": "Нет ничего без изменений более %@ дн."
+ },
+ "没有这一项：%@": {
+  "en": "No such task: %@",
+  "zh-Hant": "沒有這一項：%@",
+  "ja": "その項目はありません：%@",
+  "ko": "해당 항목 없음: %@",
+  "de": "Keine solche Aufgabe: %@",
+  "fr": "Tâche inconnue : %@",
+  "es": "No existe esa tarea: %@",
+  "pt": "Tarefa inexistente: %@",
+  "ru": "Нет такой задачи: %@"
+ },
  "没能删除「%@」": {
   "en": "Couldn’t delete “%@”",
   "zh-Hant": "無法刪除「%@」",
@@ -2495,6 +4420,17 @@
   "es": "No se pudo desinstalar “%@”",
   "pt": "Não foi possível desinstalar “%@”",
   "ru": "Не удалось удалить «%@»"
+ },
+ "没能压缩「%@」": {
+  "en": "Couldn't compress “%@”",
+  "zh-Hant": "沒能壓縮「%@」",
+  "ja": "「%@」を圧縮できませんでした",
+  "ko": "“%@”을(를) 압축하지 못했습니다",
+  "de": "„%@“ konnte nicht komprimiert werden",
+  "fr": "Impossible de compresser « %@ »",
+  "es": "No se pudo comprimir «%@»",
+  "pt": "Não foi possível compactar “%@”",
+  "ru": "Не удалось сжать «%@»"
  },
  "没能处理「%@」": {
   "en": "Couldn’t process “%@”",
@@ -2528,6 +4464,17 @@
   "es": "Elementos no procesados (%@)",
   "pt": "Itens não processados (%@)",
   "ru": "Необработанные объекты (%@)"
+ },
+ "没能完成「%@」：%@": {
+  "en": "Failed \"%@\": %@",
+  "zh-Hant": "無法完成「%@」：%@",
+  "ja": "「%@」を完了できませんでした：%@",
+  "ko": "‘%@’ 실패: %@",
+  "de": "„%@“ fehlgeschlagen: %@",
+  "fr": "Échec de « %@ » : %@",
+  "es": "Error en «%@»: %@",
+  "pt": "Falha em \"%@\": %@",
+  "ru": "Ошибка «%@»: %@"
  },
  "没能更改「%@」": {
   "en": "Couldn’t change “%@”",
@@ -2584,6 +4531,39 @@
   "pt": "Não foi possível finalizar “%@”",
   "ru": "Не удалось завершить «%@»"
  },
+ "没能运行：%@": {
+  "en": "Could not run: %@",
+  "zh-Hant": "沒能執行：%@",
+  "ja": "実行できませんでした：%@",
+  "ko": "실행할 수 없음: %@",
+  "de": "Konnte nicht ausführen: %@",
+  "fr": "Impossible d’exécuter : %@",
+  "es": "No se pudo ejecutar: %@",
+  "pt": "Não foi possível executar: %@",
+  "ru": "Не удалось выполнить: %@"
+ },
+ "测试模式下不运行系统命令": {
+  "en": "System commands don't run in test mode",
+  "zh-Hant": "測試模式下不執行系統指令",
+  "ja": "テストモードではシステムコマンドを実行しません",
+  "ko": "테스트 모드에서는 시스템 명령을 실행하지 않습니다",
+  "de": "Im Testmodus werden keine Systembefehle ausgeführt",
+  "fr": "Les commandes système ne s'exécutent pas en mode test",
+  "es": "En modo de prueba no se ejecutan comandos del sistema",
+  "pt": "Comandos do sistema não rodam no modo de teste",
+  "ru": "В тестовом режиме системные команды не выполняются"
+ },
+ "浏览器": {
+  "en": "Browsers",
+  "zh-Hant": "瀏覽器",
+  "ja": "ブラウザ",
+  "ko": "브라우저",
+  "de": "Browser",
+  "fr": "Navigateurs",
+  "es": "Navegador",
+  "pt": "Navegador",
+  "ru": "Браузеры"
+ },
  "浏览器缓存": {
   "en": "Browser Caches",
   "zh-Hant": "瀏覽器快取",
@@ -2594,6 +4574,17 @@
   "es": "Caché del navegador",
   "pt": "Cache do navegador",
   "ru": "Кэш браузеров"
+ },
+ "涨得最多的是「%@」（+%@）。": {
+  "en": "“%@” grew most (+%@).",
+  "zh-Hant": "漲得最多的是「%@」（+%@）。",
+  "ja": "もっとも増えたのは「%@」（+%@）です。",
+  "ko": "가장 많이 늘어난 것은 ‘%@’(+%@)입니다.",
+  "de": "Am meisten wuchs „%@“ (+%@).",
+  "fr": "« %@ » a le plus grossi (+%@).",
+  "es": "Lo que más creció fue «%@» (+%@).",
+  "pt": "O que mais cresceu foi “%@” (+%@).",
+  "ru": "Больше всего выросло «%@» (+%@)."
  },
  "清理": {
   "en": "Clean",
@@ -2606,6 +4597,39 @@
   "pt": "Limpar",
   "ru": "Очистка"
  },
+ "清理 %@": {
+  "en": "Clean %@",
+  "zh-Hant": "清理 %@",
+  "ja": "%@ を削除",
+  "ko": "%@ 정리",
+  "de": "%@ bereinigen",
+  "fr": "Nettoyer %@",
+  "es": "Limpiar %@",
+  "pt": "Limpar %@",
+  "ru": "Очистить %@"
+ },
+ "清理了 %@ 项会自动重新生成的缓存，腾出 %@。": {
+  "en": "Cleaned %@ regenerable cache items and freed %@.",
+  "zh-Hant": "清理了 %@ 項會自動重新產生的快取，騰出 %@。",
+  "ja": "再生成されるキャッシュ %@ 項目を削除し、%@ 空けました。",
+  "ko": "다시 생기는 캐시 %@개를 정리해 %@ 확보했습니다.",
+  "de": "%@ selbst regenerierende Caches bereinigt, %@ frei.",
+  "fr": "%@ caches régénérables nettoyés, %@ libérés.",
+  "es": "Se limpiaron %@ cachés regenerables y se liberaron %@.",
+  "pt": "%@ caches regeneráveis limpos, %@ liberados.",
+  "ru": "Очищено восстанавливаемых кэшей: %@, освобождено %@."
+ },
+ "清理后又长回来了": {
+  "en": "Came back after cleaning",
+  "zh-Hant": "清理後又長回來了",
+  "ja": "削除後にまた増えた",
+  "ko": "정리 후 다시 생김",
+  "de": "Nach dem Bereinigen zurückgekehrt",
+  "fr": "Revenu après nettoyage",
+  "es": "Volvió tras limpiar",
+  "pt": "Voltou após limpar",
+  "ru": "Вернулось после очистки"
+ },
  "清理所选": {
   "en": "Clean Selected",
   "zh-Hant": "清理所選項目",
@@ -2616,6 +4640,17 @@
   "es": "Limpiar selección",
   "pt": "Limpar Seleção",
   "ru": "Очистить выбранное"
+ },
+ "清理放心删的项，移到回收站（不加 --yes 只预览）": {
+  "en": "Clean safe items to the Recycle Bin (preview only without --yes)",
+  "zh-Hant": "清理放心刪的項目，移到資源回收筒（不加 --yes 只預覽）",
+  "ja": "安全な項目をごみ箱へ（--yes なしではプレビューのみ）",
+  "ko": "안전한 항목을 휴지통으로(--yes 없으면 미리보기만)",
+  "de": "Sichere Elemente in den Papierkorb (ohne --yes nur Vorschau)",
+  "fr": "Mettre les éléments sûrs à la Corbeille (aperçu sans --yes)",
+  "es": "Enviar lo seguro a la Papelera (sin --yes solo vista previa)",
+  "pt": "Enviar itens seguros à Lixeira (sem --yes só pré-visualização)",
+  "ru": "Безопасные элементы в корзину (без --yes только просмотр)"
  },
  "清理时直接删除（不经过回收站）": {
   "en": "Delete directly when cleaning (skip the Recycle Bin)",
@@ -2638,6 +4673,17 @@
   "es": "Historial de limpieza",
   "pt": "Histórico de Limpeza",
   "ru": "История очистки"
+ },
+ "清理项目": {
+  "en": "Categories",
+  "zh-Hant": "清理項目",
+  "ja": "カテゴリ",
+  "ko": "카테고리",
+  "de": "Kategorien",
+  "fr": "Catégories",
+  "es": "Categorías",
+  "pt": "Categorias",
+  "ru": "Категории"
  },
  "清理（含永久删除）": {
   "en": "Clean (Includes Permanent Deletion)",
@@ -2672,6 +4718,28 @@
   "pt": "Esvazie a Lixeira para liberar espaço de verdade",
   "ru": "Очистите корзину, чтобы действительно освободить место"
  },
+ "清空局域网设备地址表，换了路由器或局域网里的设备连不上时有用": {
+  "en": "Clears the local network address table; helps after changing routers or when local devices can't be reached",
+  "zh-Hant": "清空區域網路裝置位址表，換了路由器或區域網路裡的裝置連不上時有用",
+  "ja": "LAN 機器のアドレス表を消去。ルーター交換後や LAN 機器に接続できないときに有効",
+  "ko": "로컬 네트워크 주소 표를 비웁니다. 공유기를 바꿨거나 로컬 기기에 연결되지 않을 때 유용",
+  "de": "Leert die Adresstabelle des lokalen Netzes; hilft nach Routerwechsel oder wenn lokale Geräte nicht erreichbar sind",
+  "fr": "Vide la table d'adresses du réseau local ; utile après un changement de routeur ou si des appareils locaux sont injoignables",
+  "es": "Vacía la tabla de direcciones de la red local; útil tras cambiar de router o si no se llega a dispositivos locales",
+  "pt": "Limpa a tabela de endereços da rede local; ajuda após trocar de roteador ou quando dispositivos locais não respondem",
+  "ru": "Очищает таблицу адресов локальной сети; помогает после смены роутера или если устройства в сети недоступны"
+ },
+ "清空应用商店的缓存，解决商店打不开、下载卡住的问题；完成后会打开商店": {
+  "en": "Clears the Store's cache when it won't open or downloads get stuck; the Store opens when done",
+  "zh-Hant": "清空應用程式商店的快取，解決商店打不開、下載卡住的問題；完成後會開啟商店",
+  "ja": "ストアが開かない、ダウンロードが止まるときにキャッシュを消去。完了後にストアが開きます",
+  "ko": "스토어가 열리지 않거나 다운로드가 멈출 때 캐시를 비웁니다. 완료되면 스토어가 열립니다",
+  "de": "Leert den Store-Cache, wenn er nicht startet oder Downloads hängen; danach öffnet sich der Store",
+  "fr": "Vide le cache du Store s'il ne s'ouvre pas ou si les téléchargements bloquent ; le Store s'ouvre ensuite",
+  "es": "Vacía la caché de la Store si no abre o las descargas se atascan; al terminar se abre la Store",
+  "pt": "Limpa o cache da Store quando ela não abre ou downloads travam; a Store abre ao terminar",
+  "ru": "Очищает кэш Store, если он не открывается или загрузки зависают; после этого Store откроется"
+ },
  "清空所选": {
   "en": "Delete Selected",
   "zh-Hant": "清空所選項目",
@@ -2683,6 +4751,61 @@
   "pt": "Esvaziar Seleção",
   "ru": "Удалить выбранное"
  },
+ "清空本机的域名解析缓存，解决网页打不开、解析慢或指向旧地址的问题": {
+  "en": "Clears this PC's DNS cache; helps when sites won't load, resolve slowly or point to an old address",
+  "zh-Hant": "清空本機的網域名稱解析快取，解決網頁打不開、解析慢或指向舊位址的問題",
+  "ja": "この PC の DNS キャッシュを消去。サイトが開かない、遅い、古いアドレスを指すときに有効",
+  "ko": "이 PC의 DNS 캐시를 비웁니다. 사이트가 안 열리거나 느리거나 이전 주소로 연결될 때 유용",
+  "de": "Leert den DNS-Cache dieses PCs; hilft, wenn Seiten nicht laden, langsam auflösen oder auf alte Adressen zeigen",
+  "fr": "Vide le cache DNS du PC ; utile si des sites ne s'ouvrent pas, se résolvent lentement ou pointent vers une ancienne adresse",
+  "es": "Vacía la caché DNS del PC; útil si las webs no cargan, resuelven lento o apuntan a una dirección antigua",
+  "pt": "Limpa o cache DNS do PC; ajuda quando sites não abrem, resolvem devagar ou apontam para um endereço antigo",
+  "ru": "Очищает кэш DNS этого ПК; помогает, если сайты не открываются, долго определяются или ведут на старый адрес"
+ },
+ "清除 ARP 缓存": {
+  "en": "Clear ARP cache",
+  "zh-Hant": "清除 ARP 快取",
+  "ja": "ARP キャッシュを消去",
+  "ko": "ARP 캐시 지우기",
+  "de": "ARP-Cache leeren",
+  "fr": "Vider le cache ARP",
+  "es": "Vaciar caché ARP",
+  "pt": "Limpar cache ARP",
+  "ru": "Очистить кэш ARP"
+ },
+ "演示模式": {
+  "en": "Presentation",
+  "zh-Hant": "示範模式",
+  "ja": "プレゼン",
+  "ko": "발표 모드",
+  "de": "Präsentation",
+  "fr": "Présentation",
+  "es": "Presentación",
+  "pt": "Apresentação",
+  "ru": "Презентация"
+ },
+ "演示模式已关闭": {
+  "en": "Presentation mode off",
+  "zh-Hant": "簡報模式已關閉",
+  "ja": "プレゼンモード オフ",
+  "ko": "프레젠테이션 모드 끔",
+  "de": "Präsentationsmodus aus",
+  "fr": "Mode présentation désactivé",
+  "es": "Modo presentación desactivado",
+  "pt": "Modo apresentação desativado",
+  "ru": "Режим презентации выключен"
+ },
+ "演示模式已开启：桌面图标隐藏了，电脑不会休眠": {
+  "en": "Presentation mode on: desktop icons hidden, the PC won't sleep",
+  "zh-Hant": "簡報模式已開啟：桌面圖示隱藏了，電腦不會睡眠",
+  "ja": "プレゼンモード オン：デスクトップアイコン非表示、スリープしません",
+  "ko": "프레젠테이션 모드 켬: 바탕 화면 아이콘 숨김, 절전 안 함",
+  "de": "Präsentationsmodus an: Desktopsymbole ausgeblendet, kein Ruhezustand",
+  "fr": "Mode présentation activé : icônes masquées, pas de veille",
+  "es": "Modo presentación activado: iconos ocultos, sin suspensión",
+  "pt": "Modo apresentação ativado: ícones ocultos, sem suspensão",
+  "ru": "Режим презентации включён: значки скрыты, ПК не уснёт"
+ },
  "点一下：让后台程序交还暂时不用的内存": {
   "en": "Click: have background apps hand back memory they aren’t using right now",
   "zh-Hant": "點一下：讓背景程式交還暫時不用的記憶體",
@@ -2693,6 +4816,50 @@
   "es": "Clic: las apps en segundo plano devuelven la memoria que no usan ahora",
   "pt": "Clique: os apps em segundo plano devolvem a memória que não estão usando",
   "ru": "Нажмите: фоновые программы вернут память, которую сейчас не используют"
+ },
+ "用 Windows 自带的透明压缩重新存一遍：文件一个不少，打开方式不变，只是占的空间变小。以后某个文件被改写时，Windows 会自动把它解压。大的文件夹要几分钟。": {
+  "en": "Stores it again with Windows' built-in transparent compression: every file stays and opens as before, it just takes less space. When a file is rewritten later, Windows decompresses it automatically. Large folders take a few minutes.",
+  "zh-Hant": "用 Windows 內建的透明壓縮重新存一遍：檔案一個不少，開啟方式不變，只是佔的空間變小。以後某個檔案被改寫時，Windows 會自動把它解壓縮。大的資料夾要幾分鐘。",
+  "ja": "Windows 標準の透過圧縮で保存し直します。ファイルはそのまま、開き方も変わらず、容量だけが減ります。後でファイルが書き換えられると Windows が自動で展開します。大きなフォルダは数分かかります。",
+  "ko": "Windows 기본 투명 압축으로 다시 저장합니다. 파일은 그대로이고 여는 방법도 같으며 차지하는 공간만 줄어듭니다. 나중에 파일이 다시 쓰이면 Windows가 자동으로 압축을 풉니다. 큰 폴더는 몇 분 걸립니다.",
+  "de": "Speichert es mit der eingebauten transparenten Windows-Komprimierung neu: Alle Dateien bleiben und öffnen sich wie gewohnt, belegen aber weniger Platz. Wird eine Datei später geändert, entpackt Windows sie automatisch. Große Ordner dauern einige Minuten.",
+  "fr": "Réenregistre avec la compression transparente intégrée de Windows : tous les fichiers restent et s'ouvrent comme avant, ils prennent juste moins de place. Si un fichier est modifié plus tard, Windows le décompresse automatiquement. Les gros dossiers prennent quelques minutes.",
+  "es": "Lo vuelve a guardar con la compresión transparente de Windows: todos los archivos siguen ahí y se abren igual, solo ocupan menos. Si luego se modifica un archivo, Windows lo descomprime solo. Las carpetas grandes tardan unos minutos.",
+  "pt": "Salva de novo com a compactação transparente do Windows: todos os arquivos continuam e abrem como antes, só ocupam menos espaço. Se um arquivo for alterado depois, o Windows o descompacta sozinho. Pastas grandes levam alguns minutos.",
+  "ru": "Пересохраняет со встроенным прозрачным сжатием Windows: все файлы остаются и открываются как раньше, но занимают меньше места. Если файл позже изменится, Windows распакует его сама. Большие папки — несколько минут."
+ },
+ "电池": {
+  "en": "Battery",
+  "zh-Hant": "電池",
+  "ja": "バッテリー",
+  "ko": "배터리",
+  "de": "Akku",
+  "fr": "Batterie",
+  "es": "Batería",
+  "pt": "Bateria",
+  "ru": "Батарея"
+ },
+ "电池健康 %@%": {
+  "en": "Battery health %@%",
+  "zh-Hant": "電池健康 %@%",
+  "ja": "バッテリーの状態 %@%",
+  "ko": "배터리 상태 %@%",
+  "de": "Akkuzustand %@ %",
+  "fr": "Santé de la batterie %@ %",
+  "es": "Salud de la batería %@ %",
+  "pt": "Saúde da bateria %@%",
+  "ru": "Состояние батареи %@%"
+ },
+ "界面与缓存刷新": {
+  "en": "UI & Cache Refresh",
+  "zh-Hant": "介面與快取重新整理",
+  "ja": "UI とキャッシュの更新",
+  "ko": "UI 및 캐시 새로 고침",
+  "de": "Oberfläche & Caches",
+  "fr": "Interface et caches",
+  "es": "Interfaz y cachés",
+  "pt": "Interface e caches",
+  "ru": "Интерфейс и кэши"
  },
  "登录时": {
   "en": "At login",
@@ -2716,6 +4883,17 @@
   "pt": "Abre quando você faz login. Desativado, não abre mais automaticamente; você pode reativá-lo a qualquer momento.",
   "ru": "Запускается при вашем входе. После отключения перестанет запускаться автоматически; включить снова можно в любой момент."
  },
+ "登录时自动运行的程序": {
+  "en": "Apps that run at sign-in",
+  "zh-Hant": "登入時自動執行的程式",
+  "ja": "サインイン時に起動するアプリ",
+  "ko": "로그인 시 실행되는 앱",
+  "de": "Apps beim Anmelden",
+  "fr": "Apps lancées à l'ouverture de session",
+  "es": "Apps que se abren al iniciar sesión",
+  "pt": "Apps que abrem ao entrar",
+  "ru": "Приложения при входе"
+ },
  "登录时自动运行的程序。关掉不用的，登录更快，也更省内存。": {
   "en": "Apps that run when you sign in. Turn off the ones you don’t need for faster sign-in and less memory use.",
   "zh-Hant": "登入時自動執行的程式。關掉用不到的，登入更快，也更省記憶體。",
@@ -2726,17 +4904,6 @@
   "es": "Aplicaciones que se abren al iniciar sesión. Desactiva las que no uses para iniciar sesión más rápido y ahorrar memoria.",
   "pt": "Aplicativos que abrem ao entrar no Windows. Desative os que você não usa para entrar mais rápido e economizar memória.",
   "ru": "Программы, которые запускаются при входе. Отключите ненужные, чтобы вход был быстрее, а памяти тратилось меньше."
- },
- "登录时自动运行的程序，关掉不用的": {
-  "en": "Apps that run when you sign in — turn off the ones you don’t need",
-  "zh-Hant": "登入時自動執行的程式，關掉用不到的",
-  "ja": "サインイン時に自動で起動するアプリ。使わないものはオフにしましょう",
-  "ko": "로그인할 때 자동으로 실행되는 앱. 쓰지 않는 앱은 끄세요",
-  "de": "Apps, die bei der Anmeldung starten – schalte nicht benötigte aus",
-  "fr": "Applications lancées à la connexion : désactivez celles dont vous n’avez pas besoin",
-  "es": "Aplicaciones que se abren al iniciar sesión; desactiva las que no uses",
-  "pt": "Aplicativos que abrem ao entrar no Windows; desative os que você não usa",
-  "ru": "Программы, которые запускаются при входе. Отключите ненужные"
  },
  "白天模式": {
   "en": "Light",
@@ -2749,16 +4916,93 @@
   "pt": "Claro",
   "ru": "Светлое"
  },
- "看看空间都被谁占了，一层层点进去找": {
-  "en": "See what’s taking up space, folder by folder",
-  "zh-Hant": "看看空間都被誰佔了，一層層點進去找",
-  "ja": "何が容量を使っているか、階層をたどって探せます",
-  "ko": "무엇이 공간을 차지하는지 한 단계씩 들어가 찾아보세요",
-  "de": "Sieh nach, was Platz belegt – Ebene für Ebene",
-  "fr": "Voyez ce qui occupe l’espace, dossier par dossier",
-  "es": "Descubre qué ocupa espacio, carpeta a carpeta",
-  "pt": "Veja o que ocupa espaço, pasta por pasta",
-  "ru": "Посмотрите, что занимает место, уровень за уровнем"
+ "监控": {
+  "en": "Monitor",
+  "zh-Hant": "監控",
+  "ja": "モニター",
+  "ko": "모니터",
+  "de": "Monitor",
+  "fr": "Moniteur",
+  "es": "Monitor",
+  "pt": "Monitor",
+  "ru": "Монитор"
+ },
+ "看一眼再删": {
+  "en": "Review first",
+  "zh-Hant": "看一眼再刪",
+  "ja": "確認してから削除",
+  "ko": "확인 후 삭제",
+  "de": "Erst prüfen",
+  "fr": "À vérifier",
+  "es": "Revisar primero",
+  "pt": "Revisar antes",
+  "ru": "Сначала проверить"
+ },
+ "看看空间都被谁占了": {
+  "en": "See what takes up space",
+  "zh-Hant": "看看空間都被誰佔了",
+  "ja": "何が容量を使っているか",
+  "ko": "무엇이 공간을 차지하는지 보기",
+  "de": "Was belegt Platz?",
+  "fr": "Voir ce qui prend de la place",
+  "es": "Mira qué ocupa espacio",
+  "pt": "Veja o que ocupa espaço",
+  "ru": "Что занимает место"
+ },
+ "硬盘": {
+  "en": "Disk",
+  "zh-Hant": "硬碟",
+  "ja": "ディスク",
+  "ko": "디스크",
+  "de": "Laufwerk",
+  "fr": "Disque",
+  "es": "Disco",
+  "pt": "Disco",
+  "ru": "Диск"
+ },
+ "硬盘、内存和电脑信息": {
+  "en": "Disk, memory and PC info",
+  "zh-Hant": "硬碟、記憶體和電腦資訊",
+  "ja": "ディスク、メモリ、PC の情報",
+  "ko": "디스크, 메모리, PC 정보",
+  "de": "Laufwerk, Arbeitsspeicher und PC-Infos",
+  "fr": "Disque, mémoire et infos du PC",
+  "es": "Disco, memoria e info del PC",
+  "pt": "Disco, memória e info do PC",
+  "ru": "Диск, память и сведения о ПК"
+ },
+ "硬盘健康": {
+  "en": "Disk health",
+  "zh-Hant": "硬碟健康",
+  "ja": "ディスクの状態",
+  "ko": "디스크 상태",
+  "de": "Laufwerkszustand",
+  "fr": "Santé du disque",
+  "es": "Salud del disco",
+  "pt": "Saúde do disco",
+  "ru": "Состояние дисков"
+ },
+ "硬盘空间快不够了": {
+  "en": "Your disk is almost full",
+  "zh-Hant": "硬碟空間快不夠了",
+  "ja": "ディスクの空きが少なくなっています",
+  "ko": "디스크 공간이 거의 없습니다",
+  "de": "Dein Volume ist fast voll",
+  "fr": "Votre disque est presque plein",
+  "es": "Tu disco está casi lleno",
+  "pt": "Seu disco está quase cheio",
+  "ru": "Диск почти заполнен"
+ },
+ "硬盘读写": {
+  "en": "Disk activity",
+  "zh-Hant": "硬碟讀寫",
+  "ja": "ディスク読み書き",
+  "ko": "디스크 읽기/쓰기",
+  "de": "Datenträgeraktivität",
+  "fr": "Activité disque",
+  "es": "Actividad del disco",
+  "pt": "Atividade do disco",
+  "ru": "Активность диска"
  },
  "确认清理？": {
   "en": "Clean Selected Items?",
@@ -2804,6 +5048,17 @@
   "pt": "Para a Lixeira: %@",
   "ru": "В корзину: %@"
  },
+ "移除 %@ 项残留？": {
+  "en": "Remove %@ leftovers?",
+  "zh-Hant": "移除 %@ 項殘留？",
+  "ja": "%@ 個の残りファイルを削除しますか？",
+  "ko": "남은 항목 %@개를 제거할까요?",
+  "de": "%@ Reste entfernen?",
+  "fr": "Supprimer %@ restes ?",
+  "es": "¿Eliminar %@ restos?",
+  "pt": "Remover %@ sobras?",
+  "ru": "Удалить остатки (%@)?"
+ },
  "程序": {
   "en": "Apps",
   "zh-Hant": "程式",
@@ -2837,6 +5092,17 @@
   "pt": "Espaço",
   "ru": "Место"
  },
+ "空间不够时提醒": {
+  "en": "Warn when space runs low",
+  "zh-Hant": "空間不夠時提醒",
+  "ja": "空き容量が少ないとき通知",
+  "ko": "공간 부족 시 알림",
+  "de": "Bei wenig Speicher warnen",
+  "fr": "Avertir quand l'espace manque",
+  "es": "Avisar si queda poco espacio",
+  "pt": "Avisar quando faltar espaço",
+  "ru": "Предупреждать о нехватке места"
+ },
  "空间地图": {
   "en": "Space Map",
   "zh-Hant": "空間地圖",
@@ -2858,6 +5124,50 @@
   "es": "Esperando a que termine el desinstalador…",
   "pt": "Aguardando o desinstalador terminar…",
   "ru": "Ожидание завершения деинсталлятора…"
+ },
+ "系统数据": {
+  "en": "System Data",
+  "zh-Hant": "系統資料",
+  "ja": "システムデータ",
+  "ko": "시스템 데이터",
+  "de": "Systemdaten",
+  "fr": "Données système",
+  "es": "Datos del sistema",
+  "pt": "Dados do sistema",
+  "ru": "Системные данные"
+ },
+ "系统监控": {
+  "en": "System Monitor",
+  "zh-Hant": "系統監控",
+  "ja": "システムモニター",
+  "ko": "시스템 모니터",
+  "de": "Systemmonitor",
+  "fr": "Moniteur système",
+  "es": "Monitor del sistema",
+  "pt": "Monitor do sistema",
+  "ru": "Монитор системы"
+ },
+ "系统盘剩余不到 20 GB（或 5%）时，从通知区域图标弹出提醒": {
+  "en": "Notifies you from the notification area icon when the system drive has less than 20 GB (or 5%) free",
+  "zh-Hant": "系統磁碟剩餘不到 20 GB（或 5%）時，從通知區域圖示跳出提醒",
+  "ja": "システムドライブの空きが 20 GB（または 5%）未満になると通知領域から通知",
+  "ko": "시스템 드라이브 여유 공간이 20GB(또는 5%) 미만이면 알림 영역에서 알림",
+  "de": "Benachrichtigt über das Infobereichssymbol, wenn auf dem Systemlaufwerk weniger als 20 GB (oder 5 %) frei sind",
+  "fr": "Notification depuis la zone de notification quand le disque système a moins de 20 Go (ou 5 %) libres",
+  "es": "Avisa desde el área de notificación cuando la unidad del sistema tenga menos de 20 GB (o 5 %) libres",
+  "pt": "Avisa pela área de notificação quando a unidade do sistema tiver menos de 20 GB (ou 5%) livres",
+  "ru": "Уведомляет из области уведомлений, когда на системном диске свободно меньше 20 ГБ (или 5%)"
+ },
+ "系统维护": {
+  "en": "Maintenance",
+  "zh-Hant": "系統維護",
+  "ja": "システムメンテナンス",
+  "ko": "시스템 유지 관리",
+  "de": "Systemwartung",
+  "fr": "Maintenance système",
+  "es": "Mantenimiento",
+  "pt": "Manutenção",
+  "ru": "Обслуживание"
  },
  "紧张": {
   "en": "Critical",
@@ -2881,6 +5191,17 @@
   "pt": "Total: %@",
   "ru": "Всего: %@"
  },
+ "维护": {
+  "en": "Maintain",
+  "zh-Hant": "維護",
+  "ja": "メンテナンス",
+  "ko": "유지 관리",
+  "de": "Wartung",
+  "fr": "Maintenance",
+  "es": "Mantenimiento",
+  "pt": "Manutenção",
+  "ru": "Сервис"
+ },
  "缓存删掉后应用会自动重新生成。正在运行的应用已自动取消勾选。临时文件夹里只清理 24 小时前的文件。": {
   "en": "Apps rebuild their caches automatically after they’re deleted. Running apps have been unselected automatically. In the Temp folder, only files older than 24 hours are cleaned.",
   "zh-Hant": "快取刪除後，應用程式會自動重新產生。正在執行的應用程式已自動取消勾選。暫存資料夾只清理 24 小時前的檔案。",
@@ -2891,6 +5212,61 @@
   "es": "Las aplicaciones vuelven a crear la caché automáticamente después de borrarla. Las aplicaciones abiertas se desmarcaron automáticamente. En la carpeta temporal solo se limpian los archivos de más de 24 horas.",
   "pt": "Os aplicativos recriam o cache automaticamente depois que ele é excluído. Os aplicativos abertos foram desmarcados automaticamente. Na pasta temporária, só são limpos arquivos com mais de 24 horas.",
   "ru": "Программы автоматически создают кэш заново после удаления. Запущенные программы автоматически исключены. Во временной папке очищаются только файлы старше 24 часов."
+ },
+ "缓存和日志，会自动重新生成": {
+  "en": "Caches and logs; they come back on their own",
+  "zh-Hant": "快取和記錄，會自動重新產生",
+  "ja": "キャッシュとログ。自動で再生成されます",
+  "ko": "캐시와 로그, 자동으로 다시 생성됨",
+  "de": "Caches und Protokolle, entstehen von selbst neu",
+  "fr": "Caches et journaux, recréés automatiquement",
+  "es": "Cachés y registros; se regeneran solos",
+  "pt": "Caches e logs; são recriados sozinhos",
+  "ru": "Кэши и журналы, создаются заново сами"
+ },
+ "网络": {
+  "en": "Network",
+  "zh-Hant": "網路",
+  "ja": "ネットワーク",
+  "ko": "네트워크",
+  "de": "Netzwerk",
+  "fr": "Réseau",
+  "es": "Red",
+  "pt": "Rede",
+  "ru": "Сеть"
+ },
+ "网络与系统服务": {
+  "en": "Network & Services",
+  "zh-Hant": "網路與系統服務",
+  "ja": "ネットワークとサービス",
+  "ko": "네트워크 및 서비스",
+  "de": "Netzwerk & Dienste",
+  "fr": "Réseau et services",
+  "es": "Red y servicios",
+  "pt": "Rede e serviços",
+  "ru": "Сеть и службы"
+ },
+ "能自动选的加起来只有 %@，还差 %@": {
+  "en": "Everything that can be selected automatically adds up to only %@, %@ short",
+  "zh-Hant": "能自動選的加起來只有 %@，還差 %@",
+  "ja": "自動で選べるものは合計 %@ だけで、%@ 足りません",
+  "ko": "자동으로 고를 수 있는 항목은 모두 합쳐 %@이며, %@ 부족합니다",
+  "de": "Alles automatisch Wählbare ergibt nur %@, es fehlen %@",
+  "fr": "Tout ce qui peut être sélectionné automatiquement ne fait que %@, il manque %@",
+  "es": "Todo lo que se puede seleccionar automáticamente suma solo %@; faltan %@",
+  "pt": "Tudo o que pode ser selecionado automaticamente soma só %@; faltam %@",
+  "ru": "Всё, что можно выбрать автоматически, — только %@, не хватает %@"
+ },
+ "腾出 %@ GB": {
+  "en": "Free up %@ GB",
+  "zh-Hant": "騰出 %@ GB",
+  "ja": "%@ GB を空ける",
+  "ko": "%@GB 확보",
+  "de": "%@ GB freigeben",
+  "fr": "Libérer %@ Go",
+  "es": "Liberar %@ GB",
+  "pt": "Liberar %@ GB",
+  "ru": "Освободить %@ ГБ"
  },
  "腾出了 %@ 内存": {
   "en": "Freed up %@ of memory",
@@ -2903,6 +5279,116 @@
   "pt": "%@ de memória liberados",
   "ru": "Освобождено %@ памяти"
  },
+ "腾出空间…": {
+  "en": "Free Up Space…",
+  "zh-Hant": "騰出空間…",
+  "ja": "空き容量を作る…",
+  "ko": "공간 확보…",
+  "de": "Speicher freigeben …",
+  "fr": "Libérer de l’espace…",
+  "es": "Liberar espacio…",
+  "pt": "Liberar espaço…",
+  "ru": "Освободить место…"
+ },
+ "虚拟机": {
+  "en": "Virtual Machines",
+  "zh-Hant": "虛擬機",
+  "ja": "仮想マシン",
+  "ko": "가상 머신",
+  "de": "Virtuelle Maschinen",
+  "fr": "Machines virtuelles",
+  "es": "Máquinas virtuales",
+  "pt": "Máquinas virtuais",
+  "ru": "Виртуальные машины"
+ },
+ "装了两份": {
+  "en": "Installed twice",
+  "zh-Hant": "裝了兩份",
+  "ja": "二重インストール",
+  "ko": "두 번 설치됨",
+  "de": "Doppelt installiert",
+  "fr": "Installé en double",
+  "es": "Instalado dos veces",
+  "pt": "Instalado em dobro",
+  "ru": "Установлено дважды"
+ },
+ "装了两份的程序": {
+  "en": "Apps installed twice",
+  "zh-Hant": "裝了兩份的程式",
+  "ja": "二重にインストールされたアプリ",
+  "ko": "두 번 설치된 앱",
+  "de": "Doppelt installierte Apps",
+  "fr": "Apps installées en double",
+  "es": "Apps instaladas dos veces",
+  "pt": "Apps instalados em dobro",
+  "ru": "Приложения, установленные дважды"
+ },
+ "要重新下载": {
+  "en": "Needs re-download",
+  "zh-Hant": "要重新下載",
+  "ja": "再ダウンロードが必要",
+  "ko": "다시 내려받아야 함",
+  "de": "Neu laden nötig",
+  "fr": "À retélécharger",
+  "es": "Hay que volver a descargar",
+  "pt": "Precisa baixar de novo",
+  "ru": "Нужно скачать снова"
+ },
+ "让资源管理器重新读取图标，修复桌面和文件夹里图标空白或显示成旧图标": {
+  "en": "Makes Explorer reload icons, fixing blank or outdated icons on the desktop and in folders",
+  "zh-Hant": "讓檔案總管重新讀取圖示，修復桌面和資料夾裡圖示空白或顯示成舊圖示",
+  "ja": "エクスプローラーにアイコンを読み直させ、空白や古いアイコンを直します",
+  "ko": "탐색기가 아이콘을 다시 읽어 빈 아이콘이나 이전 아이콘을 고칩니다",
+  "de": "Lässt den Explorer Symbole neu laden – gegen leere oder veraltete Symbole auf Desktop und in Ordnern",
+  "fr": "Fait recharger les icônes par l'Explorateur, pour corriger les icônes vides ou obsolètes",
+  "es": "Hace que el Explorador recargue los iconos y corrige iconos en blanco o antiguos",
+  "pt": "Faz o Explorador recarregar os ícones, corrigindo ícones em branco ou antigos",
+  "ru": "Проводник заново загрузит значки — исправит пустые или устаревшие значки"
+ },
+ "记住每次扫描的变化": {
+  "en": "Remember changes between scans",
+  "zh-Hant": "記住每次掃描的變化",
+  "ja": "スキャンごとの変化を記録",
+  "ko": "스캔 간 변화 기억",
+  "de": "Änderungen zwischen Scans merken",
+  "fr": "Mémoriser les changements entre analyses",
+  "es": "Recordar cambios entre análisis",
+  "pt": "Lembrar mudanças entre análises",
+  "ru": "Запоминать изменения между сканированиями"
+ },
+ "设备备份 · %@": {
+  "en": "Device backup · %@",
+  "zh-Hant": "裝置備份 · %@",
+  "ja": "デバイスのバックアップ · %@",
+  "ko": "기기 백업 · %@",
+  "de": "Geräte-Backup · %@",
+  "fr": "Sauvegarde d’appareil · %@",
+  "es": "Copia del dispositivo · %@",
+  "pt": "Backup do dispositivo · %@",
+  "ru": "Резервная копия устройства · %@"
+ },
+ "设置": {
+  "en": "Settings",
+  "zh-Hant": "設定",
+  "ja": "設定",
+  "ko": "설정",
+  "de": "Einstellungen",
+  "fr": "Réglages",
+  "es": "Ajustes",
+  "pt": "Ajustes",
+  "ru": "Настройки"
+ },
+ "访问网站": {
+  "en": "Visit website",
+  "zh-Hant": "造訪網站",
+  "ja": "Web サイトを開く",
+  "ko": "웹사이트 방문",
+  "de": "Website besuchen",
+  "fr": "Visiter le site",
+  "es": "Visitar el sitio web",
+  "pt": "Visitar o site",
+  "ru": "Открыть сайт"
+ },
  "语言": {
   "en": "Language",
   "zh-Hant": "語言",
@@ -2913,6 +5399,72 @@
   "es": "Idioma",
   "pt": "Idioma",
   "ru": "Язык"
+ },
+ "请确认不再需要": {
+  "en": "Make sure you don’t need them",
+  "zh-Hant": "請確認不再需要",
+  "ja": "不要か確認してください",
+  "ko": "더 이상 필요 없는지 확인하세요",
+  "de": "Prüfe, ob du sie noch brauchst",
+  "fr": "Vérifiez qu’ils ne servent plus",
+  "es": "Confirma que ya no los necesitas",
+  "pt": "Confirme que não precisa mais",
+  "ru": "Убедитесь, что они не нужны"
+ },
+ "读 %@": {
+  "en": "Read %@",
+  "zh-Hant": "讀 %@",
+  "ja": "読み取り %@",
+  "ko": "읽기 %@",
+  "de": "Lesen %@",
+  "fr": "Lecture %@",
+  "es": "Lectura %@",
+  "pt": "Leitura %@",
+  "ru": "Чтение %@"
+ },
+ "读不到处理器速度": {
+  "en": "Can't read CPU speed",
+  "zh-Hant": "讀不到處理器速度",
+  "ja": "CPU 速度を取得できません",
+  "ko": "CPU 속도를 읽을 수 없음",
+  "de": "CPU-Takt nicht lesbar",
+  "fr": "Vitesse du CPU illisible",
+  "es": "No se puede leer la velocidad de CPU",
+  "pt": "Não foi possível ler a velocidade da CPU",
+  "ru": "Не удалось прочитать частоту ЦП"
+ },
+ "读取 Claude Code、Codex、Gemini 在这台电脑上的会话记录，只在本机统计": {
+  "en": "Reads Claude Code, Codex and Gemini session logs on this PC; counted locally only",
+  "zh-Hant": "讀取 Claude Code、Codex、Gemini 在這台電腦上的工作階段記錄，只在本機統計",
+  "ja": "この PC の Claude Code・Codex・Gemini のセッション記録を読み、ローカルでのみ集計",
+  "ko": "이 PC의 Claude Code, Codex, Gemini 세션 기록을 읽어 로컬에서만 집계",
+  "de": "Liest Sitzungsprotokolle von Claude Code, Codex und Gemini auf diesem PC; nur lokal ausgewertet",
+  "fr": "Lit les journaux de session de Claude Code, Codex et Gemini sur ce PC ; calcul local uniquement",
+  "es": "Lee los registros de sesión de Claude Code, Codex y Gemini en este PC; solo se cuentan localmente",
+  "pt": "Lê os registros de sessão do Claude Code, Codex e Gemini neste PC; contagem só local",
+  "ru": "Читает журналы сеансов Claude Code, Codex и Gemini на этом ПК; подсчёт только локально"
+ },
+ "超时": {
+  "en": "Timed out",
+  "zh-Hant": "逾時",
+  "ja": "タイムアウト",
+  "ko": "시간 초과",
+  "de": "Zeitüberschreitung",
+  "fr": "Délai dépassé",
+  "es": "Tiempo agotado",
+  "pt": "Tempo esgotado",
+  "ru": "Время ожидания истекло"
+ },
+ "超过 %@ 天没用过的": {
+  "en": "Not used for over %@ days",
+  "zh-Hant": "超過 %@ 天沒用過的",
+  "ja": "%@ 日以上使っていないもの",
+  "ko": "%@일 넘게 안 쓴 항목",
+  "de": "Seit über %@ Tagen ungenutzt",
+  "fr": "Inutilisés depuis plus de %@ jours",
+  "es": "Sin uso desde hace más de %@ días",
+  "pt": "Sem uso há mais de %@ dias",
+  "ru": "Не использовались больше %@ дн."
  },
  "跟随系统": {
   "en": "Automatic",
@@ -2925,6 +5477,72 @@
   "pt": "Automático",
   "ru": "Автоматически"
  },
+ "输出 JSON": {
+  "en": "Output JSON",
+  "zh-Hant": "輸出 JSON",
+  "ja": "JSON で出力",
+  "ko": "JSON으로 출력",
+  "de": "JSON ausgeben",
+  "fr": "Sortie JSON",
+  "es": "Salida JSON",
+  "pt": "Saída JSON",
+  "ru": "Вывод в JSON"
+ },
+ "达到用量上限": {
+  "en": "Usage limit reached",
+  "zh-Hant": "達到用量上限",
+  "ja": "使用上限に到達",
+  "ko": "사용 한도 도달",
+  "de": "Nutzungslimit erreicht",
+  "fr": "Limite atteinte",
+  "es": "Límite alcanzado",
+  "pt": "Limite atingido",
+  "ru": "Лимит исчерпан"
+ },
+ "达到用量上限，%@ 恢复": {
+  "en": "Usage limit reached, resets at %@",
+  "zh-Hant": "達到用量上限，%@ 恢復",
+  "ja": "使用上限に到達、%@ に回復",
+  "ko": "사용 한도 도달, %@에 재설정",
+  "de": "Nutzungslimit erreicht, zurückgesetzt um %@",
+  "fr": "Limite atteinte, réinitialisation à %@",
+  "es": "Límite alcanzado, se restablece a las %@",
+  "pt": "Limite atingido, reinicia às %@",
+  "ru": "Лимит исчерпан, сброс в %@"
+ },
+ "运行": {
+  "en": "Run",
+  "zh-Hant": "執行",
+  "ja": "実行",
+  "ko": "실행",
+  "de": "Ausführen",
+  "fr": "Exécuter",
+  "es": "Ejecutar",
+  "pt": "Executar",
+  "ru": "Запустить"
+ },
+ "运行「%@」？": {
+  "en": "Run \"%@\"?",
+  "zh-Hant": "執行「%@」？",
+  "ja": "「%@」を実行しますか？",
+  "ko": "‘%@’을(를) 실행할까요?",
+  "de": "„%@“ ausführen?",
+  "fr": "Exécuter « %@ » ?",
+  "es": "¿Ejecutar «%@»?",
+  "pt": "Executar \"%@\"?",
+  "ru": "Запустить «%@»?"
+ },
+ "运行一项系统维护": {
+  "en": "Run a maintenance task",
+  "zh-Hant": "執行一項系統維護",
+  "ja": "メンテナンスを実行",
+  "ko": "유지 관리 실행",
+  "de": "Wartungsaufgabe ausführen",
+  "fr": "Exécuter une tâche de maintenance",
+  "es": "Ejecutar una tarea de mantenimiento",
+  "pt": "Executar uma tarefa de manutenção",
+  "ru": "Выполнить задачу обслуживания"
+ },
  "运行中": {
   "en": "Running",
   "zh-Hant": "執行中",
@@ -2936,16 +5554,16 @@
   "pt": "Em execução",
   "ru": "Работает"
  },
- "运行它自带的卸载程序，再把留下的设置和数据一起清掉": {
-  "en": "Runs the app’s own uninstaller, then cleans up the settings and data it leaves behind",
-  "zh-Hant": "執行程式內建的解除安裝程式，再一併清除留下的設定和資料",
-  "ja": "アプリ付属のアンインストーラーを実行し、残った設定やデータもまとめて削除します",
-  "ko": "앱 자체 제거 프로그램을 실행한 다음, 남은 설정과 데이터까지 함께 정리합니다",
-  "de": "Führt das Deinstallationsprogramm der App aus und entfernt danach zurückgebliebene Einstellungen und Daten",
-  "fr": "Lance le programme de désinstallation de l’application, puis supprime les paramètres et données restants",
-  "es": "Ejecuta el desinstalador de la aplicación y luego borra la configuración y los datos que quedan",
-  "pt": "Executa o desinstalador do próprio aplicativo e depois limpa as configurações e os dados que ficaram para trás",
-  "ru": "Запускает собственный деинсталлятор программы, а затем удаляет оставшиеся настройки и данные"
+ "还没有扫描": {
+  "en": "Not scanned yet",
+  "zh-Hant": "還沒有掃描",
+  "ja": "まだスキャンしていません",
+  "ko": "아직 검사하지 않음",
+  "de": "Noch nicht gescannt",
+  "fr": "Pas encore analysé",
+  "es": "Aún sin analizar",
+  "pt": "Ainda não verificado",
+  "ru": "Ещё не сканировалось"
  },
  "还没有清理过": {
   "en": "Nothing cleaned yet",
@@ -2957,6 +5575,50 @@
   "es": "Aún no has limpiado nada",
   "pt": "Você ainda não limpou nada",
   "ru": "Очистка еще не выполнялась"
+ },
+ "还能用 %@": {
+  "en": "%@ remaining",
+  "zh-Hant": "還能用 %@",
+  "ja": "残り %@",
+  "ko": "%@ 남음",
+  "de": "Noch %@",
+  "fr": "%@ restantes",
+  "es": "Quedan %@",
+  "pt": "Restam %@",
+  "ru": "Осталось %@"
+ },
+ "这个版本的开发工具，删掉后要用时需要重新安装": {
+  "en": "This version of a developer tool; reinstall it if you need it again",
+  "zh-Hant": "這個版本的開發工具，刪掉後要用時需要重新安裝",
+  "ja": "このバージョンの開発ツールです。再び使うときは再インストールが必要です",
+  "ko": "이 버전의 개발 도구입니다. 다시 쓰려면 재설치해야 합니다",
+  "de": "Diese Version eines Entwicklerwerkzeugs; bei Bedarf neu installieren",
+  "fr": "Cette version d’un outil de développement ; réinstallez-la si besoin",
+  "es": "Esta versión de una herramienta de desarrollo; reinstálala si la necesitas",
+  "pt": "Esta versão de uma ferramenta de desenvolvimento; reinstale se precisar",
+  "ru": "Эта версия инструмента разработки; при необходимости установите заново"
+ },
+ "这个硬盘不是 NTFS 格式，不能透明压缩": {
+  "en": "This drive isn't NTFS, so it can't use transparent compression",
+  "zh-Hant": "這個硬碟不是 NTFS 格式，無法透明壓縮",
+  "ja": "このドライブは NTFS ではないため透過圧縮できません",
+  "ko": "이 드라이브는 NTFS가 아니어서 투명 압축을 쓸 수 없습니다",
+  "de": "Dieses Laufwerk ist nicht NTFS und unterstützt keine transparente Komprimierung",
+  "fr": "Ce disque n'est pas en NTFS et ne prend pas en charge la compression transparente",
+  "es": "Esta unidad no es NTFS y no admite compresión transparente",
+  "pt": "Esta unidade não é NTFS e não suporta compactação transparente",
+  "ru": "Этот диск не NTFS, прозрачное сжатие недоступно"
+ },
+ "这些是你下载或保存的安装包，默认都不勾选，请确认程序已经装好后再清理。删除的文件会移到回收站。": {
+  "en": "These are installers you downloaded or saved. None are checked by default; make sure the apps are installed before cleaning. Deleted files go to the Recycle Bin.",
+  "zh-Hant": "這些是你下載或儲存的安裝檔，預設都不勾選，請確認程式已經裝好後再清理。刪除的檔案會移到資源回收筒。",
+  "ja": "ダウンロードや保存したインストーラです。既定では未選択です。インストール済みか確認してから削除してください。削除したファイルはごみ箱へ移動します。",
+  "ko": "다운로드하거나 저장한 설치 파일입니다. 기본으로 선택되지 않으니 설치가 끝났는지 확인 후 정리하세요. 삭제한 파일은 휴지통으로 이동합니다.",
+  "de": "Das sind von dir geladene oder gespeicherte Installer. Keiner ist vorausgewählt; prüfe vorher, ob die Apps installiert sind. Gelöschtes kommt in den Papierkorb.",
+  "fr": "Ce sont des installeurs téléchargés ou enregistrés. Aucun n'est coché ; vérifiez que les apps sont installées avant de nettoyer. Les fichiers supprimés vont à la Corbeille.",
+  "es": "Son instaladores que descargaste o guardaste. Ninguno está marcado; confirma que las apps están instaladas antes de limpiar. Lo eliminado va a la Papelera.",
+  "pt": "São instaladores que você baixou ou salvou. Nenhum vem marcado; confirme que os apps estão instalados antes de limpar. Arquivos apagados vão para a Lixeira.",
+  "ru": "Это скачанные или сохранённые установщики. Ничего не выбрано; убедитесь, что программы установлены. Удалённые файлы попадают в корзину."
  },
  "这些是你自己下载的文件，默认都不勾选，请看清楚再选。删除的文件会移到回收站。": {
   "en": "These are files you downloaded yourself, so none are selected by default — check carefully before selecting. Deleted files go to the Recycle Bin.",
@@ -2980,6 +5642,28 @@
   "pt": "Esses itens foram mantidos como estavam e não foram excluídos.",
   "ru": "Эти объекты остались на месте и не были удалены."
  },
+ "这台设备的本地备份，删掉后无法恢复": {
+  "en": "This device’s local backup; it cannot be recovered once removed",
+  "zh-Hant": "這台裝置的本機備份，刪掉後無法復原",
+  "ja": "このデバイスのローカルバックアップです。削除すると復元できません",
+  "ko": "이 기기의 로컬 백업입니다. 지우면 복구할 수 없습니다",
+  "de": "Das lokale Backup dieses Geräts; nach dem Löschen nicht wiederherstellbar",
+  "fr": "Sauvegarde locale de cet appareil ; irrécupérable une fois supprimée",
+  "es": "La copia local de este dispositivo; no se puede recuperar tras eliminarla",
+  "pt": "O backup local deste dispositivo; não pode ser recuperado depois de removido",
+  "ru": "Локальная резервная копия устройства; после удаления её не вернуть"
+ },
+ "这周的变化": {
+  "en": "This week’s changes",
+  "zh-Hant": "這週的變化",
+  "ja": "今週の変化",
+  "ko": "이번 주 변화",
+  "de": "Änderungen dieser Woche",
+  "fr": "Changements de la semaine",
+  "es": "Cambios de esta semana",
+  "pt": "Mudanças desta semana",
+  "ru": "Изменения за неделю"
+ },
  "这里没有需要清理的东西": {
   "en": "Nothing to clean here",
   "zh-Hant": "這裡沒有需要清理的項目",
@@ -2990,6 +5674,17 @@
   "es": "No hay nada que limpiar aquí",
   "pt": "Não há nada para limpar aqui",
   "ru": "Здесь нечего очищать"
+ },
+ "连同留下的设置一起清掉": {
+  "en": "Removes leftover settings too",
+  "zh-Hant": "連同留下的設定一起清掉",
+  "ja": "残った設定もまとめて削除",
+  "ko": "남은 설정까지 함께 제거",
+  "de": "Entfernt auch Reste",
+  "fr": "Supprime aussi les restes",
+  "es": "También elimina los restos",
+  "pt": "Remove também as sobras",
+  "ru": "Удаляет и остатки"
  },
  "退出": {
   "en": "Quit",
@@ -3002,6 +5697,17 @@
   "pt": "Encerrar",
   "ru": "Завершить"
  },
+ "选中了 %@ 项超过 %@ 天没动过的": {
+  "en": "Selected %@ items untouched for over %@ days",
+  "zh-Hant": "選取了 %@ 項超過 %@ 天沒動過的",
+  "ja": "%@ 日以上変更のない %@ 項目を選択しました",
+  "ko": "%@일 넘게 변경 없는 %@개를 선택했습니다",
+  "de": "%@ Einträge ausgewählt, die seit über %@ Tagen unverändert sind",
+  "fr": "%@ éléments inchangés depuis plus de %@ jours sélectionnés",
+  "es": "Seleccionados %@ elementos sin cambios desde hace más de %@ días",
+  "pt": "%@ itens sem alterações há mais de %@ dias selecionados",
+  "ru": "Выбрано: %@ — без изменений более %@ дн."
+ },
  "选择左边的程序": {
   "en": "Select an app on the left",
   "zh-Hant": "選擇左邊的程式",
@@ -3012,6 +5718,39 @@
   "es": "Selecciona una aplicación a la izquierda",
   "pt": "Selecione um aplicativo à esquerda",
   "ru": "Выберите программу слева"
+ },
+ "选闲置的…": {
+  "en": "Select idle…",
+  "zh-Hant": "選閒置的…",
+  "ja": "未使用のものを選択…",
+  "ko": "안 쓰는 항목 선택…",
+  "de": "Ungenutzte wählen…",
+  "fr": "Sélectionner inutilisés…",
+  "es": "Seleccionar sin uso…",
+  "pt": "Selecionar sem uso…",
+  "ru": "Выбрать неиспользуемые…"
+ },
+ "速度上限只有 %@%，可能是太热或电源模式在省电": {
+  "en": "Speed is capped at %@%, likely from heat or a power-saving mode",
+  "zh-Hant": "速度上限只有 %@%，可能是太熱或電源模式在省電",
+  "ja": "速度上限が %@% です。熱か省電力モードの可能性",
+  "ko": "속도 상한이 %@%입니다. 과열이나 절전 모드 때문일 수 있습니다",
+  "de": "Takt auf %@ % begrenzt, wohl wegen Hitze oder Energiesparmodus",
+  "fr": "Vitesse limitée à %@ %, sans doute à cause de la chaleur ou du mode économie d'énergie",
+  "es": "Velocidad limitada al %@ %, probablemente por calor o modo de ahorro",
+  "pt": "Velocidade limitada a %@%, provavelmente por calor ou modo de economia",
+  "ru": "Частота ограничена %@%, вероятно из-за нагрева или режима энергосбережения"
+ },
+ "重启资源管理器": {
+  "en": "Restart Explorer",
+  "zh-Hant": "重新啟動檔案總管",
+  "ja": "エクスプローラーを再起動",
+  "ko": "탐색기 다시 시작",
+  "de": "Explorer neu starten",
+  "fr": "Redémarrer l'Explorateur",
+  "es": "Reiniciar el Explorador",
+  "pt": "Reiniciar o Explorador",
+  "ru": "Перезапустить Проводник"
  },
  "重复文件": {
   "en": "Duplicate Files",
@@ -3034,6 +5773,17 @@
   "es": "Duplicados",
   "pt": "Duplicados",
   "ru": "Дубли"
+ },
+ "重新启动桌面、任务栏和资源管理器，刷新图标、托盘和卡住的窗口；打开的文件夹窗口会关掉": {
+  "en": "Restarts the desktop, taskbar and Explorer to refresh icons, the tray and stuck windows; open folder windows will close",
+  "zh-Hant": "重新啟動桌面、工作列和檔案總管，重新整理圖示、通知區域和卡住的視窗；開啟的資料夾視窗會關閉",
+  "ja": "デスクトップ、タスクバー、エクスプローラーを再起動して表示を更新します。開いているフォルダは閉じます",
+  "ko": "바탕 화면, 작업 표시줄, 탐색기를 다시 시작해 아이콘과 멈춘 창을 새로 고칩니다. 열린 폴더 창은 닫힙니다",
+  "de": "Startet Desktop, Taskleiste und Explorer neu, um Symbole, Infobereich und hängende Fenster zu erneuern; offene Ordnerfenster schließen sich",
+  "fr": "Redémarre le bureau, la barre des tâches et l'Explorateur pour rafraîchir icônes, zone de notification et fenêtres bloquées ; les dossiers ouverts se ferment",
+  "es": "Reinicia el escritorio, la barra de tareas y el Explorador para refrescar iconos, el área de notificación y ventanas bloqueadas; se cierran las carpetas abiertas",
+  "pt": "Reinicia a área de trabalho, a barra de tarefas e o Explorador para atualizar ícones, a área de notificação e janelas travadas; pastas abertas serão fechadas",
+  "ru": "Перезапускает рабочий стол, панель задач и Проводник, обновляя значки и зависшие окна; открытые папки закроются"
  },
  "重新扫描": {
   "en": "Rescan",
@@ -3068,6 +5818,50 @@
   "pt": "Recalcular",
   "ru": "Пересчитать"
  },
+ "重置 Microsoft Store 缓存": {
+  "en": "Reset Microsoft Store cache",
+  "zh-Hant": "重設 Microsoft Store 快取",
+  "ja": "Microsoft Store のキャッシュをリセット",
+  "ko": "Microsoft Store 캐시 재설정",
+  "de": "Microsoft Store-Cache zurücksetzen",
+  "fr": "Réinitialiser le cache du Microsoft Store",
+  "es": "Restablecer la caché de Microsoft Store",
+  "pt": "Redefinir o cache da Microsoft Store",
+  "ru": "Сбросить кэш Microsoft Store"
+ },
+ "重置缩略图缓存": {
+  "en": "Reset thumbnail cache",
+  "zh-Hant": "重設縮圖快取",
+  "ja": "サムネイルキャッシュをリセット",
+  "ko": "미리보기 캐시 재설정",
+  "de": "Miniaturcache zurücksetzen",
+  "fr": "Réinitialiser le cache des miniatures",
+  "es": "Restablecer caché de miniaturas",
+  "pt": "Redefinir cache de miniaturas",
+  "ru": "Сбросить кэш эскизов"
+ },
+ "防休眠": {
+  "en": "Keep Awake",
+  "zh-Hant": "防休眠",
+  "ja": "スリープ防止",
+  "ko": "잠자기 방지",
+  "de": "Wach halten",
+  "fr": "Rester éveillé",
+  "es": "Mantener activo",
+  "pt": "Manter ativo",
+  "ru": "Не спать"
+ },
+ "防休眠、擦屏、演示模式和息屏": {
+  "en": "Keep awake, clean screen, presentation mode and screen off",
+  "zh-Hant": "防睡眠、擦螢幕、簡報模式和關閉螢幕",
+  "ja": "スリープ防止、画面クリーニング、プレゼンモード、画面オフ",
+  "ko": "잠자기 방지, 화면 청소, 프레젠테이션 모드, 화면 끄기",
+  "de": "Wachhalten, Bildschirm reinigen, Präsentationsmodus und Bildschirm aus",
+  "fr": "Rester éveillé, nettoyer l'écran, mode présentation et écran éteint",
+  "es": "Mantener activo, limpiar pantalla, modo presentación y apagar pantalla",
+  "pt": "Manter ativo, limpar tela, modo apresentação e desligar tela",
+  "ru": "«Не засыпать», протирка экрана, режим презентации и выключение экрана"
+ },
  "隐藏悬浮窗": {
   "en": "Hide Floating Widget",
   "zh-Hant": "隱藏懸浮窗",
@@ -3078,6 +5872,17 @@
   "es": "Ocultar widget flotante",
   "pt": "Ocultar widget flutuante",
   "ru": "Скрыть плавающий виджет"
+ },
+ "隐藏桌面图标，同时防休眠。适合共享屏幕或投影。关掉时恢复桌面图标": {
+  "en": "Hides desktop icons and keeps the PC awake, for screen sharing or projecting. Icons come back when you turn it off",
+  "zh-Hant": "隱藏桌面圖示，同時防睡眠。適合分享螢幕或投影。關掉時恢復桌面圖示",
+  "ja": "デスクトップアイコンを隠し、スリープも防止。画面共有や投影向け。オフにするとアイコンが戻ります",
+  "ko": "바탕 화면 아이콘을 숨기고 절전을 막습니다. 화면 공유나 프로젝터용. 끄면 아이콘이 돌아옵니다",
+  "de": "Blendet Desktopsymbole aus und hält den PC wach – für Bildschirmfreigabe oder Beamer. Symbole kehren beim Ausschalten zurück",
+  "fr": "Masque les icônes du bureau et empêche la veille, pour partager l'écran ou projeter. Les icônes reviennent à la désactivation",
+  "es": "Oculta los iconos del escritorio y evita la suspensión, para compartir pantalla o proyectar. Vuelven al desactivarlo",
+  "pt": "Oculta os ícones da área de trabalho e evita a suspensão, para compartilhar a tela ou projetar. Voltam ao desativar",
+  "ru": "Скрывает значки рабочего стола и не даёт ПК уснуть — для показа экрана. Значки вернутся при выключении"
  },
  "需要「释放内存」吗？": {
   "en": "Do You Need to “Free Up Memory”?",
@@ -3101,6 +5906,17 @@
   "pt": "Sem acesso",
   "ru": "Нет доступа"
  },
+ "需要时在 Android Studio 里重新下载": {
+  "en": "Download it again in Android Studio when needed",
+  "zh-Hant": "需要時在 Android Studio 裡重新下載",
+  "ja": "必要なら Android Studio で再ダウンロードします",
+  "ko": "필요하면 Android Studio에서 다시 내려받습니다",
+  "de": "Bei Bedarf in Android Studio neu laden",
+  "fr": "Retéléchargez-la dans Android Studio au besoin",
+  "es": "Vuelve a descargarla en Android Studio si la necesitas",
+  "pt": "Baixe de novo no Android Studio quando precisar",
+  "ru": "При необходимости скачайте снова в Android Studio"
+ },
  "需要管理员权限": {
   "en": "Requires administrator access",
   "zh-Hant": "需要管理者權限",
@@ -3112,6 +5928,17 @@
   "pt": "Requer permissão de administrador",
   "ru": "Нужны права администратора"
  },
+ "项目": {
+  "en": "Projects",
+  "zh-Hant": "專案",
+  "ja": "プロジェクト",
+  "ko": "프로젝트",
+  "de": "Projekte",
+  "fr": "Projets",
+  "es": "Proyectos",
+  "pt": "Projetos",
+  "ru": "Проекты"
+ },
  "项目里的 node_modules、.venv、bin/obj、target 等文件夹，需要时能重新安装、重新编译": {
   "en": "Folders like node_modules, .venv, bin/obj and target in your projects, which can be reinstalled or rebuilt when needed",
   "zh-Hant": "專案裡的 node_modules、.venv、bin/obj、target 等資料夾，需要時可以重新安裝、重新編譯",
@@ -3122,6 +5949,83 @@
   "es": "Carpetas como node_modules, .venv, bin/obj y target de tus proyectos, que se pueden reinstalar o recompilar cuando haga falta",
   "pt": "Pastas como node_modules, .venv, bin/obj e target dos seus projetos, que podem ser reinstaladas ou recompiladas quando necessário",
   "ru": "Папки node_modules, .venv, bin/obj, target и другие в проектах; при необходимости их можно установить или собрать заново"
+ },
+ "预览：会把 %@ 项（%@）移到回收站。加 --yes 才会真的清理": {
+  "en": "Preview: %@ items (%@) would go to the Recycle Bin. Add --yes to clean",
+  "zh-Hant": "預覽：會把 %@ 項（%@）移到資源回收筒。加 --yes 才會真的清理",
+  "ja": "プレビュー：%@ 項目（%@）をごみ箱へ移動します。--yes で実行",
+  "ko": "미리보기: %@개 항목(%@)을 휴지통으로 이동합니다. --yes를 붙이면 실행",
+  "de": "Vorschau: %@ Elemente (%@) kämen in den Papierkorb. Mit --yes ausführen",
+  "fr": "Aperçu : %@ éléments (%@) iraient à la Corbeille. Ajoutez --yes pour nettoyer",
+  "es": "Vista previa: %@ elementos (%@) irían a la Papelera. Añade --yes para limpiar",
+  "pt": "Pré-visualização: %@ itens (%@) iriam para a Lixeira. Adicione --yes para limpar",
+  "ru": "Просмотр: %@ элем. (%@) будут перемещены в корзину. Добавьте --yes для очистки"
+ },
+ "预览：会运行 %@。加 --yes 才会运行": {
+  "en": "Preview: would run %@. Add --yes to run it",
+  "zh-Hant": "預覽：會執行 %@。加 --yes 才會執行",
+  "ja": "プレビュー：%@ を実行します。--yes で実行",
+  "ko": "미리보기: %@ 실행. --yes를 붙이면 실행",
+  "de": "Vorschau: würde %@ ausführen. Mit --yes ausführen",
+  "fr": "Aperçu : exécuterait %@. Ajoutez --yes pour lancer",
+  "es": "Vista previa: ejecutaría %@. Añade --yes para ejecutarlo",
+  "pt": "Pré-visualização: executaria %@. Adicione --yes para executar",
+  "ru": "Просмотр: будет выполнено %@. Добавьте --yes для запуска"
+ },
+ "马上关掉显示器，电脑继续运行。动一下鼠标或按任意键就会亮": {
+  "en": "Turns the display off right away while the PC keeps running. Move the mouse or press any key to wake it",
+  "zh-Hant": "馬上關閉顯示器，電腦繼續執行。動一下滑鼠或按任意鍵就會亮",
+  "ja": "すぐにディスプレイをオフにし、PC は動作を続けます。マウスを動かすかキーを押すと点灯",
+  "ko": "PC는 계속 실행되고 디스플레이만 바로 끕니다. 마우스를 움직이거나 키를 누르면 켜집니다",
+  "de": "Schaltet den Bildschirm sofort aus, der PC läuft weiter. Maus bewegen oder Taste drücken zum Aufwecken",
+  "fr": "Éteint l'écran tout de suite, le PC continue de tourner. Bougez la souris ou appuyez sur une touche pour le rallumer",
+  "es": "Apaga la pantalla al instante mientras el PC sigue funcionando. Mueve el ratón o pulsa una tecla para encenderla",
+  "pt": "Desliga a tela na hora e o PC continua funcionando. Mova o mouse ou pressione uma tecla para acender",
+  "ru": "Сразу гасит дисплей, ПК продолжает работать. Пошевелите мышью или нажмите клавишу"
+ },
+ "麦克风和摄像头": {
+  "en": "Microphone & camera",
+  "zh-Hant": "麥克風和相機",
+  "ja": "マイクとカメラ",
+  "ko": "마이크 및 카메라",
+  "de": "Mikrofon & Kamera",
+  "fr": "Micro et caméra",
+  "es": "Micrófono y cámara",
+  "pt": "Microfone e câmera",
+  "ru": "Микрофон и камера"
+ },
+ "麦克风和摄像头正在使用": {
+  "en": "Microphone and camera are in use",
+  "zh-Hant": "麥克風和相機正在使用",
+  "ja": "マイクとカメラが使用中です",
+  "ko": "마이크와 카메라가 사용 중입니다",
+  "de": "Mikrofon und Kamera sind aktiv",
+  "fr": "Le micro et la caméra sont utilisés",
+  "es": "El micrófono y la cámara están en uso",
+  "pt": "Microfone e câmera estão em uso",
+  "ru": "Микрофон и камера используются"
+ },
+ "麦克风和摄像头都没在用": {
+  "en": "Microphone and camera are not in use",
+  "zh-Hant": "麥克風和相機都沒在使用",
+  "ja": "マイクもカメラも使われていません",
+  "ko": "마이크와 카메라 모두 사용 중이 아닙니다",
+  "de": "Mikrofon und Kamera sind inaktiv",
+  "fr": "Ni le micro ni la caméra ne sont utilisés",
+  "es": "Ni el micrófono ni la cámara están en uso",
+  "pt": "Microfone e câmera não estão em uso",
+  "ru": "Микрофон и камера не используются"
+ },
+ "麦克风正在使用": {
+  "en": "Microphone is in use",
+  "zh-Hant": "麥克風正在使用",
+  "ja": "マイクが使用中です",
+  "ko": "마이크가 사용 중입니다",
+  "de": "Mikrofon ist aktiv",
+  "fr": "Le micro est utilisé",
+  "es": "El micrófono está en uso",
+  "pt": "O microfone está em uso",
+  "ru": "Микрофон используется"
  },
  "默认移到回收站，后悔了还能拿回来": {
   "en": "Items go to the Recycle Bin by default, so you can get them back if you change your mind",

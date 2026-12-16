@@ -24,28 +24,32 @@ public partial class MainWindow : Window
         Closing += OnClosing;
         ShowPage();
         PreviewKeyDown += OnKey;
+        vm.WindowActive = () => IsActive;
     }
 
-    /// <summary>真的关掉 (换语言重建、退出). 否则悬浮窗开着时, 关主窗口只是藏起来, 悬浮窗继续工作</summary>
+    /// <summary>真的关掉 (换语言重建、退出). 否则悬浮窗或托盘图标开着时, 关主窗口只是藏起来, 它们继续工作</summary>
     public bool ForceClose { get; set; }
 
     void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
-        if (ForceClose || !((App)Application.Current).FloatShown) return;
+        var app = (App)Application.Current;
+        if (ForceClose || !(app.FloatShown || app.TrayShown)) return;
         e.Cancel = true;
         Hide();
     }
 
+    static readonly Section[] Order =
+        [Section.Home, Section.Clean, Section.Uninstall, Section.Startup, Section.Duplicates, Section.Space, Section.Maintenance, Section.Memory, Section.Utilities];
+
     void OnKey(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Z && Keyboard.Modifiers == ModifierKeys.Control && vm.ToastUndo is { } id)
+        if (Keyboard.Modifiers != ModifierKeys.Control) return;
+        if (e.Key == Key.Z && vm.ToastUndo is { } id) { _ = vm.Undo(id); e.Handled = true; }
+        else if (e.Key == Key.R) { _ = vm.ScanFull(); e.Handled = true; }
+        else if (e.Key is >= Key.D1 and <= Key.D9 or >= Key.NumPad1 and <= Key.NumPad9)
         {
-            _ = vm.Undo(id);
-            e.Handled = true;
-        }
-        if (e.Key == Key.R && Keyboard.Modifiers == ModifierKeys.Control)
-        {
-            _ = vm.ScanFull();
+            int n = e.Key >= Key.NumPad1 ? e.Key - Key.NumPad1 : e.Key - Key.D1;
+            vm.Page = Order[n];
             e.Handled = true;
         }
     }
@@ -54,27 +58,32 @@ public partial class MainWindow : Window
 
     void BuildRail()
     {
+        AddRail(Section.Home, "", L("概览"), "", "rail-home");
         AddRail(Section.Clean, "", L("清理"), nameof(MainVm.RailCleanText), "rail-clean");
         AddRail(Section.Uninstall, "", L("卸载"), "Uninstall.RailText", "rail-uninstall");
         AddRail(Section.Startup, "", L("启动项"), "Startup.RailText", "rail-startup");
         AddRail(Section.Duplicates, "", L("重复项"), "Dups.RailText", "rail-duplicates");
         AddRail(Section.Space, "", L("空间"), nameof(MainVm.DiskFreeText), "rail-space");
-        AddRail(Section.Memory, "", L("内存"), "Memory.RailText", "rail-memory");
+        AddRail(Section.Maintenance, "", L("维护"), "", "rail-maintenance");
+        AddRail(Section.Memory, "", L("监控"), "Memory.MonitorRailText", "rail-memory");
+        AddRail(Section.Utilities, "", L("工具"), "Utilities.RailText", "rail-utilities");
     }
 
     void AddRail(Section section, string glyph, string title, string subPath, string automationId)
     {
-        var icon = new TextBlock { Text = glyph, FontSize = 19, Height = 24 };
+        var indicator = new Border { Width = 3, Height = 16, CornerRadius = new CornerRadius(1.5), Margin = new Thickness(0, 0, 9, 0), Background = Brushes.Transparent };
+        var icon = new TextBlock { Text = glyph, FontSize = 15, Width = 22, VerticalAlignment = VerticalAlignment.Center };
         icon.SetResourceReference(StyleProperty, "Tidy.Glyph");
-        var name = new TextBlock { Text = title, FontSize = 11.5, TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(2, 2, 2, 0) };
-        var sub = new TextBlock { FontSize = 9.5, TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Opacity = 0.8 };
-        sub.SetBinding(TextBlock.TextProperty, new Binding(subPath));
-        var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        stack.Children.Add(icon);
-        stack.Children.Add(name);
-        stack.Children.Add(sub);
-        var border = new Border { Width = 72, Height = 62, CornerRadius = new CornerRadius(10), Child = stack, Background = Brushes.Transparent };
-        var b = new Button { Content = border, Margin = new Thickness(0, 2, 0, 2), HorizontalAlignment = HorizontalAlignment.Center, ToolTip = title };
+        var name = new TextBlock { Text = title, FontSize = 13, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        var sub = new TextBlock { FontSize = 11, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 76, Margin = new Thickness(6, 0, 0, 0) };
+        if (subPath.Length > 0) sub.SetBinding(TextBlock.TextProperty, new Binding(subPath));
+        sub.SetResourceReference(TextBlock.ForegroundProperty, "Tidy.Text3");
+        var row = new DockPanel { LastChildFill = true };
+        DockPanel.SetDock(indicator, Dock.Left); DockPanel.SetDock(icon, Dock.Left); DockPanel.SetDock(sub, Dock.Right);
+        row.Children.Add(indicator); row.Children.Add(icon); row.Children.Add(sub); row.Children.Add(name);
+        var border = new Border { Height = 36, CornerRadius = new CornerRadius(9), Child = row, Background = Brushes.Transparent, Padding = new Thickness(0, 0, 10, 0) };
+        int n = Array.IndexOf(Order, section) + 1;
+        var b = new Button { Content = border, Margin = new Thickness(0, 1, 0, 1), HorizontalContentAlignment = HorizontalAlignment.Stretch, ToolTip = $"{title}  (Ctrl+{n})" };
         b.SetResourceReference(StyleProperty, "Tidy.Plain");
         AutomationPropertiesHelper.Set(b, automationId, title);
         b.Click += (_, _) => vm.Page = section;
@@ -89,19 +98,16 @@ public partial class MainWindow : Window
         foreach (var (section, b) in rail)
         {
             var border = (Border)b.Content;
+            var row = (DockPanel)border.Child;
             bool on = vm.Page == section;
-            if (on)
-            {
-                border.SetResourceReference(Border.BackgroundProperty, "Tidy.AccentSoft");
-                b.SetResourceReference(ForegroundProperty, "Tidy.Accent");
-            }
-            else
-            {
-                border.Background = Brushes.Transparent;
-                b.SetResourceReference(ForegroundProperty, "Tidy.Text2");
-            }
-            foreach (var t in ((StackPanel)border.Child).Children.OfType<TextBlock>())
-                t.SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.Accent" : "Tidy.Text2");
+            if (on) border.SetResourceReference(Border.BackgroundProperty, "Tidy.Card");
+            else border.Background = Brushes.Transparent;
+            var indicator = (Border)row.Children[0];
+            if (on) indicator.SetResourceReference(Border.BackgroundProperty, "Tidy.Gold"); else indicator.Background = Brushes.Transparent;
+            ((TextBlock)row.Children[1]).SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.Accent" : "Tidy.Text2");
+            var name = (TextBlock)row.Children[3];
+            name.SetResourceReference(TextBlock.ForegroundProperty, on ? "Tidy.Text" : "Tidy.Text2");
+            name.FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal;
         }
     }
 
@@ -118,7 +124,9 @@ public partial class MainWindow : Window
                 Section.Startup => new StartupView(vm),
                 Section.Duplicates => new DuplicatesView(vm),
                 Section.Space => new SpaceView(vm),
+                Section.Maintenance => new MaintenanceView(vm),
                 Section.Memory => new MemoryView(vm),
+                Section.Utilities => new UtilitiesView(vm),
                 _ => new HomeView(vm),
             };
             pages[vm.Page] = page;
@@ -130,7 +138,7 @@ public partial class MainWindow : Window
 
     void Logo_Click(object sender, RoutedEventArgs e) => vm.Page = Section.Home;
 
-    void Machine_Click(object sender, RoutedEventArgs e) => vm.Page = Section.Memory;
+    void Disk_Click(object sender, RoutedEventArgs e) => vm.Page = Section.Space;
 
     void Toast_Click(object sender, MouseButtonEventArgs e) => vm.HideToast();
 
@@ -143,45 +151,69 @@ public partial class MainWindow : Window
 
     // MARK: 设置菜单
 
+    MenuItem Toggle(string header, bool value, Action<bool> set, string? tip = null)
+    {
+        var item = new MenuItem { Header = header, IsCheckable = true, IsChecked = value, ToolTip = tip };
+        item.Click += (_, _) => set(item.IsChecked);
+        return item;
+    }
+
     void Settings_Click(object sender, RoutedEventArgs e)
     {
-        var menu = new ContextMenu { PlacementTarget = SettingsButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Right };
-        var direct = new MenuItem { Header = L("清理时直接删除（不经过回收站）"), IsCheckable = true, IsChecked = vm.Settings.DeleteDirectly };
-        direct.Click += (_, _) => vm.SetDeleteDirectly(direct.IsChecked);
-        menu.Items.Add(direct);
+        var s = vm.Settings;
+        var app = (App)Application.Current;
+        var menu = new ContextMenu { PlacementTarget = SettingsButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Top };
+
+        menu.Items.Add(Toggle(L("清理时直接删除（不经过回收站）"), s.DeleteDirectly, vm.SetDeleteDirectly));
         menu.Items.Add(new MenuItem { Header = L("下载和大文件永远只移到回收站"), IsEnabled = false });
+        menu.Items.Add(new Separator());
+
+        menu.Items.Add(Toggle(L("记住每次扫描的变化"), s.RememberChanges, vm.SetRemember, L("只记大小，用来显示哪里变大了。存在这台电脑上")));
+        menu.Items.Add(Toggle(L("空间不够时提醒"), s.LowSpaceAlert, on => { s.LowSpaceAlert = on; s.LowSpaceFired = false; vm.SaveSettings(); },
+                              L("系统盘剩余不到 20 GB（或 5%）时，从通知区域图标弹出提醒")));
+        menu.Items.Add(Toggle(L("每周总结"), s.WeeklySummary, on => { s.WeeklySummary = on; vm.SaveSettings(); },
+                              L("每周在后台扫描一次，告诉你可以腾出多少")));
+        menu.Items.Add(Toggle(L("每周自动清理放心删的项"), s.WeeklyAutoClean, on => { s.WeeklyAutoClean = on; if (on) s.WeeklySummary = true; vm.SaveSettings(); },
+                              L("只清理缓存这类放心删的项，移到回收站，可以撤销")));
+        menu.Items.Add(Toggle(L("扫描其他磁盘上的项目"), s.ExternalProjects, on => { s.ExternalProjects = on; ProjectJunk.IncludeOtherDrives = on; vm.SaveSettings(); }));
         menu.Items.Add(new Separator());
 
         var theme = new MenuItem { Header = L("外观") };
         foreach (var (code, label) in new[] { ("system", L("跟随系统")), ("light", L("白天模式")), ("dark", L("夜间模式")) })
         {
-            var item = new MenuItem { Header = label, IsCheckable = true, IsChecked = vm.Settings.Theme == code };
-            item.Click += (_, _) => { vm.Settings.Theme = code; vm.SaveSettings(); ThemeManager.Apply(code); };
+            var item = new MenuItem { Header = label, IsCheckable = true, IsChecked = s.Theme == code };
+            item.Click += (_, _) => { s.Theme = code; vm.SaveSettings(); ThemeManager.Apply(code); };
             theme.Items.Add(item);
         }
         menu.Items.Add(theme);
-        var app = (App)Application.Current;
-        var floating = new MenuItem { Header = L("显示悬浮窗"), IsCheckable = true, IsChecked = app.FloatShown };
-        floating.Click += (_, _) => app.SetFloat(floating.IsChecked);
-        menu.Items.Add(floating);
+        menu.Items.Add(Toggle(L("在任务栏通知区域显示图标"), app.TrayShown, on => app.SetTray(on)));
+        menu.Items.Add(Toggle(L("显示 AI 编程助手用量"), s.ShowAgentUsage, on => { s.ShowAgentUsage = on; vm.SaveSettings(); if (on) _ = vm.Memory.RefreshAgents(); },
+                              L("读取 Claude Code、Codex、Gemini 在这台电脑上的会话记录，只在本机统计")));
+        menu.Items.Add(Toggle(L("显示悬浮窗"), app.FloatShown, on => app.SetFloat(on)));
 
         // 「语言」后面总带上英文 Language, 看不懂当前语言的人也能找到
         var lang = new MenuItem { Header = Loc.Language == "en" ? "Language" : L("语言") + " · Language" };
-        var sys = new MenuItem { Header = L("跟随系统"), IsCheckable = true, IsChecked = vm.Settings.Language == Loc.System };
-        sys.Click += (_, _) => ((App)Application.Current).ChangeLanguage(Loc.System);
+        var sys = new MenuItem { Header = L("跟随系统"), IsCheckable = true, IsChecked = s.Language == Loc.System };
+        sys.Click += (_, _) => app.ChangeLanguage(Loc.System);
         lang.Items.Add(sys);
         lang.Items.Add(new Separator());
         foreach (var (code, name) in Loc.Supported)
         {
-            var item = new MenuItem { Header = name, IsCheckable = true, IsChecked = vm.Settings.Language == code };
-            item.Click += (_, _) => ((App)Application.Current).ChangeLanguage(code);
+            var item = new MenuItem { Header = name, IsCheckable = true, IsChecked = s.Language == code };
+            item.Click += (_, _) => app.ChangeLanguage(code);
             lang.Items.Add(item);
         }
         menu.Items.Add(lang);
         menu.Items.Add(new Separator());
-        var about = new MenuItem { Header = L("关于 Toolula Trim") };
-        about.Click += (_, _) => vm.Show($"Toolula Trim {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · {Environment.OSVersion.VersionString}");
+        var site = new MenuItem { Header = L("访问网站") };
+        site.Click += (_, _) => ShellUtil.Open("https://github.com/Luymnfield/toolula-trim-windows");
+        menu.Items.Add(site);
+        var about = new MenuItem { Header = L("关于 Spacious") };
+        about.Click += (_, _) => vm.Show($"Spacious {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · {Environment.OSVersion.VersionString}");
         menu.Items.Add(about);
+        var quit = new MenuItem { Header = L("退出") };
+        quit.Click += (_, _) => app.Quit();
+        menu.Items.Add(quit);
         menu.IsOpen = true;
     }
 }

@@ -6,8 +6,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- 在 Mac / Linux 上也能编译 Windows 程序 (只编译, 不运行) -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <Version>1.1.8</Version>
+    <Version>1.5.0</Version>
     <Company>Toolula</Company>
-    <Product>Toolula Trim</Product>
+    <Product>Spacious</Product>
   </PropertyGroup>
 </Project>

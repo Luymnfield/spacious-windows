@@ -76,6 +76,8 @@ public static class Scanner
             CategoryKind.Logs => Logs(),
             CategoryKind.Developer => Developer(),
             CategoryKind.Projects => ProjectJunk.Scan(),
+            CategoryKind.SystemData => SystemData.Scan(),
+            CategoryKind.Installers => Installers(),
             CategoryKind.Browser => Browser(ctx),
             CategoryKind.Downloads => Downloads(ctx),
             CategoryKind.RecycleBin => RecycleBinItems(),
@@ -238,6 +240,62 @@ public static class Scanner
 
     static DateTime Max(DateTime a, DateTime b) => a > b ? a : b;
 
+    // MARK: 安装包
+
+    /// <summary>一定是安装包的类型</summary>
+    public static readonly HashSet<string> InstallerExts = new(StringComparer.OrdinalIgnoreCase)
+        { ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".iso" };
+
+    /// <summary>找安装包的位置: 下载、桌面、文档、公用下载</summary>
+    public static List<string> InstallerDirs() =>
+    [
+        Env.Downloads, Env.Desktop, Path.Combine(Env.UserProfile, "Documents"),
+        Path.Combine(Path.GetDirectoryName(Env.UserProfile) ?? Env.UserProfile, "Public", "Downloads"),
+    ];
+
+    /// <summary>
+    /// 是不是安装包: .msi / .msix / .iso 等一定是; .exe 只有名字像安装程序时才算
+    /// (setup、install、x64、win64…), 不会把绿色版程序当成安装包
+    /// </summary>
+    public static bool IsInstaller(string path)
+    {
+        var name = Path.GetFileName(path);
+        var ext = Path.GetExtension(name);
+        if (InstallerExts.Contains(ext)) return true;
+        if (!string.Equals(ext, ".exe", Fs.Cmp)) return false;
+        var n = Path.GetFileNameWithoutExtension(name).ToLowerInvariant();
+        string[] hints = ["setup", "install", "-x64", "_x64", ".x64", "x64-", "win64", "win-x64", "-win", "_win", "amd64", "arm64", "redist"];
+        return hints.Any(n.Contains);
+    }
+
+    static ScanOutput Installers()
+    {
+        var cands = new List<Candidate>();
+        var seen = new HashSet<string>(Fs.PathComparer);
+        foreach (var dir in InstallerDirs().Where(Directory.Exists))
+        {
+            // 第一层和第二层 (例如 下载 / 软件 / xxx.msi)
+            var files = Fs.Children(dir).ToList();
+            files.AddRange(Fs.ChildDirs(dir).Where(d => !Fs.IsHidden(d)).SelectMany(Fs.Children));
+            foreach (var f in files)
+            {
+                if (!seen.Add(f) || Directory.Exists(f) || !IsInstaller(f)) continue;
+                try
+                {
+                    var a = File.GetAttributes(f);
+                    if ((a & Fs.CloudOnly) != 0 || (a & FileAttributes.ReparsePoint) != 0) continue;   // 只在云端的不读
+                }
+                catch (Exception) { continue; }
+                var t = Max(File.GetLastWriteTimeUtc(f), File.GetCreationTimeUtc(f));
+                int days = Math.Max(0, (int)(DateTime.UtcNow - t).TotalDays);
+                cands.Add(new Candidate([f], Path.GetFileName(f), false, f, IconPath: f, IdleDays: days,
+                                        Detail: L("%@ 天前 · %@", days, Env.Short(Path.GetDirectoryName(f)!))));
+            }
+        }
+        return new ScanOutput(Items(cands));
+    }
+
+
     // MARK: 回收站
 
     static ScanOutput RecycleBinItems()
@@ -313,7 +371,7 @@ public static class Scanner
     /// <summary>还没算大小的候选项</summary>
     public sealed record Candidate(List<string> Paths, string Name, bool Selected, string? DetailPath,
                                    CleanMode Mode = CleanMode.Normal, string? Id = null, string? Note = null,
-                                   string? Detail = null, string? IconPath = null);
+                                   string? Detail = null, string? IconPath = null, int? IdleDays = null);
 
     /// <summary>一次性并行算出所有候选项的大小, 去掉空的</summary>
     public static List<CleanItem> Items(List<Candidate> cands)
@@ -337,6 +395,8 @@ public static class Scanner
                 Detail = c.Detail ?? (c.DetailPath != null ? Env.Short(c.DetailPath) : ""),
                 Size = total,
                 Selected = c.Selected,
+                Safe = c.Selected,
+                IdleDays = c.IdleDays,
                 Note = c.Note,
                 IconPath = c.IconPath,
                 Mode = c.Mode,

@@ -3,89 +3,115 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Toolula.Tidy.App">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Margin="36,30,36,36" MaxWidth="1000">
-            <!-- 标题 + 电脑信息卡片 -->
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <Image Source="/Assets/logo.png" Width="84" Height="84" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
-                <StackPanel Grid.Column="1" Margin="20,0,16,0" VerticalAlignment="Center">
-                    <TextBlock Text="Toolula Trim" FontSize="32" FontWeight="Bold"/>
-                    <TextBlock Text="{local:T 先扫描给你看，确认了才清理，默认移到回收站}" Style="{StaticResource Tidy.Secondary}" Margin="0,4,0,6"/>
-                    <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="8" Height="8" Fill="{DynamicResource Tidy.Good}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBlock Text="{Binding StatusText}" Style="{StaticResource Tidy.Secondary}"/>
-                    </StackPanel>
-                </StackPanel>
-                <Button Grid.Column="2" Style="{StaticResource Tidy.Plain}" Click="Machine_Click" Width="380">
-                    <Border Style="{StaticResource Tidy.CardBox}" Padding="18,14">
-                        <StackPanel>
-                            <TextBlock Text="{Binding MachineTitle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                            <TextBlock Text="{Binding MachineSub}" Style="{StaticResource Tidy.Caption}" Margin="0,2,0,0"/>
-                            <TextBlock Text="{Binding MachineOs}" Style="{StaticResource Tidy.Caption}" Margin="0,1,0,8"/>
-                            <DockPanel>
-                                <TextBlock Text="{local:T 内存}" FontSize="12"/>
-                                <TextBlock Text="{Binding MemText}" FontSize="12" HorizontalAlignment="Right" Foreground="{DynamicResource Tidy.Text2}"/>
-                            </DockPanel>
-                            <ProgressBar Height="6" Margin="0,4,0,8" Maximum="1" Value="{Binding Mem.UsedFraction, Mode=OneWay}"
-                                         Foreground="{DynamicResource Tidy.Warn}" Background="{DynamicResource Tidy.Track}" BorderThickness="0"/>
-                            <!-- 每个硬盘一行, 点一下打开它的空间地图 (HomeView.xaml.cs) -->
-                            <StackPanel x:Name="DiskList"/>
-                            <DockPanel>
-                                <TextBlock Text="{Binding PressureText}" FontSize="12"/>
-                                <TextBlock Text="{local:T 查看内存 ›}" FontSize="12" HorizontalAlignment="Right" Foreground="{DynamicResource Tidy.Text2}"/>
-                            </DockPanel>
+        <StackPanel Margin="32,26,32,32" MaxWidth="1040">
+            <!-- 标题: 概览 + 状态 + 内存压力 -->
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource Tidy.Plain}" Click="Machine_Click" VerticalAlignment="Center">
+                    <Border Background="{DynamicResource Tidy.Well}" CornerRadius="12" Padding="12,5">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource Tidy.Good}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <TextBlock Text="{Binding PressureText}" FontSize="12" Foreground="{DynamicResource Tidy.Text2}"/>
                         </StackPanel>
                     </Border>
                 </Button>
-            </Grid>
+                <StackPanel>
+                    <TextBlock Text="{local:T 概览}" Style="{StaticResource Tidy.H1}"/>
+                    <TextBlock Text="{Binding HeaderStatus}" Style="{StaticResource Tidy.Secondary}" Margin="0,3,0,0"/>
+                </StackPanel>
+            </DockPanel>
 
-            <!-- 可清理多少 + 一键清理 -->
-            <Border Margin="0,24,0,0" Padding="24" CornerRadius="16" Background="{DynamicResource Tidy.AccentSoft}"
-                    BorderBrush="{DynamicResource Tidy.Stroke}" BorderThickness="1">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Border Width="80" Height="80" CornerRadius="40" Background="{DynamicResource Tidy.Card}">
-                        <Grid>
-                            <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE945;" FontSize="32" Foreground="{DynamicResource Tidy.Accent}"
-                                       Visibility="{Binding IsScanning, Converter={StaticResource NotVis}}"/>
-                            <ProgressBar IsIndeterminate="True" Width="44" Height="4" VerticalAlignment="Center"
-                                         Visibility="{Binding IsScanning, Converter={StaticResource Vis}}"/>
-                        </Grid>
-                    </Border>
-                    <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding ScanTitle}" Style="{StaticResource Tidy.Secondary}"/>
-                        <TextBlock Text="{Binding JunkText}" FontSize="42" FontWeight="Bold"/>
-                        <TextBlock Text="{Binding SelectionText}" Style="{StaticResource Tidy.Secondary}"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                        <Button Style="{StaticResource Tidy.Primary}" MinWidth="150" Click="CleanAll_Click" IsEnabled="{Binding CanCleanAll}"
+            <!-- 可以腾出多少: 大数字 + 比例条 + 三档 -->
+            <Border Margin="0,20,0,0" Padding="26,22" Style="{StaticResource Tidy.CardBox}">
+                <StackPanel>
+                    <DockPanel>
+                        <Border DockPanel.Dock="Right" Style="{StaticResource Tidy.Badge}" VerticalAlignment="Top"
+                                Visibility="{Binding WeeklyText, Converter={StaticResource TextVis}}">
+                            <TextBlock Text="{Binding WeeklyText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Warn}"/>
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="{Binding HeroLabel}" Style="{StaticResource Tidy.Section}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <TextBlock Text="{Binding HeroText}" FontSize="46" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Display}"/>
+                                <ProgressBar IsIndeterminate="True" Width="60" Height="4" VerticalAlignment="Center" Margin="16,0,0,0"
+                                             Visibility="{Binding IsScanning, Converter={StaticResource Vis}}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                    <local:ProportionBar x:Name="Proportion" Height="8" Margin="0,12,0,16"/>
+                    <UniformGrid Columns="3" Margin="-6,0">
+                        <Button Style="{StaticResource Tidy.Plain}" Click="Safe_Click" Margin="6,0" AutomationProperties.AutomationId="tier-safe">
+                            <Border Background="{DynamicResource Tidy.Well}" CornerRadius="10" Padding="14,11">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{DynamicResource Tidy.Accent}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{local:T 放心删}" FontSize="12" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding SafeText}" FontSize="19" FontWeight="SemiBold" Margin="0,4,0,0" Foreground="{DynamicResource Tidy.Display}"/>
+                                    <TextBlock Text="{local:T 缓存和日志，会自动重新生成}" FontSize="11" Foreground="{DynamicResource Tidy.Text3}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                        <Button Style="{StaticResource Tidy.Plain}" Click="Review_Click" Margin="6,0" AutomationProperties.AutomationId="tier-review">
+                            <Border Background="{DynamicResource Tidy.Well}" CornerRadius="10" Padding="14,11">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{DynamicResource Tidy.Gold}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{local:T 看一眼再删}" FontSize="12" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding ReviewText}" FontSize="19" FontWeight="SemiBold" Margin="0,4,0,0" Foreground="{DynamicResource Tidy.Display}"/>
+                                    <TextBlock Text="{local:T 模型、旧版本、项目依赖，删了要重新下载}" FontSize="11" Foreground="{DynamicResource Tidy.Text3}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                        <Button Style="{StaticResource Tidy.Plain}" Click="Yours_Click" Margin="6,0" AutomationProperties.AutomationId="tier-yours">
+                            <Border Background="{DynamicResource Tidy.Well}" CornerRadius="10" Padding="14,11">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{DynamicResource Tidy.Mist}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{local:T 你自己的文件}" FontSize="12" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding YourText}" FontSize="19" FontWeight="SemiBold" Margin="0,4,0,0" Foreground="{DynamicResource Tidy.Display}"/>
+                                    <TextBlock Text="{local:T 下载、安装包、大文件，默认不勾选}" FontSize="11" Foreground="{DynamicResource Tidy.Text3}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                    </UniformGrid>
+                    <DockPanel Margin="0,18,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Tidy.Primary}" MinWidth="150" Click="CleanAll_Click" IsEnabled="{Binding CanCleanAll}"
                                 AutomationProperties.AutomationId="home-clean">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE945;" Margin="0,0,8,0"/>
-                                <TextBlock Text="{local:T 清理所选}"/>
+                                <TextBlock Text="{Binding CleanButtonText}"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource Tidy.Button}" MinWidth="150" Margin="0,10,0,0" Padding="18,8" Click="FullScan_Click"
-                                IsEnabled="{Binding IsScanning, Converter={x:Static local:Negate.Instance}}" AutomationProperties.AutomationId="home-scan">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE72C;" Margin="0,0,8,0"/>
-                                <TextBlock Text="{local:T 全面扫描}"/>
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-                </Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Tidy.Button}" Padding="16,8" Click="FullScan_Click"
+                                    IsEnabled="{Binding IsScanning, Converter={x:Static local:Negate.Instance}}" AutomationProperties.AutomationId="home-scan">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE72C;" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{local:T 全面扫描}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="FreeUpButton" Style="{StaticResource Tidy.Button}" Padding="16,8" Margin="8,0,0,0" Click="FreeUp_Click"
+                                    IsEnabled="{Binding AnyScanned}" AutomationProperties.AutomationId="home-free-up">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{local:T 腾出空间…}"/>
+                                    <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE70D;" FontSize="10" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Text="{Binding SelectionText}" Style="{StaticResource Tidy.Caption}" Margin="0,8,0,0"/>
+                </StackPanel>
             </Border>
 
+            <!-- 工具 -->
+            <TextBlock Text="{local:T 工具}" Style="{StaticResource Tidy.Section}" Margin="2,24,0,0"/>
+            <UniformGrid x:Name="Tools" Columns="3" Margin="-6,6,-6,0"/>
+
+            <TextBlock Text="{local:T 清理项目}" Style="{StaticResource Tidy.Section}" Margin="2,18,0,0"/>
             <!-- 卡片 -->
-            <UniformGrid x:Name="Cards" Columns="2" Margin="-8,16,-8,0"/>
+            <UniformGrid x:Name="Cards" Columns="2" Margin="-8,4,-8,0"/>
 
             <!-- 清理记录 + 安全说明 -->
             <Grid Margin="0,20,0,0">

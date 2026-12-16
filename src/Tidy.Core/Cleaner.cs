@@ -13,6 +13,8 @@ public static class Cleaner
         public int Done;
         public List<Move> Moves { get; } = [];
         public List<Failure> Failures { get; } = [];
+        /// <summary>清理成功的项 (「记住变化」用来发现清理后又长回来的)</summary>
+        public List<(CategoryKind Kind, string Id)> Cleaned { get; } = [];
         /// <summary>正在使用、跳过的临时文件数量 (不算失败)</summary>
         public int SkippedInUse;
     }
@@ -42,6 +44,13 @@ public static class Cleaner
                 catch (Exception e) { r.Failures.Add(new Failure(L("回收站"), Safety.Reason(e))); }
                 continue;
             }
+            if (item.Command is { } cmd)
+            {
+                // 用它自己的命令清理 (Docker、Ollama): 只运行白名单里的命令, 不能撤销
+                try { Commands.Execute(cmd); r.Freed += item.Size; r.Done++; r.Cleaned.Add((job.Kind, item.Id)); }
+                catch (Exception e) { r.Failures.Add(new Failure(item.Name, Safety.Reason(e), e is TidyException { NeedsAdmin: true })); }
+                continue;
+            }
             bool permanent = job.Permanent || item.Mode == CleanMode.Permanent;
             bool bestEffort = item.Id == "temp";   // 临时文件: 正在用的跳过, 不算失败
             int ok = 0;
@@ -64,7 +73,7 @@ public static class Cleaner
                     r.Failures.Add(e is TidyException t ? new Failure(path, t.Message, t.NeedsAdmin) : Failure.From(path, e));
                 }
             }
-            if (ok > 0) r.Done++;
+            if (ok > 0) { r.Done++; r.Cleaned.Add((job.Kind, item.Id)); }
         }
         return r;
     }
