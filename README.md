@@ -20,6 +20,10 @@ It matches the Mac version of Spacious: it scans first and shows you everything;
 |---|---|
 | ![Space map: your home folder as blocks sized by what they take](docs/screenshots/space.png) | ![Maintenance: Windows' own commands, each shown before it runs](docs/screenshots/maintenance.png) |
 
+| Recover | Tray panel |
+|---|---|
+| ![Recover: everything in the Recycle Bin and the Safety Vault, searchable, put back without overwriting](docs/screenshots/recovery.png) | ![Tray panel: disk, memory, CPU, network and quick actions, with adjustable transparency](docs/screenshots/tray.png) |
+
 | Tools | Dark mode |
 |---|---|
 | ![Tools: Keep Awake, Presentation, Clean Screen and Screen off](docs/screenshots/utilities.png) | ![Overview in dark mode](docs/screenshots/home-dark.png) |
@@ -44,6 +48,13 @@ Screenshots are taken on Windows by CI with sample files: `Spacious.exe --screen
 - **Utilities (new in 1.5)**: Keep Awake, Clean Screen, Presentation Mode (hides desktop icons), Screen Off
 - **Notification area icon (new in 1.5)**: quick panel, low-space and weekly summary notifications
 - **Command line (new in 1.5)**: `Spacious.exe status | scan | clean [--yes] | maintenance [<id> --yes] [--json]`; previews by default
+- **New look (new in 1.7)**: a dark ink sidebar in both modes, champagne accents, and a softer, warmer dark mode that is easy on the eyes; the title bar follows the theme on Windows 11
+- **Recover (new in 1.7)**: one page for everything you deleted recently: the Recycle Bin (items Spacious cleaned are marked) and the Safety Vault, searchable by name or location; put an item back where it was, or into a folder you choose. Nothing is ever overwritten. Links to File History / Previous Versions and to the OneDrive, Dropbox, Google Drive and iCloud Drive web recycle bins that are set up on this PC
+- **Safety Vault (new in 1.7)**: when you empty the Recycle Bin in Spacious, items on the system drive are kept for 7 days before they are really deleted (on by default; "Empty Now" in the Recover page)
+- **Background mode (new in 1.7)**: closing the window keeps the tray icon and panel; the window is released so Spacious uses very little memory. Quit from the tray panel or menu to exit completely (Settings → "Keep Running After Closing the Window", on by default). Opening Spacious again brings back the running copy instead of starting a second one
+- **Open at Windows sign-in (new in 1.7)**: starts in the background with just the tray icon (Settings; uses your own Run registry key, no administrator rights)
+- **Automatic updates (new in 1.7)**: checks GitHub once a day; the update information must carry a valid signature and the downloaded `Spacious.exe` must match its size and SHA-256 before it replaces the running copy and reopens (Settings → "Automatic Update Check", "Check for Updates…"). If the folder is not writable, Spacious opens the download page instead
+- **Tray panel (updated in 1.7)**: Windows 11's own flyout look (system rounded corners, border, shadow and acrylic background), adjustable transparency from opaque to 90% with a live slider (Settings → "Tray Panel Transparency…"), and a Quit button
 - **Undo**: every clean-up, leftover removal and startup-item removal can be put back (restored from the Recycle Bin to its original location)
 - **10 languages**: follows the system language or choose one in Settings; light and dark mode
 
@@ -82,7 +93,7 @@ Spacious.exe --fake-home %TEMP%\tidy-test
 ./scripts/release.sh 1.2.0
 ```
 
-Cross-compiles on a Mac with the .NET 10 SDK: runs the unit tests and the translation check, publishes the single-file `Spacious.exe` (x64), tags the release and publishes it on GitHub. It then updates the download data (version, size, SHA-256, link) of toolula.com/apps/trim in the website repository, the same way Toolula PDF does; the website also syncs once a day. Tests marked `[WindowsFact]` and the smoke test only run on Windows. Add `--notes "…"` for your own release notes or `--no-site` to leave the website alone.
+Cross-compiles on a Mac with the .NET 10 SDK: runs the unit tests and the translation check, publishes the single-file `Spacious.exe` (x64), tags the release and publishes it on GitHub. Each release also carries `update.json` (version, download link, size, SHA-256) and its ECDSA P-256 signature `update.json.sig`, which the app checks with the public key built into it before updating itself; the private key stays in the publisher's login keychain ("Spacious Windows update signing key") and is used through `tools/UpdateKey`. It then updates the download data (version, size, SHA-256, link) of toolula.com/apps/spacious in the website repository, the same way Toolula PDF does; the website also syncs once a day. Tests marked `[WindowsFact]` and the smoke test only run on Windows. Add `--notes "…"` for your own release notes or `--no-site` to leave the website alone.
 
 ## Translations
 

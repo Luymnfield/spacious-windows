@@ -71,6 +71,7 @@ public partial class MainWindow : Window
         AddRail(Section.Maintenance, "", L("维护"), "", "rail-maintenance");
         AddRail(Section.Memory, "", L("监控"), "Memory.MonitorRailText", "rail-memory");
         AddRail(Section.Utilities, "", L("工具"), "Utilities.RailText", "rail-utilities");
+        AddRail(Section.Recovery, "\uE81C", L("找回"), "", "rail-recovery");
     }
 
     void AddRail(Section section, string glyph, string title, string subPath, string automationId)
