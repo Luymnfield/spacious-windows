@@ -3,29 +3,38 @@
                     xmlns:local="clr-namespace:Toolula.Tidy.App">
 
     <!-- 颜色 (墨蓝香槟, 和 Mac 版 Spacious 一样): 默认是白天模式; ThemeManager 会在运行时按白天 / 夜间整组替换 -->
-    <SolidColorBrush x:Key="Tidy.Bg" Color="#F7F4EE"/>
-    <SolidColorBrush x:Key="Tidy.Rail" Color="#EEE9E0"/>
-    <SolidColorBrush x:Key="Tidy.Column" Color="#F2EEE7"/>
+    <SolidColorBrush x:Key="Tidy.Bg" Color="#F8F6F1"/>
+    <SolidColorBrush x:Key="Tidy.Rail" Color="#171C28"/>
+    <SolidColorBrush x:Key="Tidy.Column" Color="#F2EFE8"/>
     <SolidColorBrush x:Key="Tidy.Card" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Tidy.CardHover" Color="#FDFBF7"/>
-    <SolidColorBrush x:Key="Tidy.Well" Color="#EFEAE1"/>
+    <SolidColorBrush x:Key="Tidy.CardHover" Color="#FDFBF8"/>
+    <SolidColorBrush x:Key="Tidy.Well" Color="#F2EEE7"/>
     <SolidColorBrush x:Key="Tidy.Subtle" Color="#0B000000"/>
-    <SolidColorBrush x:Key="Tidy.Stroke" Color="#E5DFD4"/>
-    <SolidColorBrush x:Key="Tidy.StrokeSubtle" Color="#ECE7DE"/>
-    <SolidColorBrush x:Key="Tidy.Text" Color="#1F2229"/>
-    <SolidColorBrush x:Key="Tidy.Text2" Color="#7C7568"/>
+    <SolidColorBrush x:Key="Tidy.Stroke" Color="#E8E2D7"/>
+    <SolidColorBrush x:Key="Tidy.StrokeSubtle" Color="#EFEAE2"/>
+    <SolidColorBrush x:Key="Tidy.Text" Color="#1A1F2B"/>
+    <SolidColorBrush x:Key="Tidy.Text2" Color="#7F786B"/>
     <SolidColorBrush x:Key="Tidy.Text3" Color="#A9A296"/>
     <SolidColorBrush x:Key="Tidy.Accent" Color="#1C2436"/>
-    <SolidColorBrush x:Key="Tidy.AccentSoft" Color="#E1E2E8"/>
-    <SolidColorBrush x:Key="Tidy.TintBorder" Color="#C7CCD9"/>
+    <SolidColorBrush x:Key="Tidy.AccentSoft" Color="#F0ECE4"/>
+    <SolidColorBrush x:Key="Tidy.TintBorder" Color="#DDD6C9"/>
     <SolidColorBrush x:Key="Tidy.OnAccent" Color="#FAF8F4"/>
-    <SolidColorBrush x:Key="Tidy.Gold" Color="#B48C59"/>
+    <SolidColorBrush x:Key="Tidy.Gold" Color="#BC9663"/>
     <SolidColorBrush x:Key="Tidy.Display" Color="#1C2436"/>
-    <SolidColorBrush x:Key="Tidy.Mist" Color="#C9C1B3"/>
-    <SolidColorBrush x:Key="Tidy.Warn" Color="#9C6A2E"/>
-    <SolidColorBrush x:Key="Tidy.WarnSoft" Color="#1F9C6A2E"/>
+    <SolidColorBrush x:Key="Tidy.Mist" Color="#DCD5C8"/>
+    <SolidColorBrush x:Key="Tidy.Warn" Color="#94672F"/>
+    <SolidColorBrush x:Key="Tidy.WarnSoft" Color="#1F94672F"/>
     <SolidColorBrush x:Key="Tidy.Danger" Color="#A4503A"/>
     <SolidColorBrush x:Key="Tidy.Good" Color="#4E8A5B"/>
+    <SolidColorBrush x:Key="Tidy.RailText" Color="#B8B5AD"/>
+    <SolidColorBrush x:Key="Tidy.RailTextOn" Color="#EEEAE2"/>
+    <SolidColorBrush x:Key="Tidy.RailMuted" Color="#808289"/>
+    <SolidColorBrush x:Key="Tidy.RailAccent" Color="#D9C29C"/>
+    <SolidColorBrush x:Key="Tidy.RailSelected" Color="#13FFFFFF"/>
+    <SolidColorBrush x:Key="Tidy.RailHover" Color="#0BFFFFFF"/>
+    <SolidColorBrush x:Key="Tidy.RailCard" Color="#0DFFFFFF"/>
+    <SolidColorBrush x:Key="Tidy.RailStroke" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="Tidy.RailTrack" Color="#24FFFFFF"/>
     <SolidColorBrush x:Key="Tidy.Track" Color="#52C9C1B3"/>
 
     <FontFamily x:Key="Tidy.Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>

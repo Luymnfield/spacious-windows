@@ -5,7 +5,7 @@ using static Toolula.Tidy.App.Ui;
 
 namespace Toolula.Tidy.App;
 
-public enum Section { Home, Clean, Uninstall, Startup, Duplicates, Space, Maintenance, Memory, Utilities }
+public enum Section { Home, Clean, Uninstall, Startup, Duplicates, Space, Maintenance, Memory, Utilities, Recovery }
 
 /// <summary>一个清理类别的状态</summary>
 public sealed class CategoryVm(CategoryKind kind) : ObservableObject
@@ -142,6 +142,7 @@ public sealed class MainVm : ObservableObject
     {
         Instance = this;
         Settings = Settings.Load();
+        Vault.Enabled = Settings.KeepEmptiedBin;
         Cats = Categories.All.ToDictionary(k => k, k => new CategoryVm(k));
         CatList = [.. Cats.Values];
         Cats[category].IsCurrent = true;
@@ -521,6 +522,13 @@ public sealed class MainVm : ObservableObject
     // MARK: 设置
 
     public void SaveSettings() => Settings.Save();
+
+    public void SetKeepEmptiedBin(bool on)
+    {
+        Settings.KeepEmptiedBin = on;
+        Vault.Enabled = on;
+        SaveSettings();
+    }
 
     public void SetDeleteDirectly(bool on) { Settings.DeleteDirectly = on; SaveSettings(); }
 

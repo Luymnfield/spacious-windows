@@ -13,14 +13,98 @@ public static class RecycleBin
     /// <summary>不是 Windows 时代替回收站的文件夹; 假个人文件夹模式下「回收站」类别也只看它 (不碰真实回收站)</summary>
     public static string FallbackDir => Path.Combine(Env.UserProfile, ".tidy-recycle-bin");
 
+    /// <summary>在 Windows 上也用代替回收站的文件夹 (截图用: 示例文件不进真的回收站)</summary>
+    public static bool UseFallback { get; set; }
+
+    /// <summary>代替回收站时, 每一项旁边记录原来位置的文件 (格式和 $I 文件一样)</summary>
+    public const string FallbackInfo = "$I.info";
+
+    /// <summary>
+    /// 回收站里现在有什么 (当前用户、所有硬盘): 原来的位置、大小、删除时间.
+    /// 只读 $I 记录, 不打开内容本身
+    /// </summary>
+    public static List<BinEntry> List()
+    {
+        var list = new List<BinEntry>();
+        if (!OperatingSystem.IsWindows() || Env.IsFake)
+        {
+            foreach (var dir in SafeDirs(FallbackDir))
+            {
+                var info = Path.Combine(dir, FallbackInfo);
+                var parsed = File.Exists(info) ? ParseFull(File.ReadAllBytes(info)) : null;
+                var content = Fs.Children(dir).FirstOrDefault(c => !Path.GetFileName(c).Equals(FallbackInfo, StringComparison.Ordinal));
+                if (parsed == null || content == null) continue;
+                list.Add(new BinEntry(parsed.Value.Path, content, info, parsed.Value.Size, parsed.Value.DeletedUtc));
+            }
+            return list;
+        }
+        foreach (var drive in DriveInfo.GetDrives())
+        {
+            try { if (!drive.IsReady || drive.DriveType is not (DriveType.Fixed or DriveType.Removable)) continue; }
+            catch (Exception) { continue; }
+            foreach (var sidDir in SafeDirs(Path.Combine(drive.RootDirectory.FullName, "$Recycle.Bin")))
+            {
+                List<string> infos;
+                try { infos = Directory.EnumerateFiles(sidDir, "$I*", Fs.AllEntries).ToList(); }
+                catch (Exception) { continue; }
+                foreach (var info in infos)
+                {
+                    byte[] b;
+                    try { b = File.ReadAllBytes(info); } catch (Exception) { continue; }
+                    if (ParseFull(b) is not { } p) continue;
+                    var r = Path.Combine(sidDir, "$R" + Path.GetFileName(info)[2..]);
+                    if (!Fs.Exists(r)) continue;
+                    list.Add(new BinEntry(p.Path, r, info, p.Size, p.DeletedUtc));
+                }
+            }
+        }
+        return list.OrderByDescending(e => e.DeletedUtc).ToList();
+    }
+
+    /// <summary>$I 记录里的路径、大小和删除时间</summary>
+    public static (string Path, long Size, DateTime DeletedUtc)? ParseFull(byte[] b)
+    {
+        var path = ParseInfo(b);
+        if (path == null || b.Length < 24) return null;
+        long size = BitConverter.ToInt64(b, 8);
+        DateTime t;
+        try { t = DateTime.FromFileTimeUtc(BitConverter.ToInt64(b, 16)); } catch (Exception) { t = DateTime.MinValue; }
+        return (path, size, t);
+    }
+
+    /// <summary>把回收站里的一项放回原处, 或放进指定的文件夹. 那里已经有同名的东西时不覆盖</summary>
+    public static Failure? RestoreEntry(BinEntry e, string? toFolder = null)
+    {
+        var target = toFolder == null ? e.Original : Path.Combine(toFolder, Path.GetFileName(e.Original.TrimEnd('\\', '/')));
+        if (Fs.Exists(target)) return new Failure(target, L("那里已经有同名的文件或文件夹"));
+        if (!Fs.Exists(e.ContentPath)) return new Failure(e.Original, L("已经不在回收站里了"));
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            Fs.Move(e.ContentPath, target);
+            if (e.InfoPath is { } info) { try { File.Delete(info); } catch (Exception) { } }
+            if (!OperatingSystem.IsWindows() || Env.IsFake)
+            {
+                var dir = Path.GetDirectoryName(e.ContentPath)!;
+                try { if (!Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir); } catch (Exception) { }
+            }
+            return null;
+        }
+        catch (Exception ex) { return Failure.From(target, ex); }
+    }
+
     /// <summary>移到回收站. 返回它在回收站里的位置 (找不到时返回 null, 这一项就不能撤销)</summary>
     public static string? Recycle(string path)
     {
         if (!Fs.Exists(path)) throw new FileNotFoundException(path);
-        if (!OperatingSystem.IsWindows())
+        if (!OperatingSystem.IsWindows() || UseFallback)
         {
-            var dest = Path.Combine(FallbackDir, Guid.NewGuid().ToString("N")[..8], Path.GetFileName(path));
+            var dir = Path.Combine(FallbackDir, Guid.NewGuid().ToString("N")[..8]);
+            var dest = Path.Combine(dir, Path.GetFileName(path));
+            long size = Walker.Sizes([path]).Sum();
             Fs.Move(path, dest);
+            // 和 $I 文件一样记下原来的位置、大小和删除时间 (「找回」页面用)
+            File.WriteAllBytes(Path.Combine(dir, FallbackInfo), MakeInfo(Fs.Norm(path), size, DateTime.UtcNow));
             return dest;
         }
         return RecycleWindows(path);
@@ -187,9 +271,10 @@ public static class RecycleBin
         return Native.SHQueryRecycleBinW(null, ref info) == 0 ? (info.i64Size, info.i64NumItems) : (0, 0);
     }
 
-    /// <summary>清空回收站 (所有硬盘)</summary>
+    /// <summary>清空回收站 (所有硬盘). 开着防误删保管区时, 先把和保管区同一个硬盘上的项目搬进去留 7 天</summary>
     public static void Empty()
     {
+        if (Vault.Enabled) Vault.Keep(List());
         if (!OperatingSystem.IsWindows() || Env.IsFake)
         {
             foreach (var c in Fs.Children(FallbackDir)) Fs.DeleteTree(c);

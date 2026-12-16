@@ -29,6 +29,8 @@ public abstract class FakeHome : IDisposable
         Home = Fs.Norm(new DirectoryInfo(Home).FullName);
         Env.UseFakeHome(Home);
         Loc.SetLanguage("zh-Hans");
+        RecycleBin.UseFallback = false;
+        Vault.Enabled = true;
     }
 
     public void Dispose()

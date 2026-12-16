@@ -33,6 +33,15 @@ public sealed class Settings
     public bool WeeklyAutoClean { get; set; }
     /// <summary>也在其他硬盘上找开发项目</summary>
     public bool ExternalProjects { get; set; }
+    /// <summary>防误删保管区: 在 Spacious 里清空回收站时先保留 7 天</summary>
+    public bool KeepEmptiedBin { get; set; } = true;
+    /// <summary>关掉主窗口后在后台继续运行 (托盘图标和面板随时可以打开, 只占很少的内存)</summary>
+    public bool RunInBackground { get; set; } = true;
+    /// <summary>托盘面板的透明度 (0 = 不透明, 最高 0.9)</summary>
+    public double TrayTransparency { get; set; }
+    /// <summary>自动检查更新 (每天一次, 从 GitHub 上的最新版本)</summary>
+    public bool AutoUpdate { get; set; } = true;
+    public DateTime? LastUpdateCheck { get; set; }
     /// <summary>隐藏的项目 ("类别|ID"), 以后扫描不再显示 (例如想留着的模型)</summary>
     public List<string> Hidden { get; set; } = [];
 

@@ -13,7 +13,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- 左侧栏: 标志、磁盘卡片、导航、设置 -->
-        <Border Background="{DynamicResource Tidy.Rail}" BorderBrush="{DynamicResource Tidy.Stroke}" BorderThickness="0,0,1,0">
+        <Border Background="{DynamicResource Tidy.Rail}">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Top" Margin="14,16,14,0">
                     <Button x:Name="LogoButton" Style="{StaticResource Tidy.Plain}" Click="Logo_Click" HorizontalAlignment="Left"
@@ -21,31 +21,32 @@
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/logo.png" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
                             <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="Spacious" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Text}"/>
-                                <TextBlock Text="by Toolula" FontSize="10.5" Foreground="{DynamicResource Tidy.Text3}"/>
+                                <TextBlock Text="Spacious" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.RailTextOn}"/>
+                                <TextBlock Text="by Toolula" FontSize="10.5" Foreground="{DynamicResource Tidy.RailMuted}"/>
                             </StackPanel>
                         </StackPanel>
                     </Button>
                     <!-- 磁盘: 环 + 可用空间 -->
                     <Button Style="{StaticResource Tidy.Plain}" Click="Disk_Click" Margin="0,16,0,10" AutomationProperties.AutomationId="rail-disk">
-                        <Border Background="{DynamicResource Tidy.Card}" BorderBrush="{DynamicResource Tidy.StrokeSubtle}" BorderThickness="1"
+                        <Border Background="{DynamicResource Tidy.RailCard}" BorderBrush="{DynamicResource Tidy.RailStroke}" BorderThickness="1"
                                 CornerRadius="12" Padding="12,10">
                             <DockPanel>
                                 <local:Ring DockPanel.Dock="Left" Width="44" Height="44" Thickness="5" TextSize="11"
                                             Value="{Binding Disk.UsedFraction, Mode=OneWay}" Text="{Binding DiskUsedText}"
-                                            Stroke="{DynamicResource Tidy.Accent}" Track="{DynamicResource Tidy.Track}" TextBrush="{DynamicResource Tidy.Text2}"/>
+                                            Stroke="{DynamicResource Tidy.RailAccent}" Track="{DynamicResource Tidy.RailTrack}" TextBrush="{DynamicResource Tidy.RailText}"/>
                                 <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding DiskFreeBig}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.Display}"/>
-                                    <TextBlock Text="{Binding DiskTotalText}" FontSize="10.5" Foreground="{DynamicResource Tidy.Text2}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Text="{Binding MachineLine}" FontSize="10" Foreground="{DynamicResource Tidy.Text3}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding DiskFreeBig}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Tidy.RailTextOn}"/>
+                                    <TextBlock Text="{Binding DiskTotalText}" FontSize="10.5" Foreground="{DynamicResource Tidy.RailText}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding MachineLine}" FontSize="10" Foreground="{DynamicResource Tidy.RailMuted}" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
                     </Button>
                 </StackPanel>
                 <DockPanel DockPanel.Dock="Bottom" Margin="14,4,14,12">
+                    <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource Tidy.RailStroke}" Margin="0,0,0,8"/>
                     <Button x:Name="SettingsButton" DockPanel.Dock="Left" Style="{StaticResource Tidy.SubtleButton}" Click="Settings_Click"
-                            Padding="10,6" AutomationProperties.AutomationId="settings">
+                            Padding="10,6" AutomationProperties.AutomationId="settings" Foreground="{DynamicResource Tidy.RailMuted}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Tidy.Glyph}" Text="&#xE713;" FontSize="14"/>
                             <TextBlock Text="{local:T 设置}" Margin="8,0,0,0" VerticalAlignment="Center"/>
