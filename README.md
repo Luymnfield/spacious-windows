@@ -6,6 +6,13 @@ A safe, fast cleaner for Windows (WPF, .NET 10, Windows 10 / 11).
 It ships as a single `Spacious.exe` (x64, self-contained, nothing to install): it runs directly on regular PCs, and Windows 11 on ARM (Snapdragon etc.) runs it through the built-in x64 emulation.
 It matches the Mac version of Spacious: it scans first and shows you everything; nothing is removed until you confirm. Items go to the Recycle Bin by default and every clean-up can be undone.
 
+## Install
+
+1. Download `Spacious.exe` from [Releases](../../releases/latest). There is nothing to install.
+2. Double-click it. The file isn't code-signed yet, so Windows SmartScreen may warn you the first time: click **More info**, then **Run anyway**.
+
+The SHA-256 checksum of each release is listed on [toolula.com/apps/spacious](https://toolula.com/apps/spacious#download).
+
 ## Screenshots
 
 | Overview | Clean |
